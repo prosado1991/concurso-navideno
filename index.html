@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concurso de cocina navideño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon:#3A0A10; --maroon-2:#1F0508;
+  --green:#123B26; --green-2:#0C2C1C;
+  --pine:#163628; --pine-2:#1E4534; --pine-3:#2B5A45;
+  --wine:#7A1D22; --wine-2:#5A1218;
+  --cream:#F6EEE2; --cream-2:#EEE2CF; --card:#FFFCF6;
+  --gold:#C8A15A; --gold-2:#E2C489;
+  --ink:#1F1A15; --muted:#73685B; --line:#E3D5BF;
+  --serif:"Playfair Display", Georgia, serif;
+  --sans:"DM Sans", system-ui, -apple-system, sans-serif;
+  --r:16px; --shadow:0 1px 2px rgba(40,25,10,.06),0 8px 24px -12px rgba(40,25,10,.18);
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:calc(76px + var(--sab))}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.serif{font-family:var(--serif)}
+em.g{font-style:italic;color:var(--gold-2);font-family:var(--serif)}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--wine)}
+.eyebrow.light{color:var(--gold-2)}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(92,18,24,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--cream);padding-top:var(--sat)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand .mark{width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,196,137,.55);display:grid;place-items:center;color:var(--gold-2);flex:none}
+.brand b{font-family:var(--serif);font-weight:600;font-size:16px;line-height:1.1;display:block}
+@media(max-width:380px){.brand b{font-size:14.5px}}
+.brand small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);display:block}
+.topnav{display:none;margin-left:auto;gap:4px}
+.topnav a{text-decoration:none;font-size:13px;font-weight:500;padding:8px 12px;border-radius:999px;color:rgba(246,238,226,.82)}
+.topnav a.on{background:rgba(246,238,226,.12);color:#fff}
+.bell{margin-left:auto;position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--cream);background:rgba(246,238,226,.1);border:1px solid rgba(246,238,226,.18);flex:none}
+.bell svg{width:19px;height:19px}
+.bell .bd{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#E0483E;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--maroon);animation:pop .4s}
+.bell.ring svg{animation:ring 1s ease}
+@keyframes ring{0%,100%{transform:rotate(0)}15%{transform:rotate(16deg)}30%{transform:rotate(-14deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}}
+.bell:not(.hidden) + .me{margin-left:8px}
+.nf-pop{position:fixed;z-index:85;top:calc(62px + var(--sat));right:12px;width:min(380px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px -18px rgba(30,10,10,.45);animation:up .2s}
+.nf-pop h3{font-family:var(--serif);font-size:20px;padding:14px 16px 6px;display:flex;align-items:center;justify-content:space-between}
+.nf-pop h3 button{font-family:var(--sans);font-size:12px;color:var(--muted);text-decoration:underline;font-weight:500}
+.nf{display:flex;gap:10px;align-items:flex-start;padding:10px 16px;text-align:left;width:100%;border-top:1px solid var(--line)}
+.nf.new{background:#FBEDEA}
+.nf .av{width:34px;height:34px;font-size:12px;position:relative}
+.nf .ty{position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.nf .tx{flex:1;min-width:0;font-size:13.5px;line-height:1.35}
+.nf .tx q{color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;quotes:"«" "»"}
+.nf .tx time{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.nf .dot{width:9px;height:9px;border-radius:50%;background:#E0483E;flex:none;margin-top:6px}
+.nf .th2{width:40px;height:40px;border-radius:8px;overflow:hidden;flex:none;background:var(--cream-2)}
+.nf .th2 img{width:100%;height:100%;object-fit:cover}
+.nf-empty{padding:24px 16px 26px;text-align:center;color:var(--muted);font-size:14px}
+.cm.flash .cmb{animation:flash 2s}
+@keyframes flash{0%,40%{background:#F6E6C2}}
+.me{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;background:rgba(246,238,226,.1);border:1px solid rgba(246,238,226,.18);padding:6px 12px 6px 6px;border-radius:999px;white-space:nowrap}
+.me .av{width:24px;height:24px;font-size:11px}
+.av{border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;width:28px;height:28px;font-size:12px;letter-spacing:.02em}
+@media(min-width:900px){html:not(.fm) .topnav{display:flex}html:not(.fm) .bell{margin-left:8px}}
+
+.banner{background:var(--gold);color:var(--pine);font-size:12.5px;font-weight:600;text-align:center;padding:7px 14px}
+.banner button{text-decoration:underline;font-weight:700}
+
+/* ---------- bottom nav ---------- */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(255,252,246,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--sab));display:flex;justify-content:space-around}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;font-size:10.5px;font-weight:600;color:var(--muted);padding:6px 0;border-radius:12px;position:relative}
+.bnav a svg{width:22px;height:22px}
+.bnav a.on{color:var(--wine)}
+.bnav a.on::before{content:"";position:absolute;top:-7px;width:22px;height:3px;border-radius:3px;background:var(--wine)}
+.bnav .lk{position:absolute;top:3px;right:calc(50% - 18px);width:13px;height:13px;color:var(--muted);background:var(--card);border-radius:50%}
+@media(min-width:900px){html:not(.fm) .bnav{display:none}html:not(.fm) body{padding-bottom:0}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--maroon);color:var(--cream);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,var(--maroon) 0%,var(--maroon-2) 100%)}
+.hero-photo{position:absolute;z-index:-1;left:0;right:0;top:0;height:min(118vw,560px);
+  -webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%)}
+.hero-photo .hp{position:absolute;inset:0;background:center 55%/cover no-repeat;opacity:0;animation:hpfade 16s infinite}
+.hero-photo .hp.a{background-image:url(img/hero1.jpg);animation-delay:0s}
+.hero-photo .hp.b{background-image:url(img/hero2.jpg);background-position:center 40%;animation-delay:8s}
+@keyframes hpfade{0%{opacity:0;transform:scale(1.04)}6%{opacity:1}50%{opacity:1}56%{opacity:0}100%{opacity:0;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hero-photo .hp{animation:none}.hero-photo .hp.a{opacity:1}}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,8,12,.35),rgba(42,8,12,.1) 30%,rgba(42,8,12,.7) 70%,var(--maroon))}
+.hero .wrap{display:grid;gap:8px;padding-top:min(78vw,370px);padding-bottom:104px}
+.hero h1,.hero p.lead,.hero .eyebrow{text-shadow:0 2px 18px rgba(20,4,6,.7)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,9.4vw,60px);line-height:1.04;letter-spacing:-.01em;margin:14px 0 14px}
+.hero p.lead{color:rgba(246,238,226,.85);font-size:16px;max-width:520px}
+.hero p.lead b{color:#fff}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px 22px;font-weight:600;font-size:14.5px;text-decoration:none;transition:transform .15s,background .15s;letter-spacing:.01em}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px}
+.btn.wine{background:var(--green);color:#fff;box-shadow:0 8px 20px -10px rgba(20,70,45,.9)}
+.btn.wine:hover{background:var(--green-2)}
+.hero .btn.wine{box-shadow:0 8px 22px -8px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.12)}
+.btn.pine{background:var(--pine);color:var(--cream)}
+.btn.pine:hover{background:var(--pine-2)}
+.btn.ghost{border:1px solid rgba(246,238,226,.35);color:var(--cream)}
+.btn.line{border:1px solid var(--line);background:var(--card)}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.hero-art{width:100%;max-width:360px;justify-self:center;margin-top:10px}
+.snow{position:absolute;left:0;right:0;bottom:-1px;height:44px;color:var(--cream)}
+@media(min-width:820px){html:not(.fm) .hero .wrap{grid-template-columns:minmax(0,560px);align-items:center;padding-top:72px;padding-bottom:120px;min-height:560px}html:not(.fm) .hero-photo{left:auto;width:58%;height:auto;bottom:40px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%);mask-image:linear-gradient(90deg,transparent 0%,#000 40%)}html:not(.fm) .hero-photo::after{background:linear-gradient(90deg,rgba(42,8,12,.75),rgba(42,8,12,0) 50%),linear-gradient(180deg,transparent 70%,rgba(42,8,12,.6))}}
+
+/* ticker */
+.ticker{background:var(--wine);color:var(--gold-2);overflow:hidden;white-space:nowrap;border-top:1px solid rgba(226,196,137,.3);border-bottom:1px solid rgba(226,196,137,.3)}
+.ticker div{display:inline-block;padding:10px 0;animation:tick 38s linear infinite;font-family:var(--serif);font-style:italic;font-size:15px}
+.ticker span{margin:0 18px}.ticker i{font-style:normal;color:rgba(226,196,137,.6)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
+
+/* sections */
+section.sec{padding:40px 0}
+.sec-head{text-align:center;margin-bottom:22px}
+.sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,7vw,38px);line-height:1.1;margin-top:6px}
+.sec-head h2 em{color:var(--wine);font-style:italic}
+.sec-head p{color:var(--muted);margin-top:6px;font-size:14px}
+.bow{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--wine);margin-top:8px}
+.bow::before,.bow::after{content:"";height:1px;width:46px;background:var(--line)}
+
+/* phase tracker */
+.phase{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-top:-40px;position:relative;z-index:2}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;position:relative}
+@media(max-width:400px){.step{font-size:10.5px}.step .dot{width:30px;height:30px}.step:not(:last-child)::after{top:15px;left:calc(50% + 18px);right:calc(-50% + 18px)}}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--muted);position:relative}
+.step .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--cream-2);color:var(--muted);border:1.5px solid var(--line);z-index:1}
+.step .dot svg{width:16px;height:16px}
+.step:not(:last-child)::after{content:"";position:absolute;top:17px;left:calc(50% + 20px);right:calc(-50% + 20px);height:2px;background:var(--line);border-radius:2px}
+.step.done .dot{background:var(--pine);color:var(--gold-2);border-color:var(--pine)}
+.step.done::after{background:var(--pine)}
+.step.now .dot{background:var(--wine);color:#fff;border-color:var(--wine);box-shadow:0 0 0 5px rgba(155,44,44,.14)}
+.step.now{color:var(--wine)}
+.step.done{color:var(--pine)}
+.phase-msg{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);display:flex;gap:12px;align-items:center;font-size:13.5px}
+.phase-msg .bar{flex:1}
+.meter{height:6px;border-radius:6px;background:var(--cream-2);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--pine),var(--pine-3));border-radius:6px}
+
+/* chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;justify-content:flex-start}
+.chips::-webkit-scrollbar{display:none}
+@media(min-width:700px){html:not(.fm) .chips{justify-content:center}}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:500;white-space:nowrap}
+.chip.on{background:var(--pine);border-color:var(--pine);color:var(--cream)}
+.chip .n{opacity:.6;margin-left:4px;font-size:12px}
+
+/* dish grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+@media(min-width:700px){html:not(.fm) .grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+@media(min-width:1000px){html:not(.fm) .grid{grid-template-columns:repeat(4,1fr)}}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);text-decoration:none;display:flex;flex-direction:column;transition:transform .2s}
+.dcard:hover{transform:translateY(-2px)}
+.dcard .ph-wrap{position:relative;aspect-ratio:4/5;background:var(--cream-2);overflow:hidden}
+.dcard .ph-wrap img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:8px;left:8px;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:5px 8px;border-radius:6px;background:var(--wine);color:#fff}
+.badge.pl{background:var(--pine);color:var(--gold-2)}
+.badge.plt{background:var(--gold);color:var(--maroon-2)}
+.badge.reg{background:var(--card);color:var(--muted);border:1px solid var(--line)}
+.pcount{position:absolute;bottom:8px;right:8px;display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600;background:rgba(22,54,40,.78);color:#fff;padding:4px 8px;border-radius:999px}
+.pcount svg{width:12px;height:12px}
+.dcard .body{padding:11px 12px 13px;display:flex;flex-direction:column;gap:3px;flex:1}
+.dcard h3{font-family:var(--serif);font-size:16px;font-weight:600;line-height:1.2}
+.dcard .by{font-size:12px;color:var(--muted)}
+.algs{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px;font-size:13px}
+.ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--gold);background:
+  var(--cream-2);text-align:center;padding:12px}
+.ph svg{width:46%;max-width:90px}
+.ph span{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13px}
+.empty{text-align:center;padding:36px 20px;border:1.5px dashed var(--line);border-radius:20px;background:var(--card);color:var(--muted)}
+.empty h3{font-family:var(--serif);color:var(--ink);font-size:21px;margin:8px 0 4px}
+.empty .btn{margin-top:16px}
+
+/* how-it-works */
+.how{background:var(--pine);color:var(--cream);position:relative;overflow:hidden}
+.how::before{display:none}
+.how .wrap{position:relative}
+.how::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,32,24,.72),rgba(14,32,24,.6) 50%,rgba(14,32,24,.78)),url(img/pine.jpg) center/cover no-repeat;pointer-events:none}
+.how .wrap{z-index:1}
+.hstep{backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.hstep .hic{width:46px;height:46px;border-radius:50%;border:1px solid rgba(226,196,137,.5);display:grid;place-items:center;color:var(--gold-2);background:rgba(226,196,137,.08)}
+.hstep .hic svg{width:22px;height:22px}
+.hstep .top-row{display:flex;align-items:center;justify-content:space-between}
+.how .sec-head h2{color:#fff}.how .sec-head h2 em{color:var(--gold-2)}
+.how .sec-head p{color:rgba(246,238,226,.75)}
+.hsteps{display:grid;gap:12px}
+@media(min-width:760px){html:not(.fm) .hsteps{grid-template-columns:repeat(4,1fr)}}
+.hstep{background:rgba(255,255,255,.07);border:1px solid rgba(226,196,137,.25);border-radius:18px;padding:18px}
+.hstep .num{font-family:var(--serif);font-style:italic;color:var(--gold-2);font-size:28px;line-height:1}
+.hstep h3{font-family:var(--serif);font-size:19px;margin:8px 0 4px;font-weight:600}
+.hstep p{font-size:13.5px;color:rgba(246,238,226,.8)}
+
+/* throne */
+.throne{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;max-width:680px;margin:0 auto;background:linear-gradient(135deg,#F1D9A0 0%,#D4AE62 50%,#B88A3E 100%);color:#2A1A08;border-radius:22px;padding:16px;position:relative;overflow:hidden;box-shadow:0 16px 36px -20px rgba(120,80,20,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+.throne::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.25) 45%,transparent 60%);pointer-events:none}
+.throne > *{position:relative;z-index:1}
+.throne h3{font-family:var(--serif);font-size:21px;line-height:1.15;font-weight:600;margin:4px 0 5px;color:#2A1A08}
+.throne p{color:rgba(42,26,8,.78);font-size:13px;line-height:1.45}
+.throne .eyebrow{color:var(--maroon);display:inline-flex;align-items:center;gap:6px;font-size:10px}
+.throne .eyebrow svg{width:15px;height:15px}
+.throne .tph{width:96px;height:96px;border-radius:16px;overflow:hidden;border:2px solid rgba(255,250,235,.9);box-shadow:0 8px 18px -10px rgba(60,30,0,.7);cursor:zoom-in;padding:0}
+.throne .tph img{width:100%;height:100%;object-fit:cover}
+@media(min-width:760px){html:not(.fm) .throne{grid-template-columns:130px 1fr;gap:22px;padding:20px 26px 20px 20px}html:not(.fm) .throne .tph{width:130px;height:130px}html:not(.fm) .throne h3{font-size:24px}}
+
+footer{padding:34px 0 30px;text-align:center;color:var(--muted);font-size:12.5px}
+footer .serif{font-style:italic;font-size:16px;color:var(--ink)}
+footer button{text-decoration:underline;font-size:12px;color:var(--muted);margin-top:10px}
+
+/* ---------- inner pages ---------- */
+.page-head{background:linear-gradient(160deg,#5C1218,var(--maroon-2));color:var(--cream);padding:26px 0 54px;position:relative;overflow:hidden}
+.page-head::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 260px at 100% 0%,rgba(200,161,90,.14),transparent 70%)}
+.page-head .wrap{position:relative}
+.page-head h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,8vw,42px);line-height:1.08;margin-top:8px}
+.page-head p{color:rgba(246,238,226,.78);margin-top:6px;font-size:14.5px}
+.page-body{margin-top:-34px;position:relative;z-index:2;padding-bottom:30px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px}
+.panel h2{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.15}
+.panel h2 + p,.panel .sub{color:var(--muted);font-size:13.5px;margin-top:4px}
+.narrow{max-width:640px;margin:0 auto}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--gold-2);text-decoration:none;font-weight:600}
+.back svg{width:16px;height:16px}
+
+/* wizard */
+.wz{display:flex;gap:6px;margin-bottom:18px}
+.wz i{flex:1;height:4px;border-radius:4px;background:var(--cream-2)}
+.wz i.on{background:var(--wine)}
+.field{margin-top:16px}
+.field label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.inp{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 15px;font-size:16px;outline:none;transition:border .15s}
+.inp:focus{border-color:var(--pine)}
+textarea.inp{min-height:84px;resize:vertical}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pp{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px 6px 6px;font-weight:500;font-size:14px}
+.pp.on{border-color:var(--pine);background:var(--pine);color:var(--cream)}
+.pp[disabled]{opacity:.4}
+.pp small{font-size:11px;opacity:.7}
+.alg{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;font-size:13.5px;display:flex;align-items:center;gap:6px}
+.alg.on{border-color:var(--wine);background:#FBEDEA;color:var(--wine-2);font-weight:600}
+.row{display:flex;gap:10px;margin-top:22px}
+.row .btn{flex:1}
+.summary{border:1px dashed var(--line);border-radius:16px;padding:16px;margin-top:14px;background:var(--cream)}
+.summary dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:10px}
+.summary dt:first-child{margin-top:0}
+.summary dd{font-size:15px;font-weight:500}
+.summary dd.big{font-family:var(--serif);font-size:22px;font-weight:600}
+
+/* upload */
+.upl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed var(--gold);border-radius:18px;padding:22px;background:
+  #FFFBF2;cursor:pointer;text-align:center}
+.upl svg{width:30px;height:30px;color:var(--wine)}
+.upl b{font-size:15px}
+.upl small{color:var(--muted);font-size:12.5px}
+.upl input{display:none}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+@media(min-width:600px){html:not(.fm) .thumbs{grid-template-columns:repeat(4,1fr)}}
+.th{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--cream-2)}
+.th img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.th .x{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;background:rgba(31,26,21,.7);color:#fff;display:grid;place-items:center}
+.th .x svg{width:14px;height:14px}
+.th time{position:absolute;left:6px;bottom:6px;font-size:10.5px;font-weight:600;color:#fff;background:rgba(31,26,21,.55);padding:2px 6px;border-radius:6px}
+.th.busy{display:grid;place-items:center;color:var(--muted);font-size:12px}
+.plated-prev{border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:var(--cream-2);margin-top:12px;position:relative}
+.plated-prev img{width:100%;height:100%;object-fit:cover}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--muted);margin-top:12px}
+.note svg{width:18px;height:18px;flex:none;color:var(--wine);margin-top:1px}
+.dish-hd{display:flex;gap:14px;align-items:center}
+.dish-hd .cv{width:68px;height:68px;border-radius:14px;overflow:hidden;flex:none;background:var(--cream-2)}
+.dish-hd .cv img{width:100%;height:100%;object-fit:cover}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#FBEDEA;color:var(--wine)}
+.status.pl{background:#E4EEE7;color:var(--pine)}
+
+/* detail */
+.det-cover{border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--cream-2);box-shadow:var(--shadow);position:relative}
+.det-cover img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.det-grid{display:grid;gap:18px}
+@media(min-width:820px){html:not(.fm) .det-grid{grid-template-columns:.9fr 1.1fr;align-items:start}}
+.algl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.algl span{font-size:12.5px;background:var(--cream);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.timeline{margin-top:6px}
+
+/* vote */
+.cands{display:grid;gap:8px;margin-top:14px}
+@media(min-width:700px){html:not(.fm) .cands{grid-template-columns:repeat(2,1fr);gap:10px}}
+.cand{width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;background:#fff;padding:7px 10px 7px 7px;position:relative;transition:border-color .15s,box-shadow .15s,background .15s}
+.cand.on{border-color:var(--catc,var(--wine));background:var(--catbg,#FBEDEA);box-shadow:0 0 0 3px var(--catring,rgba(155,44,44,.12))}
+.cand[disabled]{opacity:.5}
+.cand .pickb{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:left}
+.cand .ci img{pointer-events:none}
+.cand .ci{width:64px;height:64px;border-radius:10px;overflow:hidden;flex:none;background:var(--cream-2)}
+.cand .ci img{width:100%;height:100%;object-fit:cover}
+.cand .ci .ph svg{width:60%}.cand .ci .ph span{display:none}
+.cand .cb{flex:1;min-width:0}
+.cand .cb h3{font-family:var(--serif);font-size:15.5px;font-weight:600;line-height:1.2}
+.cand .cb p{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cand .cb .see{padding:2px 0 0;font-size:11.5px}
+.cand .tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:#fff}
+.cand.on .tick{background:var(--catc,var(--wine));border-color:var(--catc,var(--wine))}
+.cand .tick svg{width:14px;height:14px}
+.cand .own{position:static;font-size:9px;padding:3px 6px;margin-left:4px}
+/* category theming */
+.vcat{--catc:#23395B;--catbg:#E9EEF5;--catring:rgba(35,57,91,.15)}
+.vcat.c1{--catc:var(--green);--catbg:#EAF2EC;--catring:rgba(18,59,38,.15)}
+.vcat.c2{--catc:var(--wine);--catbg:#FBEDEA;--catring:rgba(122,29,34,.15)}
+.vtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.vtabs span{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11.5px;white-space:nowrap;font-weight:600;padding:8px 4px;border-radius:999px;background:var(--cream-2);color:var(--muted);border:1.5px solid transparent;transition:all .3s}
+.vtabs span.done{background:#EAF2EC;color:var(--green)}
+.vtabs span.now{background:var(--catc);color:#fff;transform:scale(1.04);box-shadow:0 6px 14px -8px var(--catc)}
+.vbanner{display:flex;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;background:var(--catc);color:#fff;animation:catIn .55s cubic-bezier(.2,.8,.2,1)}
+.vbanner .cat-ico{background:rgba(255,255,255,.18);width:46px;height:46px;font-size:24px;animation:icoPop .7s .15s both}
+.vbanner .eyebrow{color:rgba(255,255,255,.8)}
+.vbanner h2{font-family:var(--serif);font-size:23px;line-height:1.1}
+.vbanner .sub{color:rgba(255,255,255,.85)!important;margin-top:2px}
+@keyframes catIn{from{opacity:0;transform:translateX(40px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes icoPop{0%{transform:scale(.3) rotate(-25deg);opacity:0}60%{transform:scale(1.2) rotate(8deg);opacity:1}100%{transform:none}}
+.cands.anim .cand{animation:cardIn .4s both}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}}
+.vsplash{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:var(--catc);color:#fff;text-align:center;animation:spl 1.5s ease forwards;pointer-events:none}
+.vsplash .si{font-size:72px;animation:icoPop .6s both}
+.vsplash small{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;opacity:.85;margin-top:12px}
+.vsplash b{display:block;font-family:var(--serif);font-size:44px;line-height:1.05;margin-top:4px}
+.vsplash p{font-size:15px;opacity:.9;margin-top:6px}
+@keyframes spl{0%{opacity:0;clip-path:circle(0% at 50% 50%)}18%{opacity:1;clip-path:circle(75% at 50% 50%)}75%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.vsplash{animation-duration:.01s}.vbanner,.cands.anim .cand,.vbanner .cat-ico{animation:none}}
+.cat-hd{display:flex;gap:12px;align-items:center}
+.cat-ico{width:46px;height:46px;border-radius:14px;background:var(--pine);color:var(--gold-2);display:grid;place-items:center;font-size:22px;flex:none}
+.sticky-act{position:sticky;bottom:calc(72px + var(--sab));z-index:5;margin-top:16px;background:linear-gradient(transparent,var(--card) 30%);padding-top:14px}
+@media(min-width:900px){html:not(.fm) .sticky-act{bottom:12px}}
+.picks{display:grid;gap:10px;margin-top:14px}
+.pickrow{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.pickrow img,.pickrow .im{width:54px;height:54px;border-radius:10px;object-fit:cover;flex:none;background:var(--cream-2)}
+.pickrow small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.pickrow b{display:block;font-family:var(--serif);font-size:16px;font-weight:600;line-height:1.2}
+.pickrow .ed{margin-left:auto;font-size:12.5px;color:var(--wine);font-weight:600;text-decoration:underline}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.who span{display:flex;align-items:center;gap:6px;font-size:12.5px;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 3px}
+.who span.ok{background:#E4EEE7;border-color:#C9DCCF}
+.who .av{width:22px;height:22px;font-size:10px}
+.locked{text-align:center;padding:28px 18px}
+.locked .ico{width:62px;height:62px;border-radius:50%;background:var(--cream-2);display:grid;place-items:center;margin:0 auto 10px;color:var(--wine)}
+.locked .ico svg{width:28px;height:28px}
+.locked h2{font-family:var(--serif)}
+.plist{margin-top:16px;display:grid;gap:8px;text-align:left}
+.plist div{display:flex;align-items:center;gap:10px;font-size:14px;padding:10px 12px;background:var(--cream);border-radius:12px}
+.plist div .status{margin-left:auto}
+
+/* results */
+.winner{background:var(--pine);color:var(--cream);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.winner .wi{aspect-ratio:4/3;position:relative;background:var(--pine-2)}
+.winner .wi img{width:100%;height:100%;object-fit:cover}
+.winner .wi::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(22,54,40,.95))}
+.winner .wt{padding:0 22px 24px;margin-top:-70px;position:relative;z-index:1}
+.winner h2{font-family:var(--serif);font-size:clamp(28px,8vw,40px);line-height:1.05;font-weight:600;margin:6px 0}
+.winner p{color:rgba(246,238,226,.82);font-size:14px}
+.winner .crownb{display:inline-flex;gap:6px;align-items:center;background:var(--gold);color:var(--pine);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.winner .crownb svg{width:14px;height:14px}
+.rk{display:grid;gap:8px;margin-top:14px}
+.rkr{display:grid;grid-template-columns:30px 46px 1fr auto;gap:10px;align-items:center;padding:8px;border-radius:14px;background:#fff;border:1px solid var(--line);position:relative}
+.rkr .pos{font-family:var(--serif);font-weight:700;font-size:20px;text-align:center;color:var(--muted)}
+.rkr.p1 .pos{color:var(--gold)}
+.rkr.p1{border-color:var(--gold);background:#FFF8EA}
+.rkr img,.rkr .im{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--cream-2)}
+.rkr b{font-family:var(--serif);font-size:15.5px;font-weight:600;line-height:1.2;display:block}
+.rkr small{color:var(--muted);font-size:12px}
+.rkr .vv{text-align:right;font-weight:700;font-size:17px;padding-right:4px}
+.rkr .vv small{display:block;font-weight:500;font-size:10.5px}
+.rkr .vb{grid-column:3/5;height:5px;border-radius:5px;background:var(--cream-2);overflow:hidden;margin-top:-4px}
+.rkr .vb i{display:block;height:100%;background:var(--wine);border-radius:5px}
+.rkr.p1 .vb i{background:var(--gold)}
+.razti{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#fff;background:var(--ink);padding:3px 7px;border-radius:6px;margin-top:3px}
+.rkr.last{background:#F3EEE7;border-style:dashed}
+.tabs{display:flex;gap:4px;background:var(--cream-2);padding:4px;border-radius:999px;margin-top:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;padding:9px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.razti-card{display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--cream);border-radius:20px;padding:16px;margin-top:14px}
+.razti-card img,.razti-card .im{width:70px;height:70px;border-radius:14px;object-fit:cover;flex:none;background:#333}
+.razti-card small{color:var(--gold-2);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.razti-card b{font-family:var(--serif);font-size:19px;display:block;line-height:1.2}
+
+/* podium */
+.podium{background:linear-gradient(180deg,var(--maroon),var(--maroon-2));color:var(--cream);padding-top:66px}
+.podium .sec-head h2{color:#fff}.podium .sec-head h2 em{color:var(--gold-2)}
+.pods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pod{background:var(--card);color:var(--ink);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+.pod.p1{grid-column:1/-1;border:3px solid var(--gold);box-shadow:0 0 0 4px rgba(226,196,137,.25),0 20px 40px -20px rgba(0,0,0,.7)}
+.pod .pi{position:relative;aspect-ratio:4/3;background:var(--cream-2)}
+.pod.p1 .pi{aspect-ratio:16/10}
+.pod .pi img{width:100%;height:100%;object-fit:cover}
+.pod .pm{position:absolute;top:8px;left:8px;font-size:26px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.pod.p1 .pm{font-size:38px}
+.pod .pb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.pod .pb small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--wine)}
+.pod.p1 .pb small{color:#8A6420}
+.pod .pb b{font-family:var(--serif);font-size:16px;line-height:1.2}
+.pod.p1 .pb b{font-size:22px}
+.pod .pb span{font-size:12px;color:var(--muted)}
+@media(min-width:760px){html:not(.fm) .pods{grid-template-columns:1fr 1.25fr 1fr;align-items:end}html:not(.fm) .pod.p1{grid-column:auto;order:2}html:not(.fm) .pod.p2{order:1}html:not(.fm) .pod.p3{order:3}html:not(.fm) .pod.p1 .pi{aspect-ratio:4/3}}
+.podium + .sec{padding-top:40px}
+
+/* solo / pareja */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.duo-o{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px 10px}
+.duo-o .duo-i{font-size:28px;line-height:1}
+.duo-o b{font-size:14.5px}
+.duo-o small{font-size:12px;color:var(--muted)}
+.duo-o.on{border-color:var(--green);background:#EAF2EC;box-shadow:0 0 0 3px rgba(18,59,38,.12)}
+
+/* kitchen stepper */
+.kst{display:flex;gap:6px;margin-bottom:16px}
+.kst span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--muted);position:relative}
+.kst i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--cream-2);border:1.5px solid var(--line);font-size:12px}
+.kst i svg{width:13px;height:13px}
+.kst span.done{color:var(--green)}.kst span.done i{background:var(--green);border-color:var(--green);color:#fff}
+.kst span.now{color:var(--wine)}.kst span.now i{background:var(--wine);border-color:var(--wine);color:#fff}
+.status.plt{background:#F6EBD2;color:#7A5A1E}
+
+/* likes */
+.like{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#fff;background:rgba(31,26,21,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:5px 9px 5px 7px;border-radius:999px;line-height:1}
+.like svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
+.like.on{background:var(--wine);color:#fff}
+.like.on svg{fill:currentColor;animation:pop .35s}
+.like.own{background:rgba(31,26,21,.45)}
+.like.own svg{fill:currentColor}
+@keyframes pop{40%{transform:scale(1.35)}}
+.th .like{position:absolute;right:5px;bottom:5px}
+.th .x + .like, .th .like.own{right:5px;bottom:5px}
+.plated-prev .like{position:absolute;right:10px;bottom:10px;font-size:14px;padding:8px 12px 8px 10px}
+.plated-prev .like svg{width:18px;height:18px}
+.pcount .hl{display:inline-flex;align-items:center;gap:3px;margin-left:6px}
+.pcount .hl svg{width:11px;height:11px;fill:currentColor}
+.lb .like{font-size:14px;padding:9px 14px 9px 11px;margin-top:12px;background:rgba(255,255,255,.14)}
+.lb .like.on{background:var(--wine)}
+.lb .like svg{width:18px;height:18px}
+
+/* comments */
+.cms{display:grid;gap:12px;margin-top:14px}
+.cm{display:flex;gap:10px;align-items:flex-start}
+.cm .av{width:32px;height:32px;font-size:12px;margin-top:2px}
+.cmb{flex:1;min-width:0;background:var(--cream);border-radius:4px 16px 16px 16px;padding:9px 12px 8px}
+.cmh{display:flex;align-items:center;gap:6px;font-size:13px}
+.cmh time{margin-left:auto;font-size:11px;color:var(--muted)}
+.cmh .chef{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:var(--wine);color:#fff;padding:2px 6px;border-radius:5px}
+.cmb p{font-size:14.5px;margin-top:2px;white-space:pre-wrap;word-wrap:break-word}
+.cma{display:flex;align-items:center;gap:10px;margin-top:5px}
+.clk{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--muted);padding:2px 0}
+.clk svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.clk.on{color:var(--wine)}.clk.on svg{fill:currentColor;animation:pop .35s}
+.clk.own svg{fill:currentColor}
+.cdel{font-size:11.5px;color:var(--muted);text-decoration:underline}
+.cform{margin-top:16px;display:grid;gap:10px}
+.cform textarea{min-height:76px}
+.emo{display:flex;flex-wrap:wrap;gap:5px}
+.emo::-webkit-scrollbar{display:none}
+.emo button{flex:none;font-size:21px;width:38px;height:38px;border-radius:12px;background:var(--cream);border:1px solid var(--line)}
+.emo button:active{transform:scale(.9)}
+
+/* razzie voting */
+.vcat.c3,.vcat.c4,.vcat.c5{--catc:#2A211D;--catbg:#EDE8E4;--catring:rgba(42,33,29,.18)}
+.vstepper{margin:0 0 14px}
+.vs-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.vs-n{font-size:13px;font-weight:700;color:var(--muted);flex:none}.vs-n b{font-size:22px;color:var(--catc);font-family:var(--serif,inherit)}
+.vs-t{font-weight:700;font-size:15px;color:var(--ink,#2a211d);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-next{font-size:11.5px;color:var(--muted);white-space:nowrap;flex:none}
+.vs-track{list-style:none;margin:0 -6px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.vs-track li{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;min-width:0}
+.vs-track li:not(:first-child)::before{content:"";position:absolute;top:13px;right:50%;width:100%;height:2px;background:var(--line,#e5ddd2);z-index:0}
+.vs-track li.done::before,.vs-track li.now::before{background:var(--green)}
+.vs-dot{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--cream-2);color:var(--muted);border:2px solid var(--cream-2);transition:all .3s}
+.vs-track li.done .vs-dot{background:var(--green);border-color:var(--green);color:#fff}
+.vs-track li.now .vs-dot{background:var(--catc);border-color:var(--catc);color:#fff;transform:scale(1.12);box-shadow:0 0 0 4px color-mix(in srgb,var(--catc) 22%,transparent)}
+.vs-track small{font-size:9.5px;letter-spacing:-.01em;font-weight:600;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.vs-track li.now small{color:var(--catc);font-weight:800}
+.vs-track li.vs-rz:not(.now):not(.done) .vs-dot{border-style:dashed;border-color:#cfc4ba}
+.vtg{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.vtg em{font-style:normal;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.vtg .vtabs{margin-bottom:0}
+.vtg.vt-rz .vtabs span{background:#EDE8E4}
+.vtg.vt-rz .vtabs span.done{background:#E5DED8;color:#2A211D}
+.vtg.vt-rz .vtabs span.now{background:#2A211D}
+.panel.is-rz{background:#F3EFEB;border-color:#D8CFC7}
+.panel.is-rz .vbanner{background:linear-gradient(135deg,#2A211D,#4A3A33);box-shadow:inset 0 0 0 2px #E2A96B}
+.panel.is-rz .vbanner .eyebrow{color:#E2A96B}
+.panel.is-rz .cand .tick{font-size:15px}
+.vsplash.rzs-spl{background:radial-gradient(circle at 50% 40%,#4A3A33,#1A1311)}
+.vsplash.rzs-spl small{color:#E2A96B;opacity:1}
+.vgrp{display:flex;align-items:center;gap:8px}
+.vgrp span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;padding:5px 10px;border-radius:999px}
+.vgrp.vg-best span{background:#E4EEE7;color:var(--green)}
+.vgrp.vg-rz span{background:#2A211D;color:#E2A96B}
+.rzpicks .pickrow{background:#F3EFEB;border-color:#D8CFC7}
+/* awards */
+.aw.tie{flex-direction:column;align-items:stretch;gap:8px}
+.aw.tie .awh{display:flex;align-items:center;gap:12px}
+.aw.tie .awb span{font-size:12.5px;color:var(--muted)}
+.awl{display:flex;flex-direction:column;gap:6px}
+.awl a{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;background:rgba(255,255,255,.55);border-radius:12px;padding:6px}
+.awl .awi{width:48px!important;height:48px!important;border-radius:10px}
+.aw.rz .awl a{background:rgba(255,255,255,.08)}.aw.rz .awl .awn small,.aw.rz.tie .awb span{color:rgba(246,238,226,.7)}
+.awl .awn{display:flex;flex-direction:column;min-width:0}.awl .awn b{font-family:var(--serif);font-size:15px;line-height:1.2}.awl .awn small{font-size:12px;color:var(--muted)}
+.rv-wait{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:999px;background:var(--cream-2);color:var(--muted)}
+.reveal.dark .rv-wait{background:rgba(255,255,255,.1);color:rgba(246,238,226,.8)}
+.hostbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;background:#FFF4DA;border:2px dashed var(--gold);border-radius:18px;padding:14px 16px;margin-bottom:16px}
+.hostbar div{display:flex;flex-direction:column;gap:2px;flex:1;min-width:200px}.hostbar small{color:var(--muted);font-size:13px}
+.hostbar .btn{flex:1 1 220px}
+.hostbar.done{background:#EAF2EC;border:2px solid var(--green)}
+.reveal{text-align:center;padding:26px 10px 22px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.reveal .rv-ico{font-size:46px;animation:rvb 1.6s ease-in-out infinite}
+.reveal h2{font-family:var(--serif);font-size:28px;font-weight:600;margin:2px 0}
+.reveal p{color:var(--muted);margin-bottom:12px}
+.reveal.dark h2{color:var(--cream)}.reveal.dark p{color:rgba(246,238,226,.75)}
+.reveal .btn{font-size:16px;padding:15px 26px}
+@keyframes rvb{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.winner .wi.multi{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.winner .wi span{display:block;width:100%;height:100%;min-height:0;overflow:hidden}
+.winner .wi span img{width:100%;height:100%;object-fit:cover}
+.tphs.multi{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:96px}
+.tphs.multi .tph{width:46px!important;height:46px!important;border-radius:10px;border-width:1.5px}
+.awg{display:grid;grid-template-columns:1fr;gap:10px;max-width:900px;margin:0 auto}
+.aw{background:var(--card);color:var(--ink);border-radius:16px;text-decoration:none;display:flex;align-items:center;gap:12px;padding:10px;border:1.5px solid var(--gold)}
+.aw.big{border:2.5px solid var(--gold);background:linear-gradient(135deg,#FFF8EA,#F6E6C2);padding:12px}
+.aw .awm{font-size:22px;width:30px;text-align:center;flex:none}
+.aw .awi{width:64px;height:64px;border-radius:12px;overflow:hidden;flex:none;background:var(--cream-2)}
+.aw.big .awi{width:86px;height:86px}
+.aw .awi img{width:100%;height:100%;object-fit:cover}
+.aw .awi .ph svg{width:60%}.aw .awi .ph span{display:none}
+.aw .awb{display:flex;flex-direction:column;gap:2px;min-width:0}
+.aw .awb small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#8A6420}
+.aw .awb b{font-family:var(--serif);font-size:16px;line-height:1.2}
+.aw.big .awb b{font-size:20px}
+.aw .awb span{font-size:12px;color:var(--muted)}
+.aw.rz{background:#221A17;color:var(--cream);border-color:#3a2e29}
+.aw.rz.big{background:#2a1f1b;border-color:#8a6f5c}
+.aw.rz .awi{filter:grayscale(.55);background:#3a2e29}
+.aw.rz .awb small{color:#E2A96B}
+.aw.rz .awb span{color:#bfb3a6}
+.aw.empty{opacity:.6}
+.podium .sec-head h2{color:#fff}
+.awg + .rzs{margin-top:0}
+@media(min-width:760px){.awg{grid-template-columns:repeat(3,1fr)}.aw.big{grid-column:1/-1}.aw:not(.big){flex-direction:column;align-items:flex-start}.aw:not(.big) .awi{width:100%;height:120px}}
+.tabs button.rzt{color:#5a4a42}
+.tabs button.rzt.on{background:#2A211D;color:#E2A96B}
+.rkr.rz1{border-color:#2A211D;background:#EDE8E4}
+.rkr.rz1 .vb i{background:#2A211D}
+.rz-table .rkr .vb i{background:#6b5a4f}
+
+.rtabs{display:flex;flex-direction:column;gap:5px}
+.rtabs em{font-style:normal;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--muted);margin-top:4px}
+.rtabs .tabs{margin-top:0;display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:visible}
+@media(min-width:600px){.rtabs .tabs{grid-template-columns:repeat(4,1fr);border-radius:999px}}
+.rtabs .tabs button{flex:1 1 auto;padding:8px 10px;font-size:12.5px}
+.rzt-row{background:#E5DED8}
+/* my result */
+.myres{border:2px solid var(--gold)}
+.mywon{display:grid;gap:8px;margin-top:12px}
+.mw{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#FFF8EA,#F6E6C2);border:1.5px solid var(--gold)}
+.mw span{font-size:28px}
+.mw small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#8A6420}
+.mw b{font-family:var(--serif);font-size:18px}
+.mw.xrz{background:#221A17;border-color:#8a6f5c;color:var(--cream)}
+.mw.xrz small{color:#E2A96B}
+.mytot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mytot div{border-radius:14px;padding:12px;background:#E4EEE7;color:var(--green);text-align:center}
+.mytot div.xrz{background:#2A211D;color:var(--cream)}
+.mytot b{display:block;font-family:var(--serif);font-size:30px;line-height:1}
+.mytot small{display:block;font-size:12px;font-weight:600;margin-top:4px}
+.mytot em{display:block;font-style:normal;font-size:11.5px;opacity:.75;margin-top:2px}
+.mrs{display:grid;gap:6px;margin-top:8px}
+.mr{display:grid;grid-template-columns:28px 1fr auto 40px;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:var(--cream);font-size:14px}
+.mr.xrz{background:#F3EFEB}
+.mr span{font-size:18px}
+.mr em{font-style:normal;font-weight:700}
+.mr small{text-align:right;color:var(--muted);font-weight:600}
+/* double vote + single razzie */
+.vtabs.four{grid-template-columns:repeat(4,1fr)}
+.vtabs.four span{font-size:10.5px;padding:8px 2px;gap:2px}
+.vtabs.one{grid-template-columns:1fr}
+.vcat.c3{--catc:#B8862A;--catbg:#FBF3E2;--catring:rgba(184,134,42,.2)}
+.vcat.c4{--catc:#2A211D;--catbg:#EDE8E4;--catring:rgba(42,33,29,.18)}
+.dbls{display:grid;gap:10px;margin-top:14px}
+.dbls.anim .dblo{animation:cardIn .4s both}
+.dblo{display:flex;width:100%;min-width:0;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);border-radius:16px;background:#fff;padding:12px 14px;transition:all .2s}
+.dblo .dblc{font-size:26px;width:44px;height:44px;border-radius:12px;background:var(--cream);display:grid;place-items:center;flex:none}
+.dblo .dblt{flex:1;min-width:0}
+.dblo .dblt b{display:block;font-family:var(--serif);font-size:18px}
+.dblo .dblt small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dblo .dblx{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--muted);width:48px;text-align:center}
+.dblo.on{border-color:#B8862A;background:linear-gradient(135deg,#FFF8EA,#F6E6C2);box-shadow:0 0 0 4px rgba(184,134,42,.18);transform:scale(1.01)}
+.dblo.on .dblx{color:#fff;background:#B8862A;border-radius:12px;padding:4px 0;animation:pop .35s}
+.pickrow.x2{border-color:#B8862A;background:#FFF8EA}
+.x2b{display:inline-block;background:#B8862A;color:#fff;border-radius:6px;padding:1px 6px;font-size:10.5px;letter-spacing:0;margin-left:4px}
+.dblrow .dbl-ico{display:grid;place-items:center;font-size:18px;background:#FBF3E2!important}
+.rzt-row.one{grid-template-columns:1fr!important}
+/* final table */
+.ftab{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:10px;font-size:13.5px}
+.ftab th{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:0 4px;text-align:center}
+.ftab th.l,.ftab td.l{text-align:left}
+.ftab td{background:#fff;padding:8px 4px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer}
+.ftab td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px;width:34px;font-family:var(--serif);font-weight:700;font-size:16px;color:var(--muted)}
+.ftab td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0}
+.ftab td.tot{font-weight:800;font-size:16px;color:var(--ink);width:44px}
+.ftab td:nth-child(3),.ftab td:nth-child(4),.ftab td:nth-child(5){width:30px;color:var(--muted)}
+.ftab .fd{display:flex;align-items:center;gap:8px;min-width:0}
+.ftab .fd img,.ftab .fd .im{width:36px;height:36px;border-radius:8px;object-fit:cover;flex:none;background:var(--cream-2)}
+.ftab .fd b{display:block;font-family:var(--serif);font-size:14px;line-height:1.2}
+.ftab .fd small{display:block;font-size:11px;color:var(--muted)}
+.ftab .fd em{display:inline-block;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:5px;padding:2px 6px;margin-top:3px}
+.ftab tr.first td{background:#FFF8EA;border-color:var(--gold)}
+.ftab tr.first td.tot{color:#8A6420}
+.ftab tr.last td{background:#EDE8E4;border-color:#bfb3a6}
+.upl2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;border:1.5px dashed var(--gold);border-radius:16px;padding:18px 10px;background:#FFFBF2;cursor:pointer;overflow:hidden}
+.upb svg{width:28px;height:28px;color:var(--wine)}
+.upb b{font-size:15px}
+.upb small{color:var(--muted);font-size:12px}
+.upb:active{transform:scale(.98)}
+.upb input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+/* razzies */
+.rzg{display:grid;grid-template-columns:1fr;gap:10px;max-width:900px;margin:0 auto}
+.rz{background:#221A17;color:var(--cream);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #3a2e29}
+.rz.big{border:2px solid #8a6f5c;padding:12px;background:#2a1f1b}
+.rz .rzi{position:relative;width:72px;height:72px;border-radius:12px;overflow:hidden;flex:none;background:#3a2e29;filter:grayscale(.55)}
+.rz.big .rzi{width:96px;height:96px}
+.rz .rzi img{width:100%;height:100%;object-fit:cover}
+.rz .rzi .ph svg{width:60%}.rz .rzi .ph span{display:none}
+.rz .rzm{font-size:22px;flex:none;width:30px;text-align:center}
+.rz .rzb{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rz .rzb small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#E2A96B}
+.rz .rzb b{font-family:var(--serif);font-size:16px;line-height:1.2}
+.rz.big .rzb b{font-size:20px}
+.rz .rzb span{font-size:12px;color:#bfb3a6}
+.rz .rzb em{font-family:var(--serif);font-size:13px;color:#d9cbbb}
+.rzs.dark .sec-head h2{color:#fff}.rzs.dark .sec-head h2 em{color:#E2A96B}.rzs.dark .sec-head p{color:rgba(246,238,226,.7)}
+.rzs:not(.dark) .sec-head{margin-bottom:14px}
+@media(min-width:760px){html:not(.fm) .rzg{grid-template-columns:repeat(3,1fr)}html:not(.fm) .rz.big{grid-column:1/-1}html:not(.fm) .rz:not(.big){flex-direction:column;align-items:flex-start}html:not(.fm) .rz:not(.big) .rzi{width:100%;height:120px}}
+
+/* archive */
+.arch{background:var(--cream-2);position:relative}
+.arch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 10px;margin-top:16px}
+@media(min-width:760px){html:not(.fm) .arch-grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+.ap{border-radius:16px;overflow:hidden;background:#fff;padding:7px 7px 0;box-shadow:var(--shadow);transform:rotate(var(--rot,0deg));transition:transform .2s;cursor:zoom-in}
+.ap:hover{transform:rotate(0) scale(1.02)}
+.ap img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.ap span{display:block;font-family:var(--serif);font-style:italic;font-size:14px;text-align:center;padding:7px 0 9px;color:var(--muted)}
+.ap.big{grid-column:1/-1}
+.arch-note{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:16px}
+.arch-note b{font-family:var(--serif);font-size:17px;display:block}
+.arch-note small{color:var(--muted);font-size:13px}
+.arch-note .crw{width:48px;height:48px;border-radius:50%;background:var(--pine);color:var(--gold-2);display:grid;place-items:center;flex:none}
+.arch-note .crw svg{width:24px;height:24px}
+.arch-note .wthumb{margin-left:auto;width:58px;height:58px;border-radius:12px;overflow:hidden;flex:none;padding:0;border:2px solid #fff;box-shadow:0 4px 12px -6px rgba(40,25,10,.5);cursor:zoom-in}
+.arch-note .wthumb img{width:100%;height:100%;object-fit:cover}
+.arch-note .lbl{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--wine)}
+
+/* admin */
+.adm-list{display:grid;gap:8px;margin-top:12px}
+.adm-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--cream);border-radius:12px;font-size:14px}
+.adm-row .sp{flex:1;min-width:0}
+.adm-row .sp small{display:block;color:var(--muted);font-size:12px}
+.mini-btn{font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.mini-btn.dng{color:var(--wine);border-color:#E8C6C2}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.toggle:last-child{border:0}
+.toggle small{display:block;color:var(--muted);font-size:12.5px}
+.sw{width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--pine)}.sw.on::after{transform:translateX(18px)}
+.addrow{display:flex;gap:8px;margin-top:12px}
+.addrow .inp{padding:11px 13px}
+
+/* modal / sheet */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(18,14,10,.55);display:flex;align-items:flex-end;justify-content:center;animation:fd .2s}
+@media(min-width:700px){html:not(.fm) .ov{align-items:center}}
+@keyframes fd{from{opacity:0}}
+.sheet{background:var(--card);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + var(--sab));max-height:88vh;overflow:auto;animation:up .25s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:700px){html:not(.fm) .sheet{border-radius:24px}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sheet h2{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.15}
+.sheet p{color:var(--muted);font-size:14px;margin-top:6px}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:-8px auto 14px}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(10,8,6,.94);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.lb img{max-width:100%;max-height:80vh;object-fit:contain}
+.lb .cap{color:#ddd;font-size:13px;margin-top:10px;text-align:center;padding:0 20px}
+.lb .lx{position:absolute;top:calc(14px + var(--sat));right:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+.lb .nv{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+.lb .nv.l{left:10px}.lb .nv.r{right:10px}
+.lb svg{width:20px;height:20px}
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--sab));transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:12px 18px;border-radius:999px;font-size:14px;font-weight:500;z-index:100;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:up .25s;max-width:calc(100% - 32px);text-align:center}
+.loading{display:grid;place-items:center;min-height:50vh;color:var(--muted);font-family:var(--serif);font-style:italic;font-size:17px;gap:8px;text-align:center}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--wine);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+.mt{margin-top:14px}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">
+      <span class="mark"><svg width="20" height="16" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M6 40h52"/><path d="M11 40a21 21 0 0 1 42 0"/><circle cx="32" cy="14" r="3"/></svg></span>
+      <span><small>Edición 2026</small><b>Concurso de cocina navideño</b></span>
+    </a>
+    <nav class="topnav" id="topnav"></nav>
+    <button class="bell hidden" id="bell" data-act="notifs" aria-label="Notificaciones"></button>
+    <button class="me" id="mebtn" data-act="who"></button>
+  </div>
+</header>
+<div id="banner"></div>
+<main id="view"><div class="loading"><div class="spin"></div>Precalentando el horno…</div></main>
+<nav class="bnav" id="bnav"></nav>
+<div id="layer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="supa.js"></script>
+<script>
+/* Android Chrome "Desktop site": force the mobile layout and scale it to the phone */
+(function(){
+  function fit(){
+    const el = document.documentElement;
+    const sw = Math.min(screen.width, screen.height) <= 0 ? 0 : (matchMedia('(orientation: landscape)').matches ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height));
+    const touch = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+    const phone = touch && Math.min(screen.width, screen.height) < 600;
+    const vw = window.innerWidth / (parseFloat(el.style.zoom) || 1);
+    if (phone && sw && vw > sw * 1.4){ el.classList.add('fm'); el.style.zoom = (vw / sw).toFixed(3); }
+    else if (el.classList.contains('fm') && !(phone && vw > sw * 1.4)){ el.classList.remove('fm'); el.style.zoom = ''; }
+  }
+  fit(); window.addEventListener('resize', fit);
+})();
+/* =========================================================
+   Concurso de Platos de Navidad — app
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40) || uid();
+const LS = { get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v) }catch(e){} } };
+
+const ICON = {
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+  pan:'<circle cx="10" cy="14" r="6"/><path d="M16 14h6"/><path d="M8 3.5c0 1.5 1.2 1.5 1.2 3.2M11.5 3.5c0 1.5 1.2 1.5 1.2 3.2"/>',
+  vote:'<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V4h8v6"/><path d="M10 7l1.6 1.5L14.5 5.5"/>',
+  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4.5M16 6h3a3 3 0 0 1-3 4.5"/><path d="M12 13v3.5M8.5 20h7M9.5 16.5h5V20h-5z"/>',
+  cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  left:'<path d="M15 5l-7 7 7 7"/>', right:'<path d="M9 5l7 7-7 7"/>',
+  cloche:'<path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><circle cx="12" cy="8.5" r="1.3"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+  crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  knife:'<path d="M4 20L18 6c1.5-1.5 2.5-.5 2 1L9 20z"/><path d="M4 20l3-3"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
+};
+const ic = (n, w) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${w?`width="${w}" height="${w}"`:''}>${ICON[n]}</svg>`;
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.5 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
+const CLOCHE = '<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 40h52"/><path d="M11 40a21 21 0 0 1 42 0"/><circle cx="32" cy="14" r="3"/><path d="M20 30a12 12 0 0 1 6-7" opacity=".6"/></svg>';
+
+const ALLERGENS = [
+  ['gluten','Gluten','🌾'],['crustaceos','Crustáceos','🦐'],['huevo','Huevo','🥚'],['pescado','Pescado','🐟'],
+  ['cacahuetes','Cacahuetes','🥜'],['soja','Soja','🫘'],['lacteos','Lácteos','🥛'],['frutos','Frutos de cáscara','🌰'],
+  ['apio','Apio','🥬'],['mostaza','Mostaza','🟡'],['sesamo','Sésamo','⚪'],['sulfitos','Sulfitos','🍷'],
+  ['altramuces','Altramuces','🌼'],['moluscos','Moluscos','🦪']
+];
+const ALG = Object.fromEntries(ALLERGENS.map(a => [a[0], a]));
+const CATS = [
+  {k:'presentacion', t:'Presentación', sub:'El más bonito, el más aesthetic, el más cool', ico:'✨'},
+  {k:'elaboracion',  t:'Elaboración',  sub:'El que más curro, técnica y mimo ha llevado', ico:'🔪'},
+  {k:'sabor',        t:'Sabor',        sub:'El que estaba de rechupete', ico:'😋'}
+];
+const RZ = [
+  {k:'razzie', t:'Razzie', short:'El peor plato', sub:'El peor plato del concurso. Con cariño, pero sin piedad', ico:'🫠'}
+];
+const DBL = {k:'double', t:'Tu voto doble', short:'Voto doble', sub:'¿Qué categoría te importa más? Ese voto valdrá el doble', ico:'✖️2', group:'dbl'};
+const VSTEPS = [...CATS.map(c=>({...c, group:'top'})), DBL, ...RZ.map(c=>({...c, group:'rz'}))];
+const VKEYS = VSTEPS.map(c=>c.k);              // presentacion, elaboracion, sabor, double, razzie
+const DISHKEYS = ['presentacion','elaboracion','sabor','razzie'];
+const PTS = (v, k) => v.double===k ? 2 : 1;      // points a vote gives in category k
+// Álbum de navidades anteriores: añade años/fotos aquí (las fotos van en img/)
+const ARCHIVE = [
+  {year:2025, winner:'Verobao de carrillada', chef:'Vero', wimg:'img/verobao.jpg', photos:['2025_1','2025_2','2025_3','2025_8','2025_4','2025_6','2025_7'].map(n=>({src:'img/'+n+'.jpg'}))},
+  {year:2024, winner:'ObreQuiche', chef:'Lucía', wimg:'img/obrequiche.jpg', photos:['2024_8','2024-1','2024','2024_9','2024_10','obrequiche','2024_7','2024_6','2024_5','2024_4','2024_3'].map(n=>({src:'img/'+n+'.jpg'}))},
+  {year:2023, winner:'Tronco de embutido', chef:'Ismael', wimg:'img/tronco2.jpg', photos:['2023_4','2023_1','2023_5','2023_2','2023_3','2023_6','tronco2'].map(n=>({src:'img/'+n+'.jpg'}))},
+  {year:2022, winner:'Matahambre', chef:'Juandi', photos:[{src:'img/2022.jpg'}]},
+  {year:2019, photos:[{src:'img/2019.jpg'}]},
+  {year:2018, winner:'Green-browni', chef:'Juandi', photos:['2018_1','2018_2','2018_3'].map(n=>({src:'img/'+n+'.jpg'}))},
+  {year:2016, photos:[{src:'img/2016.jpg'},{src:'img/2016_2.jpg'},{src:'img/2016_3.jpg'}]},
+  {year:2015, photos:[{src:'img/2015_1.jpg'}]},
+];
+let archYear = ARCHIVE[0].year;
+const PHRASES = ['Culera, ¡eso lo has comprado!','¿Eso lo has hecho tú? Di, di, di','Matambre pa cenar, wooo','Mortadela con aceitunas del Mercadona','¿Unas delicatessen?','Aaaa beber…'];
+const AVC = ['#9B2C2C','#1E4534','#B07A2A','#5B3A6B','#2E5E7A','#7C4B2A','#3F6B3A','#A04A6A'];
+const avColor = id => { let h=0; for (const c of String(id)) h = (h*31 + c.charCodeAt(0))>>>0; return AVC[h % AVC.length]; };
+const initials = n => String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+
+/* ---------------- state ---------------- */
+const S = { people:{}, dishes:{}, photos:{}, votes:{}, likes:{}, comments:{}, clikes:{}, config:{}, ready:false };
+let MODE = 'loading';        // 'live' | 'demo' | 'loading'
+let LIVE = null;             // {db,user,assets}
+let IS_OWNER = false;
+let SUPA_MODE = false;
+let me = null;
+let ACC = null;            // this viewer's account id (live)
+let actAs = LS.get('cpn-act');  // test mode / owner: act as another cook
+let filter = 'all';
+let resTab = 'general';
+let draft = null;            // registration draft
+let edraft = null, editing = false; // dish edit draft
+let vdraft = null; let vAnimStep = -1;           // vote draft
+let uploading = {};          // dishId -> count
+let staleNote = '';
+
+const people = () => Object.values(S.people).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+const dishes = () => Object.values(S.dishes).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+const nameOf = id => S.people[id]?.name || '¿?';
+const chefsLabel = ids => { const n = (ids||[]).map(nameOf); return n.length<2 ? (n[0]||'') : n.slice(0,-1).join(', ') + ' & ' + n[n.length-1]; };
+const myDish = () => me ? dishes().find(d => (d.chefs||[]).includes(me)) : null;
+const dishPhotos = (did, kind) => Object.values(S.photos).filter(p => p.dishId===did && (!kind || p.kind===kind)).sort((a,b)=>a.createdAt-b.createdAt);
+const coverOf = d => {
+  if (d.status==='plated' && d.platedPhoto && S.photos[d.platedPhoto]) return S.photos[d.platedPhoto];
+  const ps = dishPhotos(d.id,'process'); return ps[ps.length-1] || null;
+};
+const commentsOf = did => Object.values(S.comments).filter(c => c.dishId===did).sort((a,b)=>a.at-b.at);
+const clikesOf = cid => Object.values(S.clikes).filter(l => l.commentId===cid);
+const EMOJIS = ['💩','🤮','❤️','😂','🤤','😋','🔥','👏','😍','😱','🤢','💀','🫠','🙈','👨‍🍳','🏆'];
+function notifications(){
+  if (!me || !S.people[me]) return [];
+  const mineD = new Set(dishes().filter(d=>d.chefs.includes(me)).map(d=>d.id));
+  const out = [];
+  Object.values(S.comments).forEach(c => { if (mineD.has(c.dishId) && c.by!==me) out.push({id:'c'+c.id, type:'comment', by:c.by, at:c.at, dishId:c.dishId, cid:c.id, text:c.text}); });
+  Object.values(S.likes).forEach(l => { const p = S.photos[l.photoId]; if (p && mineD.has(p.dishId) && l.by!==me) out.push({id:'l'+l.id, type:'like', by:l.by, at:l.at||0, dishId:p.dishId, pid:p.id}); });
+  Object.values(S.clikes).forEach(l => { const c = S.comments[l.commentId]; if (c && c.by===me && l.by!==me) out.push({id:'k'+l.id, type:'clike', by:l.by, at:l.at||0, dishId:c.dishId, cid:c.id, text:c.text}); });
+  return out.sort((a,b)=>b.at-a.at).slice(0,50);
+}
+let nfOpen = false, nfSeenSnap = 0, lastUnread = 0;
+function unreadCount(){ const seen = S.people[me]?.notifSeen || 0; return notifications().filter(n=>n.at>seen).length; }
+function renderBell(){
+  const b = $('#bell'); if (!b) return;
+  const reg = me && S.people[me];
+  b.classList.toggle('hidden', !reg); if (!reg){ b.innerHTML=''; return; }
+  const n = unreadCount();
+  b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg>${n?`<span class="bd">${n>9?'9+':n}</span>`:''}`;
+  if (n > lastUnread){ b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); }
+  lastUnread = n;
+  if (nfOpen) drawNotifs();
+}
+function drawNotifs(){
+  let el = $('#nfpop'); if (!el){ el = document.createElement('div'); el.id='nfpop'; el.className='nf-pop'; document.body.appendChild(el); }
+  const ns = notifications();
+  const txt = n => n.type==='comment' ? `<b>${esc(nameOf(n.by))}</b> ha comentado en tu plato <q>${esc(n.text)}</q>`
+    : n.type==='like' ? `A <b>${esc(nameOf(n.by))}</b> le gusta una foto de tu plato`
+    : `A <b>${esc(nameOf(n.by))}</b> le gusta tu comentario <q>${esc(n.text)}</q>`;
+  const ico = n => n.type==='comment' ? '💬' : '❤️';
+  el.innerHTML = `<h3>Notificaciones${ns.length?'':''}</h3>${ns.length ? ns.map(n=>`<button class="nf ${n.at>nfSeenSnap?'new':''}" data-act="opennf" data-v="${esc(n.id)}">
+      <span class="av" style="background:${avColor(n.by)}">${esc(initials(nameOf(n.by)))}<span class="ty">${ico(n)}</span></span>
+      <span class="tx">${txt(n)}<time>${timeAgo(n.at)}</time></span>
+      ${n.type==='like' && S.photos[n.pid] ? `<span class="th2">${img(S.photos[n.pid])}</span>` : ''}
+      ${n.at>nfSeenSnap?'<span class="dot"></span>':''}</button>`).join('') : `<div class="nf-empty">🔔 Aún no tienes notificaciones.<br>Cuando alguien comente tu plato o le dé ♥ a tus fotos, aparecerá aquí.</div>`}`;
+}
+function toggleNotifs(force){
+  nfOpen = force ?? !nfOpen;
+  if (nfOpen){
+    nfSeenSnap = S.people[me]?.notifSeen || 0; drawNotifs();
+    const latest = notifications()[0]?.at || 0;
+    if (latest > nfSeenSnap) B.setSeen(latest).then(renderBell).catch(()=>{});
+  } else { $('#nfpop')?.remove(); }
+}
+document.addEventListener('click', e => { if (nfOpen && !e.target.closest('#nfpop') && !e.target.closest('#bell')) toggleNotifs(false); }, true);
+function timeAgo(t){ const m = Math.round((Date.now()-t)/60000); if (m<1) return 'ahora'; if (m<60) return 'hace '+m+' min'; const h=Math.round(m/60); if (h<24) return 'hace '+h+' h'; return fmtTime(t); }
+function vComments(d){
+  const cs = commentsOf(d.id); const reg = me && S.people[me]; const mine = reg && d.chefs.includes(me);
+  return `<div class="panel" id="coms"><h2>El muro de la queja</h2><p>Deja un comentario al chef · ${cs.length ? cs.length+' comentario'+(cs.length>1?'s':'') : 'aún no hay ninguno. ¡Rompe el hielo!'}</p>
+    ${cs.length?`<div class="cms">${cs.map(c=>{ const n = clikesOf(c.id).length, own = c.by===me, liked = !!(me && S.clikes[c.id+'__'+me]), chef = d.chefs.includes(c.by);
+      return `<div class="cm" id="cm-${esc(c.id)}">${av(c.by)}<div class="cmb"><div class="cmh"><b>${esc(nameOf(c.by))}</b>${chef?'<span class="chef">Chef</span>':''}<time>${timeAgo(c.at)}</time></div><p>${esc(c.text)}</p>
+        <div class="cma">${own ? (n?`<span class="clk own">${HEART}${n}</span>`:'') : `<button class="clk ${liked?'on':''}" data-act="clike" data-v="${esc(c.id)}" aria-label="Me gusta">${HEART}${n||''}</button>`}${own||IS_OWNER?`<button class="cdel" data-act="cdel" data-v="${esc(c.id)}">Borrar</button>`:''}</div></div></div>`; }).join('')}</div>`:''}
+    ${reg ? `<div class="cform"><textarea id="ctext" class="inp" maxlength="300" placeholder="${mine?'Contesta a tus fans… o a tus haters':'¿Qué te parece este plato? Desahógate, chef…'}"></textarea>
+      <div class="emo">${EMOJIS.map(e=>`<button data-act="emo" data-v="${e}" aria-label="${e}">${e}</button>`).join('')}</div>
+      <button class="btn wine block" data-act="csend" data-v="${esc(d.id)}">Enviar comentario</button></div>`
+    : `<button class="btn line block mt" data-act="who">${ic('user')}Regístrate para comentar</button>`}
+  </div>`;
+}
+const likesOf = pid => Object.values(S.likes).filter(l => l.photoId===pid);
+const iLiked = pid => !!(me && S.likes[pid+'__'+me]);
+const dishLikes = d => visiblePhotos(d).reduce((n,p)=>n+likesOf(p.id).length, 0);
+const isOwnPhoto = p => { const d = S.dishes[p.dishId]; return !!(me && d && d.chefs.includes(me)); };
+function likeBtn(p, cls=''){
+  const n = likesOf(p.id).length, own = isOwnPhoto(p);
+  if (own) return n ? `<span class="like own ${cls}" title="Me gusta en tu foto">${HEART}${n}</span>` : '';
+  return `<button class="like ${iLiked(p.id)?'on':''} ${cls}" data-act="like" data-v="${esc(p.id)}" aria-label="Me gusta">${HEART}${n||''}</button>`;
+}
+const visiblePhotos = d => { const ps = dishPhotos(d.id,'process'); if (d.status==='plated' && S.photos[d.platedPhoto]) ps.push(S.photos[d.platedPhoto]); return ps; };
+
+function phase(){
+  const ds = dishes(), plated = ds.filter(d=>d.status==='plated');
+  const allPlated = ds.length>=2 && plated.length===ds.length;
+  const votingOpen = allPlated || !!S.config.forceVoting;
+  const voters = people(), voted = voters.filter(p=>S.votes[p.id]);
+  const resultsOpen = votingOpen && ((voters.length>0 && voted.length===voters.length) || !!S.config.forceResults);
+  let idx = ds.length===0 ? 0 : (ds.some(d=>d.status==='cooking') ? 1 : 2); if (votingOpen) idx = 3; if (resultsOpen) idx = 4;
+  return {ds, plated, allPlated, votingOpen, voters, voted, resultsOpen, idx};
+}
+
+/* ---------------- photos ---------------- */
+const blobCache = new Map(), blobLoading = new Set();
+function photoSrc(p){
+  if (!p) return '';
+  if (p.data) return p.data;
+  if (p.url) return p.url;
+  if (p.assetId) return '/_blob/' + p.assetId;
+  if (p.blob){
+    if (blobCache.has(p.id)) return blobCache.get(p.id);
+    if (!blobLoading.has(p.id) && LIVE){
+      blobLoading.add(p.id);
+      LIVE.db.doc('blobs/'+p.id).get().then(s => {
+        const d = s.exists ? s.data().data : '';
+        if (d){ blobCache.set(p.id, d); document.querySelectorAll(`img[data-pid="${p.id}"]`).forEach(i=>{ i.src = d; i.classList.remove('hidden'); }); }
+      }).catch(()=>{}).finally(()=>blobLoading.delete(p.id));
+    }
+  }
+  return '';
+}
+function img(p, cls='', alt=''){
+  if (!p) return '';
+  const s = photoSrc(p);
+  return `<img data-pid="${esc(p.id)}" ${s?`src="${esc(s)}"`:''} class="${cls}${s?'':' hidden'}" alt="${esc(alt)}" loading="lazy">`;
+}
+function placeholder(text='Aún en los fogones'){ return `<div class="ph">${CLOCHE}<span>${esc(text)}</span></div>`; }
+
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
+const IN_WEBVIEW = /\bwv\b|; wv\)|FBAN|FBAV|Instagram|WhatsApp/i.test(navigator.userAgent);
+const withTimeout = (p, ms, msg) => Promise.race([p, new Promise((_,rej)=>setTimeout(()=>rej(new Error(msg)), ms))]);
+function readAsDataURL(file){ return new Promise((res,rej)=>{ const r = new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>rej(new Error('No se pudo leer el archivo')); r.readAsDataURL(file); }); }
+function loadImg(src){ return new Promise((res,rej)=>{ const i = new Image(); i.onload=()=>res(i); i.onerror=()=>rej(new Error('Formato de imagen no compatible')); i.src = src; }); }
+async function decodeImage(file){
+  // 1) createImageBitmap respects EXIF rotation and is the lightest on Android
+  if (window.createImageBitmap){
+    try { return await createImageBitmap(file, {imageOrientation:'from-image'}); } catch(e){}
+    try { return await createImageBitmap(file); } catch(e){}
+  }
+  // 2) object URL  3) FileReader data URL (works with Android content:// files)
+  let url = null;
+  try { url = URL.createObjectURL(file); return await loadImg(url); } catch(e){} finally { if (url) setTimeout(()=>URL.revokeObjectURL(url), 1000); }
+  return await loadImg(await readAsDataURL(file));
+}
+function dataURLtoBlob(d){ const [h, b] = d.split(','); const bin = atob(b); const a = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return new Blob([a], {type: (h.match(/:(.*?);/)||[])[1] || 'image/jpeg'}); }
+async function compress(file, maxDim=1600, q=.82){
+  if (file.type && !/^image\//.test(file.type)) throw new Error('Eso no es una imagen');
+  const im = await withTimeout(decodeImage(file), 30000, 'La foto tarda demasiado en abrirse');
+  const W = im.width || im.naturalWidth, H = im.height || im.naturalHeight;
+  if (!W || !H) throw new Error('No se pudo leer la foto');
+  const s = Math.min(1, maxDim/Math.max(W,H)); const w = Math.max(1,Math.round(W*s)), h = Math.max(1,Math.round(H*s));
+  const c = document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d');
+  x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(im,0,0,w,h);
+  if (im.close) try{ im.close(); }catch(e){}
+  let blob = await new Promise(r=>{ try{ c.toBlob(r,'image/jpeg',q); }catch(e){ r(null); } });
+  if (!blob) blob = dataURLtoBlob(c.toDataURL('image/jpeg', q));
+  return {blob, w, h, canvas:c};
+}
+function upBtns(kind, did, multiple, title, hint){
+  return `<div class="upl2 mt">
+      <label class="upb"><input type="file" accept="image/*" capture="environment" data-upload="${kind}" data-dish="${esc(did)}">${ic('cam')}<b>Hacer foto</b><small>Con la cámara</small></label>
+      <label class="upb"><input type="file" accept="image/*" ${multiple?'multiple':''} data-upload="${kind}" data-dish="${esc(did)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg><b>Galería</b><small>${multiple?'Puedes elegir varias':'Elige una foto'}</small></label>
+    </div>
+    ${IN_WEBVIEW?`<div class="note" style="background:#FBEDEA;color:var(--wine-2)">${ic('info')}<span>Parece que has abierto la web dentro de otra app (WhatsApp, Instagram…). Si no te deja subir fotos, ábrela en <b>Chrome</b> desde el menú ⋮ → «Abrir en Chrome».</span></div>`:''}`;
+}
+function canvasToFitDataURL(canvas){
+  // db documents are capped at 256 KiB: shrink until it fits
+  let c = canvas, q = .78, out = c.toDataURL('image/jpeg', q);
+  while (out.length > 235000){
+    if (q > .5) q -= .08;
+    else { const n=document.createElement('canvas'); n.width=Math.round(c.width*.8); n.height=Math.round(c.height*.8); n.getContext('2d').drawImage(c,0,0,n.width,n.height); c=n; }
+    out = c.toDataURL('image/jpeg', q);
+  }
+  return out;
+}
+
+/* ---------------- backend ---------------- */
+const B = {
+  async addPerson(name, self=false){
+    name = name.trim().replace(/\s+/g,' '); if (!name) return null;
+    const existing = people().find(p => p.name.toLowerCase()===name.toLowerCase());
+    const acc = self ? (MODE==='live' ? ACC : 'demo-'+uid()) : null;
+    if (existing){
+      if (!self) return existing.id;
+      if (existing.accountId){ const e = new Error('dup'); e.code='dup'; throw e; }
+      // pre-added by the organizer and not yet claimed: claim it
+      if (MODE==='live' && acc) await LIVE.db.doc('people/'+existing.id).update({accountId: acc});
+      if (acc) existing.accountId = acc; return existing.id;
+    }
+    let id = slug(name); if (S.people[id]) id += '-' + uid().slice(-3);
+    const doc = {name, createdAt: Date.now()}; if (acc) doc.accountId = acc;
+    if (MODE==='live') await LIVE.db.doc('people/'+id).set(doc);
+    S.people[id] = {id, ...doc}; return id;
+  },
+  async setSeen(t){
+    if (!me || !S.people[me]) return;
+    if (MODE==='live') await LIVE.db.doc('people/'+me).update({notifSeen: t});
+    S.people[me].notifSeen = t;
+  },
+  async setPartner(id, pid){
+    if (MODE==='live') await LIVE.db.doc('people/'+id).update({partner: pid});
+    if (S.people[id]) S.people[id].partner = pid;
+  },
+  async removePerson(id){ if (MODE==='live') await LIVE.db.doc('people/'+id).delete(); delete S.people[id]; },
+  async createDish(d){
+    const id = uid(); const doc = {...d, status:'cooking', createdAt: Date.now()};
+    if (MODE==='live') await LIVE.db.doc('dishes/'+id).set(doc);
+    S.dishes[id] = {id, ...doc}; return id;
+  },
+  async updateDish(id, patch){ if (MODE==='live') await LIVE.db.doc('dishes/'+id).update(patch); Object.assign(S.dishes[id], patch); },
+  async deleteDish(id){
+    for (const p of dishPhotos(id)) await B.deletePhoto(p.id);
+    for (const c of commentsOf(id)) await B.deleteComment(c.id);
+    if (MODE==='live') await LIVE.db.doc('dishes/'+id).delete(); delete S.dishes[id];
+  },
+  async addPhoto(dishId, kind, file){
+    const id = uid();
+    const base = {dishId, kind, by: me, createdAt: Date.now()};
+    if (MODE==='live'){
+      const {blob, w, h, canvas} = await compress(file);
+      let doc = {...base, w, h};
+      let stored = false;
+      if (LIVE.assets){
+        try { const a = await LIVE.assets.upload(blob); doc.assetId = a.id; doc.url = a.url; stored = true; } catch(e){ /* fall back to db */ }
+      }
+      if (!stored){ const data = canvasToFitDataURL(canvas); await LIVE.db.doc('blobs/'+id).set({data}); blobCache.set(id, data); doc.blob = true; }
+      await LIVE.db.doc('photos/'+id).set(doc);
+      S.photos[id] = {id, ...doc};
+    } else {
+      const {canvas, w, h} = await compress(file, 1200);
+      S.photos[id] = {id, ...base, w, h, data: canvas.toDataURL('image/jpeg', .8)};
+    }
+    return id;
+  },
+  async deletePhoto(id){
+    const p = S.photos[id];
+    if (MODE==='live'){
+      await LIVE.db.doc('photos/'+id).delete();
+      if (p?.blob) await LIVE.db.doc('blobs/'+id).delete().catch(()=>{});
+      if (p?.assetId && LIVE.assets) LIVE.assets.delete(p.assetId).catch(()=>{});
+      for (const l of likesOf(id)) await LIVE.db.doc('likes/'+l.id).delete().catch(()=>{});
+    }
+    for (const l of likesOf(id)) delete S.likes[l.id];
+    delete S.photos[id];
+  },
+  async addComment(dishId, text){
+    const id = uid(); const doc = {dishId, by: me, text, at: Date.now()};
+    if (MODE==='live') await LIVE.db.doc('comments/'+id).set(doc);
+    S.comments[id] = {id, ...doc};
+  },
+  async deleteComment(id){
+    for (const l of Object.values(S.clikes).filter(l=>l.commentId===id)){ if (MODE==='live') await LIVE.db.doc('clikes/'+l.id).delete().catch(()=>{}); delete S.clikes[l.id]; }
+    if (MODE==='live') await LIVE.db.doc('comments/'+id).delete();
+    delete S.comments[id];
+  },
+  async toggleCLike(cid){
+    const id = cid + '__' + me;
+    if (S.clikes[id]){ delete S.clikes[id]; if (MODE==='live') await LIVE.db.doc('clikes/'+id).delete(); }
+    else { const doc = {commentId: cid, by: me, at: Date.now()}; S.clikes[id] = {id, ...doc}; if (MODE==='live') await LIVE.db.doc('clikes/'+id).set(doc); }
+  },
+  async toggleLike(pid){
+    const id = pid + '__' + me;
+    if (S.likes[id]){ delete S.likes[id]; if (MODE==='live') await LIVE.db.doc('likes/'+id).delete(); }
+    else { const doc = {photoId: pid, by: me, at: Date.now()}; S.likes[id] = {id, ...doc}; if (MODE==='live') await LIVE.db.doc('likes/'+id).set(doc); }
+  },
+  async vote(voter, picks){
+    const doc = {...picks, at: Date.now()};
+    if (MODE==='live') await LIVE.db.doc('votes/'+voter).set(doc);
+    S.votes[voter] = {id:voter, ...doc};
+  },
+  async clearVote(voter){ if (MODE==='live') await LIVE.db.doc('votes/'+voter).delete(); delete S.votes[voter]; },
+  async setConfig(patch){
+    const next = {...S.config, ...patch}; delete next.id;
+    if (MODE==='live') await LIVE.db.doc('config/main').set(next);
+    S.config = next;
+  },
+  async resetVotes(){ for (const id of Object.keys(S.votes)) await B.clearVote(id); if (S.config.resultsPublic) await B.setConfig({resultsPublic:false}); },
+  async resetAll(){
+    await B.resetVotes();
+    for (const d of dishes()) await B.deleteDish(d.id);
+    for (const p of Object.keys(S.photos)) await B.deletePhoto(p);
+    await B.setConfig({forceVoting:false, forceResults:false, resultsPublic:false});
+  }
+};
+
+/* ---------------- live sync ---------------- */
+function subscribeLive(){
+  const db = LIVE.db; let first = 0; const need = 8;
+  const timer = setTimeout(()=>{ if (!S.ready){ staleNote = 'No consigo conectar con la cocina central. Revisa tu conexión: los datos pueden no estar al día.'; S.ready = true; render(); } }, 10000);
+  const done = snap => { if (!snap.metadata.fromCache && ++first >= need){ clearTimeout(timer); staleNote=''; } if (!S.ready && first>=need){ S.ready = true; } };
+  const err = e => { clearTimeout(timer); if (!S.ready){ S.ready = true; } if (e.code==='revoked') staleNote = 'Has perdido el acceso a esta página.'; else staleNote = 'Se perdió la conexión con los datos compartidos. Recarga la página.'; scheduleRender(); };
+  const col = (name, key) => db.collection(name).onSnapshot(s => {
+    const o = {}; s.docs.forEach(d => o[d.id] = {id:d.id, ...d.data()}); S[key] = o; done(s); scheduleRender();
+  }, err);
+  col('people','people'); col('dishes','dishes'); col('photos','photos'); col('votes','votes'); col('likes','likes'); col('comments','comments'); col('clikes','clikes');
+  db.doc('config/main').onSnapshot(s => { S.config = s.exists ? {...s.data()} : {}; done(s); scheduleRender(); }, err);
+  // first render after a short wait even if cache only
+  setTimeout(()=>{ if (!S.ready){ S.ready = true; render(); } }, 3500);
+}
+
+/* ---------------- demo data ---------------- */
+function rng(seed){ let s = seed; return () => (s = (s*16807) % 2147483647) / 2147483647; }
+function demoImg(seed, pal, plated){
+  const r = rng(seed*997+13);
+  const bg = plated ? ['#2B2420','#EFE6D8','#1E3A2D','#5A2A26'][seed%4] : ['#3A322C','#E8DFD2','#2C2A27'][seed%3];
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="${bg}"/>`;
+  for (let i=0;i<14;i++) s += `<circle cx="${r()*400}" cy="${r()*500}" r="${2+r()*4}" fill="#C8A15A" opacity="${.15+r()*.3}"/>`;
+  if (plated){
+    s += `<circle cx="200" cy="250" r="160" fill="#000" opacity=".18"/><circle cx="200" cy="244" r="158" fill="#FBF7F0"/><circle cx="200" cy="244" r="150" fill="none" stroke="#C8A15A" stroke-width="3"/><circle cx="200" cy="244" r="110" fill="#F4EEE4"/>`;
+    for (let i=0;i<6;i++){ const a=r()*6.28, d=r()*40; s += `<ellipse cx="${200+Math.cos(a)*d}" cy="${244+Math.sin(a)*d}" rx="${30+r()*35}" ry="${18+r()*25}" transform="rotate(${r()*180} ${200+Math.cos(a)*d} ${244+Math.sin(a)*d})" fill="${pal[i%pal.length]}"/>`; }
+    for (let i=0;i<10;i++){ const a=r()*6.28, d=50+r()*40; s += `<circle cx="${200+Math.cos(a)*d}" cy="${244+Math.sin(a)*d}" r="${3+r()*5}" fill="${['#3F7A3A','#9B2C2C','#E2C489'][i%3]}"/>`; }
+    s += `<path d="M60 470 q30-40 70-20" stroke="#2E5A3A" stroke-width="6" fill="none"/><circle cx="345" cy="70" r="16" fill="#9B2C2C"/><rect x="340" y="48" width="10" height="7" fill="#C8A15A"/>`;
+  } else {
+    s += `<rect x="285" y="240" width="120" height="26" rx="12" fill="#1a1a1a" transform="rotate(-18 285 240)"/><circle cx="185" cy="270" r="150" fill="#1C1C1C"/><circle cx="185" cy="270" r="132" fill="#2A2A2A"/>`;
+    for (let i=0;i<16;i++){ const a=r()*6.28, d=r()*100; s += `<ellipse cx="${185+Math.cos(a)*d}" cy="${270+Math.sin(a)*d}" rx="${10+r()*22}" ry="${8+r()*14}" fill="${pal[i%pal.length]}" opacity=".95"/>`; }
+    for (let i=0;i<4;i++) s += `<path d="M${130+i*35} 110 q-14-24 0-48 q14-24 0-48" stroke="#fff" stroke-width="5" fill="none" opacity=".18"/>`;
+  }
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s + '</svg>');
+}
+function loadDemo(){
+  const P = ['Vero','Pao','Dani','Lucía','Marcos','Irene','Javi','Sara'];
+  S.people = {}; P.forEach((n,i)=>{ const id=slug(n); S.people[id] = {id, name:n, createdAt:i}; });
+  S.dishes = {}; S.photos = {}; S.votes = {}; S.likes = {}; S.comments = {}; S.clikes = {}; S.config = {};
+  const t0 = Date.now() - 6*3600e3;
+  const D = [
+    ['d1','Canelones de la abuela Carmen','Con bechamel de las de antes y mucho queso gratinado.',['lucia','marcos'],['gluten','lacteos','huevo'],['#E8C27A','#C8743A','#F3E2B8'],3,true],
+    ['d2','Croquetas de ibérico y trufa','Cremosas por dentro, crujientes por fuera. 48 h de reposo.',['dani'],['gluten','lacteos','huevo'],['#C98A3E','#A8642A','#E7B56A'],4,true],
+    ['d3','Tarta de queso con turrón','La de La Viña, pero con turrón de Jijona.',['pao'],['lacteos','huevo','frutos'],['#F1D9A8','#E6C27E','#B97B3C'],2,false],
+    ['d4','Cordero lechal a baja temperatura','Doce horas de horno y un poco de fe.',['irene','javi'],['sulfitos'],['#8A4B2E','#B5703F','#5E7A3A'],1,false],
+    ['d5','Pan bao de langostinos: la venganza','El campeón vuelve a por el doblete.',['vero','sara'],['gluten','crustaceos','soja','sesamo'],['#F5EFE6','#E58A6A','#7AA05A'],0,false],
+  ];
+  D.forEach(([id,name,desc,chefs,allergens,pal,np,plated],i)=>{
+    S.dishes[id] = {id,name,desc,chefs,allergens,status:plated?'plated':(id==='d4'?'plating':'cooking'),createdAt:t0+i*1000};
+    for (let k=0;k<np;k++){ const pid=id+'p'+k; S.photos[pid] = {id:pid,dishId:id,kind:'process',by:chefs[0],createdAt:t0+3600e3*(k+1)+i*60e3,data:demoImg(i*10+k,pal,false)}; }
+    if (plated){ const pid=id+'f'; S.photos[pid]={id:pid,dishId:id,kind:'plated',by:chefs[0],createdAt:t0+5*3600e3+i*60e3,data:demoImg(i*10+7,pal,true)}; S.dishes[id].platedPhoto=pid; S.dishes[id].platedAt=t0+5*3600e3; }
+  });
+  demoLikes(); demoComments();
+}
+function demoComments(){
+  const C = [['d1','marcos','¡Esa bechamel tiene pinta de abuela de verdad! 🤤'],['d1','sara','Me pido el trozo del borde 🙌'],['d1','lucia','Gracias!! Receta familiar 👨‍🍳'],['d2','vero','48 horas de reposo… esto va en serio 🔥'],['d4','dani','¿Doce horas? Respeto máximo 👏']];
+  C.forEach(([d,by,text],i)=>{ if (!S.dishes[d]) return; const id='c'+i; S.comments[id]={id,dishId:d,by,text,at:Date.now()-(5-i)*1800e3}; });
+  S.comments['c9']={id:'c9',dishId:'d3',by:'dani',text:'Esa tarta tiene una pinta brutal 🤤 ¿me guardas un trozo?',at:Date.now()-20*60e3};
+  S.comments['c8']={id:'c8',dishId:'d1',by:'pao',text:'¡Qué ganas de probarlos!',at:Date.now()-3*3600e3};
+  S.clikes['c8__lucia']={id:'c8__lucia',commentId:'c8',by:'lucia',at:Date.now()-2*3600e3};
+  S.clikes['c0__vero']={id:'c0__vero',commentId:'c0',by:'vero'}; S.clikes['c0__pao']={id:'c0__pao',commentId:'c0',by:'pao'}; S.clikes['c3__dani']={id:'c3__dani',commentId:'c3',by:'dani'};
+}
+function demoLikes(){
+  const r = rng(7); const ps = Object.values(S.photos);
+  people().forEach(pp => ps.forEach(ph => { const d = S.dishes[ph.dishId]; if (d && !d.chefs.includes(pp.id) && r() < .35){ const id = ph.id+'__'+pp.id; S.likes[id] = {id, photoId:ph.id, by:pp.id, at:Date.now()-Math.floor(r()*5*3600e3)}; } }));
+}
+function demoPlateAll(){
+  dishes().forEach((d,i)=>{ if (d.status!=='plated'){ const pid=d.id+'f'; S.photos[pid]={id:pid,dishId:d.id,kind:'plated',by:d.chefs[0],createdAt:Date.now(),data:demoImg(i*10+7,['#E58A6A','#C8A15A','#7AA05A','#F1D9A8'],true)}; Object.assign(d,{status:'plated',platedPhoto:pid,platedAt:Date.now()}); } });
+}
+function demoVoteAll(){
+  const ds = dishes().filter(d=>d.status==='plated'); const r = rng(42);
+  people().forEach(p => { if (S.votes[p.id]) return; const ok = ds.filter(d=>!d.chefs.includes(p.id)); if (!ok.length) return;
+    const pick = () => ok[Math.floor(Math.pow(r(),1.6)*ok.length)].id;
+    const bad = () => ok[ok.length-1-Math.floor(Math.pow(r(),1.6)*ok.length)].id;
+    S.votes[p.id] = {id:p.id, presentacion:pick(), elaboracion:pick(), sabor:pick(), double:CATS[Math.floor(r()*3)].k, razzie:bad(), at:Date.now()}; });
+}
+
+/* ---------------- UI helpers ---------------- */
+function catSplash(i){
+  const c = VSTEPS[i]; const rz = c.group==='rz', dbl = c.group==='dbl'; const el = document.createElement('div'); el.className = 'vcat c'+i;
+  el.innerHTML = `<div class="vsplash ${rz?'rzs-spl':''}"><div><div class="si">${c.ico}</div>
+    <small>${'Paso '+(i+1)+' de '+VSTEPS.length+' · '}${rz ? 'Llega el Razzie' : dbl ? 'Tu voto doble' : 'Los mejores'}</small>
+    <b>${rz?'El peor plato':c.t}</b><p>${rz?'Vota al <u>peor</u> plato del concurso':c.sub}</p></div></div>`;
+  document.body.appendChild(el); setTimeout(()=>el.remove(), rz?2200:1600);
+}
+function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2600); }
+function modal(html, onMount){
+  const L = $('#layer'); const ov = document.createElement('div'); ov.className='ov'; ov.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+  const close = () => ov.remove();
+  ov.addEventListener('click', e => { if (e.target===ov) close(); });
+  L.appendChild(ov); onMount && onMount(ov.querySelector('.sheet'), close); return close;
+}
+function confirmBox(title, text, ok='Confirmar', danger=false){
+  return new Promise(res => {
+    modal(`<h2>${title}</h2><p>${text}</p><div class="row"><button class="btn line" data-r="0">Cancelar</button><button class="btn ${danger?'wine':'pine'}" data-r="1">${ok}</button></div>`, (sh, close) => {
+      sh.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { close(); res(b.dataset.r==='1'); });
+    });
+  });
+}
+let lbList = [], lbIdx = 0, lbRedraw = null;
+function lightbox(list, idx){
+  lbList = list; lbIdx = idx;
+  const L = $('#layer'); const el = document.createElement('div'); el.className='lb';
+  const draw = () => { const p = lbList[lbIdx]; const d = S.dishes[p.dishId];
+    const pic = p.src ? `<img src="${esc(p.src)}" alt="">` : img(p,'',d?.name);
+    const cap = p.src ? esc(p.cap||'') : `${p.kind==='plated'?'<b>Emplatado final</b> · ':''}${esc(d?.name||'')} · ${fmtTime(p.createdAt)}`;
+    el.innerHTML = `<button class="lx" data-lb="x" aria-label="Cerrar">${ic('x')}</button>${lbList.length>1?`<button class="nv l" data-lb="p">${ic('left')}</button><button class="nv r" data-lb="n">${ic('right')}</button>`:''}${pic}<div class="cap">${cap} · ${lbIdx+1}/${lbList.length}</div>${p.src?'':likeBtn(p)}`; };
+  draw(); lbRedraw = () => { if (el.isConnected) draw(); else lbRedraw = null; };
+  el.addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (!b){ if (e.target===el) el.remove(); return; }
+    if (b.dataset.lb==='x') el.remove(); if (b.dataset.lb==='p'){ lbIdx=(lbIdx-1+lbList.length)%lbList.length; draw(); } if (b.dataset.lb==='n'){ lbIdx=(lbIdx+1)%lbList.length; draw(); } });
+  let sx=null; el.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  el.addEventListener('touchend',e=>{ if(sx==null)return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50 && lbList.length>1){ lbIdx=(lbIdx+(dx<0?1:-1)+lbList.length)%lbList.length; draw(); } sx=null; });
+  L.appendChild(el);
+}
+const fmtTime = t => { if (!t) return ''; const d = new Date(t); const now = new Date();
+  const hm = d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+  return d.toDateString()===now.toDateString() ? hm : d.toLocaleDateString('es-ES',{day:'numeric',month:'short'}) + ' · ' + hm; };
+const av = (id, cls='') => `<span class="av ${cls}" style="background:${avColor(id)}">${esc(initials(nameOf(id)))}</span>`;
+const statusBadge = d => d.status==='plated' ? '<span class="badge pl">Emplatado y finalizado</span>' : (d.status==='cooking' && !dishPhotos(d.id,'process').length) ? '<span class="badge reg">Registrado</span>' : '<span class="badge">En los fogones</span>';
+const algIcons = a => (a||[]).map(k => ALG[k] ? `<span title="${ALG[k][1]}">${ALG[k][2]}</span>` : '').join('');
+
+/* ---------------- render ---------------- */
+let renderQueued = false, renderPending = false;
+function scheduleRender(){ if (renderQueued) return; renderQueued = true; requestAnimationFrame(()=>{ renderQueued=false; render(); lbRedraw && lbRedraw(); }); }
+function typing(){ const a = document.activeElement; return a && $('#view').contains(a) && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type!=='file'; }
+document.addEventListener('focusout', () => setTimeout(()=>{ if (renderPending && !typing()){ renderPending=false; render(); } }, 50));
+
+let lastRoute = null;
+function render(){
+  if (MODE==='loading') return;
+  if (MODE==='live' && !S.ready){ $('#view').innerHTML = '<div class="loading"><div class="spin"></div>Precalentando el horno…</div>'; return; }
+  if (typing()){ renderPending = true; return; }
+  me = resolveMe();
+  const r = (location.hash.slice(1) || 'inicio');
+  const ph = phase();
+  // chrome
+  const navItems = [['inicio','Inicio','home'],['galeria','Galería','grid'],['cocina','Mi plato','pan'],['votar','Votar','vote',!ph.votingOpen],['resultados','Resultados','trophy',!ph.resultsOpen]];
+  const active = r.startsWith('plato-') ? 'galeria' : r;
+  $('#bnav').innerHTML = navItems.map(([h,t,i,l]) => `<a href="#${h}" class="${active===h?'on':''}">${ic(i)}${t}${l?`<span class="lk">${ic('lock',13)}</span>`:''}</a>`).join('');
+  $('#topnav').innerHTML = navItems.map(([h,t,i,l]) => `<a href="#${h}" class="${active===h?'on':''}">${t}${l?' 🔒':''}</a>`).join('');
+  renderBell();
+  $('#mebtn').innerHTML = me && S.people[me] ? `${av(me)}${esc(nameOf(me))}${switchOn()?' ⇄':''}` : `<span class="av" style="background:rgba(246,238,226,.2)">${ic('user',14)}</span>Registrarme`;
+  $('#banner').innerHTML = MODE==='demo'
+    ? `<div class="banner">Vista previa con datos de ejemplo · nada se guarda${LIVE?' · <button data-act="exit-demo">Volver a los datos reales</button>':''}</div>`
+    : actAs && me===actAs ? `<div class="banner">Modo prueba: estás actuando como ${esc(nameOf(actAs))} · <button data-act="stopact">Volver a ser tú</button></div>`
+    : (staleNote ? `<div class="banner" style="background:#F3D7D3;color:var(--wine-2)">${esc(staleNote)}</div>` : '');
+
+  let html;
+  if (r==='inicio' || r==='galeria') html = vHome(ph);
+  else if (r==='cocina') html = vKitchen(ph);
+  else if (r==='votar') html = vVote(ph);
+  else if (r==='resultados') html = vResults(ph);
+  else if (r==='admin') html = vAdmin(ph);
+  else if (r.startsWith('plato-')) html = vDish(r.slice(6), ph);
+  else html = vHome(ph);
+  const y = window.scrollY;
+  $('#view').innerHTML = html;
+  if (r !== lastRoute){
+    if (r==='galeria') requestAnimationFrame(()=>{ const g=$('#gal'); g && window.scrollTo({top:g.getBoundingClientRect().top+window.scrollY-70}); });
+    else window.scrollTo(0,0);
+  } else window.scrollTo(0,y);
+  lastRoute = r;
+}
+
+/* ----- home ----- */
+function dishCard(d){
+  const c = coverOf(d), n = visiblePhotos(d).length;
+  return `<a class="dcard" href="#plato-${esc(d.id)}">
+    <div class="ph-wrap">${c ? img(c,'',d.name) : placeholder(d.status==='plated'?'Emplatado':'Aún sin fotos')}${statusBadge(d)}${(dishLikes(d)||commentsOf(d.id).length)?`<span class="pcount">${dishLikes(d)?`<span class="hl" style="margin:0">${HEART}${dishLikes(d)}</span>`:''}${commentsOf(d.id).length?`<span class="hl"${dishLikes(d)?'':' style="margin:0"'}>💬${commentsOf(d.id).length}</span>`:''}</span>`:''}</div>
+    <div class="body"><h3>${esc(d.name)}</h3><span class="by">por ${esc(chefsLabel(d.chefs))}</span>${d.allergens?.length?`<div class="algs">${algIcons(d.allergens)}</div>`:''}</div></a>`;
+}
+function vHome(ph){
+  const ds = ph.ds;
+  const stageOf = d => d.status==='plated' ? 'plated' : (d.status==='cooking' && !dishPhotos(d.id,'process').length ? 'registered' : 'cooking');
+  const cnt = k => ds.filter(d=>stageOf(d)===k).length;
+  const fl = filter==='all' ? ds : ds.filter(d=>stageOf(d)===filter);
+  const my = myDish();
+  const steps = [['Registro','user'],['Fogones','pan'],['Emplatado','cloche'],['Votación','vote'],['Resultados','trophy']];
+  let msg;
+  if (ph.idx===0) msg = `<div class="bar"><b>Se abren las inscripciones.</b> Aún no hay platos: ¿quién rompe el hielo?</div>`;
+  else if (ph.idx===1 || ph.idx===2) msg = `<div class="bar"><b>${ph.plated.length} de ${ds.length}</b> platos emplatados · la votación se abre cuando estén todos${ds.length<2?' (y haya al menos 2)':''}<div class="meter"><i style="width:${ds.length?ph.plated.length/ds.length*100:0}%"></i></div></div>`;
+  else if (ph.idx===3) msg = `<div class="bar"><b>¡Votación abierta!</b> Han votado ${ph.voted.length} de ${ph.voters.length}<div class="meter"><i style="width:${ph.voters.length?ph.voted.length/ph.voters.length*100:0}%"></i></div></div><a class="btn wine" href="#votar" style="padding:10px 16px">Votar</a>`;
+  else msg = `<div class="bar"><b>¡Ya hay veredicto!</b> El jurado ha hablado.</div><a class="btn wine" href="#resultados" style="padding:10px 16px">Ver</a>`;
+  const isMe = me && S.people[me];
+  let ctaMain;
+  if (isMe && S.votes[me]) ctaMain = `<a class="btn wine" href="#resultados">${ic('trophy')}Ver resultados</a>`;
+  else if (ph.votingOpen) ctaMain = `<a class="btn wine" href="#votar">${ic('vote')}Ir a la votación</a>`;
+  else if (!isMe) ctaMain = `<button class="btn wine" data-act="who">${ic('user')}Registrarme como cocinero</button>`;
+  else if (!my) ctaMain = `<a class="btn wine" href="#cocina">${ic('knife')}Registrar mi plato</a>`;
+  else if (my.status==='cooking') ctaMain = `<a class="btn wine" href="#cocina">${ic('cam')}Subir fotos de mi plato</a>`;
+  else if (my.status==='plating') ctaMain = `<a class="btn wine" href="#cocina">${ic('cam')}Subir foto del emplatado</a>`;
+  else ctaMain = `<a class="btn wine" href="#plato-${esc(my.id)}">${ic('check')}Ver mi plato emplatado</a>`;
+  const ticker = PHRASES.map(p=>`<span>${p}</span><i>✦</i>`).join('');
+  return `
+  <section class="hero">
+    <div class="hero-photo" role="img" aria-label="Mesa navideña decorada"><div class="hp a"></div><div class="hp b"></div></div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow light">Navidad 2026 · Preparen sus cuchillos</span>
+        <h1>Concurso de cocina <em class="g">navideño</em></h1>
+        <p class="lead"><b>«Verobao de Gypsy»</b> tiene los días contados. El plato que gane bautizará el grupo de WhatsApp durante todo el año que viene. ¿Serás tú quien le ponga nombre?</p>
+        <div class="cta-row">${ctaMain}<a class="btn ghost" href="#galeria">Ver la galería</a></div>
+      </div>
+    </div>
+    <svg class="snow" viewBox="0 0 1200 44" preserveAspectRatio="none"><path fill="currentColor" d="M0 30 C120 10 220 40 340 24 S560 6 700 26 S940 40 1060 18 S1180 20 1200 26 V44 H0Z"/></svg>
+  </section>
+  <div class="wrap"><div class="phase">
+    <div class="steps">${steps.map(([t,i],k)=>`<div class="step ${k<ph.idx?'done':k===ph.idx?'now':''}"><span class="dot">${ic(k<ph.idx?'check':i)}</span>${t}</div>`).join('')}</div>
+    <div class="phase-msg">${msg}</div>
+  </div></div>
+
+  ${ph.resultsOpen ? (revealed(ph) ? vPodium() : `<section class="sec podium"><div class="wrap">${vRevealCta(true)}</div></section>`) : ''}
+  <section class="sec" id="gal"><div class="wrap">
+    <div class="sec-head"><span class="eyebrow">En directo desde las cocinas</span><h2>Galería de <em>platos</em></h2><div class="bow">✦</div><p>Cotillea el proceso de cada concursante mientras van subiendo fotos.</p></div>
+    ${ds.length ? `<div class="chips">
+      <button class="chip ${filter==='all'?'on':''}" data-act="filter" data-v="all">Todos<span class="n">${ds.length}</span></button>
+      <button class="chip ${filter==='registered'?'on':''}" data-act="filter" data-v="registered">Registrados<span class="n">${cnt('registered')}</span></button>
+      <button class="chip ${filter==='cooking'?'on':''}" data-act="filter" data-v="cooking">En los fogones<span class="n">${cnt('cooking')}</span></button>
+      <button class="chip ${filter==='plated'?'on':''}" data-act="filter" data-v="plated">Emplatados y finalizados<span class="n">${cnt('plated')}</span></button>
+    </div>
+    ${fl.length ? `<div class="grid">${fl.map(dishCard).join('')}</div>` : `<div class="empty mt"><h3>Por aquí nada todavía</h3><p>Paciencia, que lo bueno se hace esperar.</p></div>`}`
+    : `<div class="empty"><div style="width:70px;margin:0 auto;color:var(--gold)">${CLOCHE}</div><h3>La mesa está vacía</h3><p>Aún no se ha apuntado nadie. El primero elige sitio en la mesa.</p>${me && S.people[me] ? `<a class="btn wine" href="#cocina">${ic('knife')}Registrar mi plato</a>` : `<button class="btn wine" data-act="who">${ic('user')}Registrarme como cocinero</button>`}</div>`}
+  </div></section>
+
+  <div class="ticker" aria-hidden="true"><div>${ticker}${ticker}</div></div>
+  <section class="sec how"><div class="wrap">
+    <div class="sec-head"><span class="eyebrow light">Las reglas de la casa</span><h2>Cómo <em>funciona</em></h2><p>Cuatro fases. Cuatro premios. Y un Razzie.</p></div>
+    <div class="hsteps">
+      <div class="hstep"><div class="top-row"><span class="hic">${ic('user')}</span><span class="num">01</span></div><h3>Apúntate</h3><p>Elige quién eres (solo o en pareja), ponle nombre a tu plato y avisa de los alérgenos.</p></div>
+      <div class="hstep"><div class="top-row"><span class="hic">${ic('pan')}</span><span class="num">02</span></div><h3>A los fogones</h3><p>Sube fotos del proceso: el sofrito, el desastre y la remontada. Todos lo ven en directo.</p></div>
+      <div class="hstep"><div class="top-row"><span class="hic"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 40h52"/><path d="M11 40a21 21 0 0 1 42 0"/><circle cx="32" cy="14" r="3"/></svg></span><span class="num">03</span></div><h3>Emplata</h3><p>Foto final del plato. Una vez emplatado, no hay retoques ni marcha atrás.</p></div>
+      <div class="hstep"><div class="top-row"><span class="hic">${ic('vote')}</span><span class="num">04</span></div><h3>Vota</h3><p>Vota al mejor en presentación, elaboración y sabor (uno vale doble, tú eliges) y al peor plato. A tu propio plato no, listillo.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    ${vThrone(ph)}
+  </div></section>
+  ${vArchive()}
+  <footer><div class="serif">Hecho con mantequilla y cariño</div><div>Concurso de cocina navideño · 2026</div>${(IS_OWNER||!LIVE)?'<button data-act="nav" data-v="admin">Panel de organización</button>':''}</footer>`;
+}
+
+function vArchive(){
+  const yrs = ARCHIVE.filter(a=>a.photos.length || a.winner);
+  const cur = yrs.find(a=>a.year===archYear) || yrs[0]; if (!cur) return '';
+  const rots = ['-1.5deg','1.2deg','-.8deg','1.6deg','-1.2deg','.9deg'];
+  return `<section class="sec arch" id="album"><div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Hemeroteca</span><h2>Navidades <em>anteriores</em></h2><div class="bow">✦</div><p>Para que nadie olvide de dónde venimos (ni qué llevábamos puesto).</p></div>
+    <div class="chips">${yrs.map(a=>`<button class="chip ${a.year===cur.year?'on':''}" data-act="year" data-v="${a.year}">${a.year}${a.photos.length?`<span class="n">${a.photos.length}</span>`:''}</button>`).join('')}</div>
+    ${cur.winner?`<div class="arch-note"><span class="crw">${ic('crown')}</span><span><small class="lbl">Plato ganador ${cur.year}</small><b>${esc(cur.winner)}</b><small>de ${esc(cur.chef)}${cur.group?` · el grupo pasó a llamarse «${esc(cur.group)}»`:''}</small></span>${cur.wimg?`<button class="wthumb" data-act="winlb" aria-label="Ver foto del plato ganador"><img src="${esc(cur.wimg)}" alt="${esc(cur.winner)}"></button>`:''}</div>`:''}
+    ${cur.photos.length ? `<div class="arch-grid">${cur.photos.map((p,i)=>`<button class="ap" style="--rot:${rots[i%rots.length]}" data-act="archlb" data-i="${i}"><img src="${esc(p.src)}" alt="Navidad ${cur.year}" loading="lazy"><span>${esc(p.cap||'Navidad '+cur.year)}</span></button>`).join('')}</div>`
+      : `<div class="empty mt"><h3>Fotos en camino</h3><p>Las fotos de ${cur.year} están todavía en el móvil de alguien.</p></div>`}
+  </div></section>`;
+}
+
+// Resultados: aunque ya hayan votado todos, cada uno los descubre pulsando «Ver resultados»
+function resSig(){ return 'r:'+Object.keys(S.votes).sort().join(','); }
+let revMem = null;
+// Cata es quien ve los resultados primero y decide cuándo hacerlos públicos
+const normName = t => (t||'').toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+function hostId(){ if (S.config.hostId && S.people[S.config.hostId]) return S.config.hostId; const p = people().find(x=>normName(x.name)==='cata'); return p ? p.id : null; }
+const hostName = () => { const h = hostId(); return h ? S.people[h].name : 'Cata'; };
+const isHost = () => !!me && me===hostId();
+const resPublic = () => !!S.config.resultsPublic;
+function revealed(ph){ if (!ph.resultsOpen) return false; if (!resPublic() && !isHost()) return false; let v=revMem; try{ v = localStorage.getItem('cpn-rev') ?? revMem; }catch(_){}
+  return v===resSig(); }
+function doReveal(){ revMem = resSig(); try{ localStorage.setItem('cpn-rev', revMem); }catch(_){} }
+function vRevealCta(dark){
+  if (!resPublic() && !isHost()) return `<div class="reveal ${dark?'dark':''}"><div class="rv-ico">🤫</div><span class="eyebrow ${dark?'light':''}">Votación cerrada</span>
+    <h2>¡Ya han votado todos!</h2><p>Los resultados los tiene <b>${esc(hostName())}</b>. Atentos, que los va a anunciar en voz alta… 🥁</p>
+    <span class="rv-wait">Aparecerán aquí en cuanto ${esc(hostName())} los haga públicos</span></div>`;
+  if (!resPublic() && isHost()) return `<div class="reveal ${dark?'dark':''}"><div class="rv-ico">🎤</div><span class="eyebrow ${dark?'light':''}">Solo para ti, ${esc(hostName())}</span>
+    <h2>¡Ya han votado todos!</h2><p>Eres la única persona que puede ver los resultados ahora. Míralos, prepara el anuncio y luego hazlos públicos para el resto.</p>
+    <button class="btn wine" data-act="reveal">${ic('trophy')}Ver resultados en privado</button></div>`;
+  return `<div class="reveal ${dark?'dark':''}"><div class="rv-ico">🏆</div><span class="eyebrow ${dark?'light':''}">Votación cerrada</span>
+    <h2>¡Ya han votado todos!</h2><p>Los resultados están listos. Respira hondo…</p>
+    <button class="btn wine" data-act="reveal">${ic('trophy')}Ver resultados</button></div>`;
+}
+function vThrone(ph){
+  // When this year's results are out, the new champion takes the throne automatically
+  const w = revealed(ph) ? ranking('general').filter(r=>r.pos===1 && r.n>0) : [];
+  if (w.length){
+    return `<div class="throne">
+      <div class="tphs ${w.length>1?'multi':''}">${w.slice(0,4).map(r=>{ const cv=coverOf(r.d); return `<button class="tph" data-act="lb" data-dish="${esc(r.d.id)}" data-i="${visiblePhotos(r.d).length-1}" aria-label="Ver foto del plato ganador">${cv?img(cv,'',r.d.name):placeholder('')}</button>`; }).join('')}</div>
+      <div><span class="eyebrow">${ic('crown')}Campeón vigente · 2026</span><h3>${w.map(r=>esc(r.d.name)+' de '+esc(chefsLabel(r.d.chefs))).join(' y ')}</h3></div>
+    </div>`;
+  }
+  return `<div class="throne">
+      <button class="tph" data-act="champlb" aria-label="Ver foto del Verobao de carrillada"><img src="img/verobao.jpg" alt="Verobao de carrillada de Vero"></button>
+      <div><span class="eyebrow">${ic('crown')}Campeón vigente · 2025</span><h3>El Verobao de carrillada de Vero</h3></div>
+    </div>`;
+}
+function awardCard(z, rz){
+  const big = z.k==='general' || z.k==='razzie';
+  if (!z.rows.length) return `<div class="aw ${rz?'rz':''} ${big?'big':''} empty"><span class="awm">${z.ico}</span><div class="awb"><small>${z.t}</small><b>Sin votos</b></div></div>`;
+  const r = z.rows[0]; const cv = coverOf(r.d);
+  if (z.rows.length>1) return `<div class="aw tie ${rz?'rz':''} ${big?'big':''}">
+    <div class="awh"><span class="awm">${z.ico}</span><div class="awb"><small>${z.t} · empate</small><span>${z.rows.length} platos con ${r.n} ${unit(z.k,r.n)}</span></div></div>
+    <div class="awl">${z.rows.map(x=>{ const c=coverOf(x.d); return `<a href="#plato-${esc(x.d.id)}"><span class="awi">${c?img(c,'',x.d.name):placeholder('')}</span><span class="awn"><b>${esc(x.d.name)}</b><small>${esc(chefsLabel(x.d.chefs))}</small></span></a>`; }).join('')}</div></div>`;
+  return `<a class="aw ${rz?'rz':''} ${big?'big':''}" href="#plato-${esc(r.d.id)}">
+    <span class="awm">${z.ico}</span><div class="awi">${cv?img(cv,'',r.d.name):placeholder('')}</div>
+    <div class="awb"><small>${z.t}${z.rows.length>1?' · empate':''}</small><b>${z.rows.map(x=>esc(x.d.name)).join(' & ')}</b><span>${z.rows.map(x=>esc(chefsLabel(x.d.chefs))).join(' y ')} · ${r.n} ${unit(z.k,r.n)}</span></div></a>`;
+}
+function vAwards(dark, which){
+  const a = awards();
+  const topH = `<div class="sec-head" style="margin-top:30px"><span class="eyebrow ${dark?'light':''}">Los 4 premios</span><h2>Lo <em>mejor</em> de 2026</h2></div><div class="awg">${a.top.map(z=>awardCard(z,false)).join('')}</div>`;
+  const rzH = `<div class="rzs ${dark?'dark':''}"><div class="sec-head" style="margin-top:34px"><span class="eyebrow ${dark?'light':''}">Y ahora, lo que nadie quiere ganar…</span><h2>El <em>Razzie</em> 2026</h2><p>El peor plato del concurso. Con cariño, pero sin piedad.</p></div><div class="awg">${a.rz.map(z=>awardCard(z,true)).join('')}</div></div>`;
+  return (which!=='rz'?topH:'') + (which!=='top'?rzH:'');
+}
+function vMyResult(d){
+  // Only totals and positions — never who voted what
+  const rk = key => { const r = ranking(key); const row = r.find(x=>x.d.id===d.id); return {n: row?row.n:0, pos: row?row.pos:'-', of: r.length}; };
+  const a = awards(); const won = [...a.top.map(z=>({...z,rz:false})), ...a.rz.map(z=>({...z,rz:true}))].filter(z=>z.rows.some(r=>r.d.id===d.id));
+  const g = rk('general'), rg = rk('razzie');
+  const row = c => { const x = rk(c.k); return `<div class="mr"><span>${c.ico}</span><b>${c.t}</b><em>${x.n} ${unit(c.k,x.n)}</em><small>${x.pos}º</small></div>`; };
+  return `<div class="panel myres">
+    <span class="eyebrow">Resultados de tu plato</span><h2 style="margin-top:4px">Tu veredicto</h2>
+    ${won.length ? `<div class="mywon">${won.map(z=>`<div class="mw ${z.rz?'xrz':''}"><span>${z.ico}</span><div><small>${z.rz?'Te has llevado el':'Has ganado'}${z.rows.length>1?' (empate)':''}</small><b>${z.t}</b></div></div>`).join('')}</div>`
+      : `<div class="note" style="margin-top:12px">${ic('info')}<span>Este año no te has llevado ningún premio… ni el Razzie. ¡Ni fu ni fa!</span></div>`}
+    <div class="mytot"><div><b>${g.n}</b><small>puntos en total</small><em>${g.pos}º de ${g.of}</em></div><div class="xrz"><b>${rg.n}</b><small>votos al Razzie</small><em>${rg.pos}º de ${rg.of}</em></div></div>
+    <div class="vgrp vg-best mt"><span>🏆 Puntos por categoría</span></div><div class="mrs">${CATS.map(row).join('')}</div>
+    <p class="sub" style="margin-top:10px">Cada voto suma 1 punto, o 2 si quien votó eligió esa categoría como su voto doble.</p>
+    <p class="sub" style="margin-top:6px">🔒 El voto es secreto: aquí ves cuántos puntos has recibido, nunca quién te los ha dado.</p>
+  </div>`;
+}
+function vPodium(){
+  const top = ranking('general').filter(r=>r.pos===1 && r.n>0); if (!top.length) return '';
+  const medal = ['👑','👑','👑','👑'], lbl = ['Plato ganador TOP','Plato ganador TOP','Plato ganador TOP','Plato ganador TOP'];
+  const card = (r,i) => { const cv = coverOf(r.d); return `<a class="pod p${i+1}" href="#plato-${esc(r.d.id)}">
+    <div class="pi">${cv?img(cv,'',r.d.name):placeholder('')}<span class="pm">${medal[i]}</span></div>
+    <div class="pb"><small>${top.length>1?'Empate · ':''}${lbl[i]}</small><b>${esc(r.d.name)}</b><span>${esc(chefsLabel(r.d.chefs))} · ${r.n} ${unit('general',r.n)}</span></div></a>`; };
+  return `<section class="sec podium"><div class="wrap">
+    ${vAwards(true).replace('style="margin-top:30px"','style="margin-top:0"')}
+    <div class="center"><a class="btn wine mt" href="#resultados">${ic('trophy')}Ver resultados completos</a></div>
+  </div></section>`;
+}
+
+/* ----- dish detail ----- */
+function vDish(id, ph){
+  const d = S.dishes[id];
+  if (!d) return `<div class="page-head"><div class="wrap"><a class="back" href="#galeria">${ic('left')}Galería</a><h1>Este plato no existe</h1></div></div>`;
+  const proc = dishPhotos(id,'process'); const plated = d.status==='plated' && S.photos[d.platedPhoto];
+  const cover = coverOf(d); const mine = me && d.chefs.includes(me);
+  return `<div class="page-head"><div class="wrap"><a class="back" href="#galeria">${ic('left')}Galería de platos</a>
+    <h1>${esc(d.name)}</h1><p>por ${esc(chefsLabel(d.chefs))}</p></div></div>
+  <div class="wrap page-body"><div class="det-grid">
+    <div>
+      <div class="det-cover">${cover ? img(cover,'',d.name).replace('<img','<img data-act="lb" data-dish="'+esc(id)+'" data-i="'+(visiblePhotos(d).length-1)+'"') : placeholder('Aún sin fotos')}${statusBadge(d)}</div>
+    </div>
+    <div>
+      <div class="panel">
+        <span class="status ${d.status==='plated'?'pl':''}">${d.status==='plated'?'Emplatado · '+fmtTime(d.platedAt):d.status==='plating'?'Emplatando':'En los fogones'}</span>
+        ${d.desc?`<p class="mt" style="font-size:15px">${esc(d.desc)}</p>`:''}
+        <div class="field" style="margin-top:14px"><label>Cocinan</label><div class="pick">${d.chefs.map(c=>`<span class="pp" style="pointer-events:none">${av(c)}${esc(nameOf(c))}</span>`).join('')}</div></div>
+        <div class="field"><label>Alérgenos</label>${d.allergens?.length ? `<div class="algl">${d.allergens.map(k=>ALG[k]?`<span>${ALG[k][2]} ${ALG[k][1]}</span>`:'').join('')}</div>` : '<p style="font-size:14px">Sin alérgenos declarados</p>'}</div>
+        ${mine && d.status!=='plated' ? `<a class="btn wine block mt" href="#cocina">${ic('cam')}Ir a mi cocina</a>`:''}
+      </div>
+      <div class="panel">
+        <h2>Proceso de cocinado</h2><p>${proc.length ? 'Directo desde los fogones' : 'Todavía no han subido fotos del proceso.'}</p>
+        ${proc.length ? `<div class="thumbs">${proc.map((p,i)=>`<div class="th">${img(p).replace('<img','<img data-act="lb" data-dish="'+esc(id)+'" data-i="'+i+'"')}<time>${fmtTime(p.createdAt)}</time>${likeBtn(p)}</div>`).join('')}</div>`:''}
+      </div>
+      ${plated?`<div class="panel"><h2>Emplatado final</h2><div class="plated-prev">${img(plated).replace('<img','<img data-act="lb" data-dish="'+esc(id)+'" data-i="'+proc.length+'"')}${likeBtn(plated)}</div></div>`:''}
+      ${vComments(d)}
+    </div>
+  </div></div>`;
+}
+
+/* ----- kitchen (register + cook + plate) ----- */
+function needMe(title, text){
+  return `<div class="panel narrow center"><div class="locked"><div class="ico">${ic('user')}</div><h2>${title}</h2><p class="sub">${text}</p><button class="btn wine mt" data-act="who">${ic('user')}Registrarme como cocinero</button></div></div>`;
+}
+function vKitchen(ph){
+  const head = (t, p) => `<div class="page-head"><div class="wrap"><span class="eyebrow light">Mi plato</span><h1>${t}</h1><p>${p}</p></div></div>`;
+  if (!me || !S.people[me]) return head('Bienvenido a tu cocina','Lo primero: regístrate como cocinero.') + `<div class="wrap page-body">${needMe('Primero, regístrate como cocinero','Solo tienes que escribir tu nombre. Después podrás registrar tu plato y subir fotos.')}</div>`;
+  const d = myDish();
+  if (!d){
+    if (ph.votingOpen) return head('Inscripciones cerradas','La votación ya está en marcha.') + `<div class="wrap page-body"><div class="panel narrow center"><div class="locked"><div class="ico">${ic('lock')}</div><h2>Llegas tarde, chef</h2><p class="sub">Ya no se pueden registrar platos, pero sí puedes votar.</p><a class="btn wine mt" href="#votar">Ir a votar</a></div></div></div>`;
+    return head('Registra tu plato','Preparen sus cuchillos: en tres pasos estás dentro.') + `<div class="wrap page-body"><div class="panel narrow">${vRegister()}</div></div>`;
+  }
+  // cooking / plated
+  const proc = dishPhotos(d.id,'process'); const platedP = S.photos[d.platedPhoto];
+  const up = uploading[d.id]||0;
+  if (d.status==='plated'){
+    const thumbs = proc.map((p,i)=>`<div class="th">${img(p).replace('<img','<img data-act="lb" data-dish="'+esc(d.id)+'" data-i="'+i+'"')}<time>${fmtTime(p.createdAt)}</time>${likeBtn(p)}</div>`).join('');
+    return head(esc(d.name), revealed(ph) ? 'Así le ha ido a tu plato.' : '¡Emplatado y listo para el jurado!') + `<div class="wrap page-body"><div class="narrow">
+      ${ph.resultsOpen ? (revealed(ph) ? vMyResult(d) : `<div class="panel">${vRevealCta(false)}</div>`) : ''}
+      <div class="panel"><div class="dish-hd"><div class="cv">${platedP?img(platedP):placeholder('')}</div><div><span class="status pl">${ic('check',12)} Emplatado y finalizado</span><h2 style="margin-top:6px">${esc(d.name)}</h2><p class="sub">por ${esc(chefsLabel(d.chefs))}</p></div></div>
+        ${platedP?`<div class="plated-prev">${img(platedP).replace('<img','<img data-act="lb" data-dish="'+esc(d.id)+'" data-i="'+proc.length+'"')}${likeBtn(platedP)}</div>`:`<div class="note">${ic('info')}<span>Este plato no tiene foto de emplatado.</span></div>`}
+        ${d.desc?`<div class="field"><label>Descripción</label><p style="font-size:15px">${esc(d.desc)}</p></div>`:''}
+        <div class="field"><label>Alérgenos</label>${d.allergens?.length ? `<div class="algl">${d.allergens.map(k=>ALG[k]?`<span>${ALG[k][2]} ${ALG[k][1]}</span>`:'').join('')}</div>` : '<p style="font-size:14px">Sin alérgenos declarados</p>'}</div>
+        ${!ph.resultsOpen?`<div class="note">${ic('info')}<span>Tu plato ya está en la pasarela de votación. ${ph.votingOpen?'La votación está abierta.':'Esperando a que emplate el resto: '+ph.plated.length+' de '+ph.ds.length+'.'}</span></div>
+        ${ph.votingOpen && !S.votes[me]?'<a class="btn wine block mt" href="#votar">Ir a votar</a>':''}`:''}
+      </div>
+      <div class="panel"><h2>Proceso de cocinado</h2><p>${proc.length ? 'Directo desde los fogones' : 'No subiste fotos del proceso.'}</p>${proc.length?`<div class="thumbs">${thumbs}</div>`:''}</div>
+      ${vComments(d)}
+    </div></div>`;
+  }
+  const dishHd = (label, cls) => `<div class="panel"><div class="dish-hd"><div class="cv">${coverOf(d)?img(coverOf(d)):placeholder('')}</div><div><span class="status ${cls}">${label}</span><h2 style="margin-top:6px">${esc(d.name)}</h2><p class="sub">por ${esc(chefsLabel(d.chefs))}${d.allergens?.length?' · '+algIcons(d.allergens):''}</p></div></div></div>`;
+  const stepper = n => `<div class="kst">${['Registro','Fogones','Emplatado'].map((t,i)=>`<span class="${i+1<n?'done':i+1===n?'now':''}"><i>${i+1<n?ic('check'):i+1}</i>${t}</span>`).join('')}</div>`;
+  if (d.status==='plating'){
+    return head(esc(d.name), 'Último paso: el emplatado. Que se vea bonito.') + `<div class="wrap page-body"><div class="narrow">
+      ${dishHd('Emplatando','plt')}
+      <div class="panel">${stepper(3)}<span class="eyebrow">Paso 3 · Último paso</span><h2 style="margin-top:4px">Emplatado final</h2>
+        <p>Este es el último paso del concurso. Sube <b>una sola foto</b> de tu plato tal y como lo vas a servir en la mesa: emplatado, bonito y listo para comer. Es la foto que verá el jurado al votar.</p>
+        ${platedP ? `<div class="plated-prev">${img(platedP)}</div>
+          <div class="row"><button class="btn wine" data-act="confirmplate">${ic('check')}Dar por emplatado</button></div><p class="sub" style="margin-top:14px">¿No te convence? Cambia la foto:</p>${upBtns('plated', d.id, false)}`
+        : (up ? `<div class="plated-prev" style="display:grid;place-items:center"><div class="spin"></div></div>` : upBtns('plated', d.id, false))}
+        <div class="note">${ic('info')}<span>Al pulsar «Dar por emplatado» el plato queda cerrado: ya no se podrán cambiar fotos y pasará directo a la votación.</span></div>
+        <button class="see" style="padding:12px 0 0" data-act="tocooking">¿Se te olvidó algo? Volver a los fogones</button>
+      </div>
+    </div></div>`;
+  }
+  if (editing && edraft?.id===d.id) return head('Editar plato', 'Nombre, descripción, alérgenos y cocineros.') + `<div class="wrap page-body"><div class="narrow">${vEditDish(d)}</div></div>`;
+  return head(esc(d.name), 'Que empiece el chup-chup. Todo lo que subas lo ven los demás al momento.') + `<div class="wrap page-body"><div class="narrow">
+    ${dishHd('En los fogones','').replace('</p></div></div></div>', `</p><button class="see" style="padding:6px 0 0" data-act="editdish">✎ Editar plato</button></div></div></div>`)}
+    <div class="panel">${stepper(2)}<span class="eyebrow">Paso 2 · En los fogones</span><h2 style="margin-top:4px">Fotos del proceso</h2><p>Sube todas las que quieras: el sofrito, la masa, el horno… y si algo sale mal, también cuenta.</p>
+      ${upBtns('process', d.id, true)}
+      ${(proc.length||up)?`<div class="thumbs">${proc.map((p,i)=>`<div class="th">${img(p).replace('<img','<img data-act="lb" data-dish="'+esc(d.id)+'" data-i="'+i+'"')}<button class="x" data-act="delphoto" data-v="${esc(p.id)}" aria-label="Borrar foto">${ic('x')}</button><time>${fmtTime(p.createdAt)}</time>${likeBtn(p)}</div>`).join('')}${Array.from({length:up}).map(()=>'<div class="th busy"><div class="spin"></div></div>').join('')}</div>`:''}
+    </div>
+    <div class="panel"><span class="eyebrow">¿Ya has terminado de cocinar?</span><h2 style="margin-top:4px">Pasa al emplatado</h2>
+      <p>Cuando acabes con los fogones, continúa al último paso. Allí solo podrás subir la foto final del plato, ya emplatado y listo para servir.</p>
+      ${proc.length===0?`<div class="note">${ic('info')}<span>Consejo: sube alguna foto del proceso antes de seguir. Cuenta para el voto de elaboración.</span></div>`:''}
+      <button class="btn wine block mt" data-act="toplating">Continuar a emplatado ${ic('right')}</button>
+    </div>
+  </div></div>`;
+}
+function duoField(st, prefix, dishId){
+  const fld = prefix==='e' ? 'efield' : 'field';
+  const taken = new Set(dishes().filter(d=>d.id!==dishId).flatMap(d=>d.chefs));
+  const cands = people().filter(p => p.id!==me && !taken.has(p.id));
+  return `<div class="duo">
+      <button class="duo-o ${st.mode==='solo'?'on':''}" data-act="${prefix}mode" data-v="solo"><span class="duo-i">🧑‍🍳</span><b>Cocino solo</b><small>Yo me lo guiso, yo me lo como</small></button>
+      <button class="duo-o ${st.mode==='duo'?'on':''}" data-act="${prefix}mode" data-v="duo"><span class="duo-i">👩‍🍳👨‍🍳</span><b>Cocinamos en pareja</b><small>Dos chefs, un plato</small></button>
+    </div>
+    ${st.mode==='duo'?`<div class="field"><label>¿Con quién cocinas?</label>
+      ${cands.length?`<div class="pick">${cands.map(p=>`<button class="pp ${st.partnerId===p.id?'on':''}" data-act="${prefix}partner" data-v="${esc(p.id)}">${av(p.id)}${esc(p.name)}</button>`).join('')}</div>
+      <p class="sub" style="margin:12px 0 7px">¿No aparece? Escribe su nombre:</p>`:`<p class="sub" style="margin-bottom:7px">Todavía no hay más cocineros registrados. Escribe su nombre:</p>`}
+      <input id="${prefix}pn" class="inp" data-${fld}="partnerName" maxlength="30" placeholder="Nombre de tu pareja de cocina" value="${esc(st.partnerId?'':(st.partnerName||''))}">
+      <div class="note">${ic('info')}<span>Si tu pareja aún no se ha registrado, cuando lo haga con este mismo nombre quedará vinculada a vuestro plato.</span></div></div>`:''}`;
+}
+// Resolve the partner name into a person id (creating an unclaimed one if needed). Returns null for solo.
+async function resolvePartner(st, dishId){
+  if (st.mode!=='duo') return null;
+  if (st.partnerId && S.people[st.partnerId]){
+    if (dishes().some(o => o.chefs.includes(st.partnerId) && o.id!==dishId)){ toast(nameOf(st.partnerId)+' ya cocina otro plato'); return false; }
+    return st.partnerId;
+  }
+  const n = (st.partnerName||'').trim();
+  if (!n){ toast('Escribe el nombre de tu pareja de cocina'); return false; }
+  if (S.people[me] && n.toLowerCase()===S.people[me].name.toLowerCase()){ toast('Tu pareja no puedes ser tú, chef'); return false; }
+  const pid = await B.addPerson(n, false);
+  if (dishes().some(o => o.chefs.includes(pid) && o.id!==dishId)){ toast(nameOf(pid)+' ya cocina otro plato'); return false; }
+  return pid;
+}
+function chefPicker(sel, act, dishId){
+  const taken = new Set(dishes().filter(d=>d.id!==dishId).flatMap(d=>d.chefs));
+  return `<div class="pick">${people().map(p=>{ const on=sel.includes(p.id), busy=taken.has(p.id)&&!on;
+      return `<button class="pp ${on?'on':''}" ${busy?'disabled':''} data-act="${act}" data-v="${esc(p.id)}">${av(p.id)}${esc(p.name)}${busy?' <small>ya cocina</small>':''}${p.id===me?' <small>(tú)</small>':''}</button>`; }).join('')}</div>
+    <div class="addrow"><input class="inp" id="cochef" placeholder="¿No aparece? Escribe su nombre" maxlength="30"><button class="btn pine" data-act="addcochef" data-v="${act}" style="padding:10px 16px">${ic('plus')}Añadir</button></div>
+    <div class="note">${ic('info')}<span>Si tu compañero aún no se ha registrado, añádelo por su nombre. Cuando se registre con ese mismo nombre, quedará vinculado a vuestro plato.</span></div>`;
+}
+function vEditDish(d){
+  if (!edraft || edraft.id!==d.id){ const others = d.chefs.filter(c=>c!==me); edraft = {id:d.id, name:d.name, desc:d.desc||'', allergens:[...(d.allergens||[])], none:!(d.allergens||[]).length, chefs:[...d.chefs], mode: others.length?'duo':'solo', partnerId: others[0]||null, partnerName:''}; }
+  return `<div class="panel"><span class="eyebrow">Editar plato</span><h2 style="margin-top:4px">Cambia lo que necesites</h2><p>Mientras estés en los fogones puedes editarlo. Al pasar al emplatado ya no se podrá cambiar.</p>
+    <div class="field"><label for="en">Nombre del plato</label><input id="en" class="inp" data-efield="name" maxlength="70" value="${esc(edraft.name)}"></div>
+    <div class="field"><label for="ed">Descripción</label><textarea id="ed" class="inp" data-efield="desc" maxlength="200">${esc(edraft.desc)}</textarea></div>
+    <div class="field"><label>Alérgenos</label><div class="pick">${ALLERGENS.map(([k,t,e])=>`<button class="alg ${edraft.allergens.includes(k)?'on':''}" data-act="etogalg" data-v="${k}">${e} ${t}</button>`).join('')}
+      <button class="alg ${edraft.none?'on':''}" data-act="enoalg" style="${edraft.none?'border-color:var(--pine);background:#E4EEE7;color:var(--pine)':''}">✓ Sin alérgenos</button></div></div>
+    <div class="field"><label>¿Quién cocina?</label>${duoField(edraft,'e',d.id)}</div>
+    <div class="row"><button class="btn line" data-act="editcancel">Cancelar</button><button class="btn wine" data-act="editsave">${ic('check')}Guardar cambios</button></div>
+  </div>`;
+}
+function vRegister(){
+  if (!draft || draft.owner!==me){ const pp = S.people[me]?.partner; draft = {owner:me, step:1, chefs:[me], mode:'solo', partnerId:null, partnerName:'', name:'', desc:'', allergens:[], none:false}; }
+  const taken = new Set(dishes().flatMap(d=>d.chefs));
+  const st = draft.step;
+  const wz = `<div class="wz">${[1,2,3,4].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
+  if (st===1) return wz + `<span class="eyebrow">Paso 1 de 4</span><h2 style="margin-top:4px">¿Quién cocina?</h2><p>¿Te lanzas en solitario o vais en pareja?</p>
+    ${duoField(draft,'',null)}
+    <div class="row"><button class="btn wine" data-act="step" data-v="2">Siguiente</button></div>`;
+  if (st===2) return wz + `<span class="eyebrow">Paso 2 de 4</span><h2 style="margin-top:4px">¿Qué vais a cocinar?</h2><p>Ponle un nombre a la altura. El nombre también vende.</p>
+    <div class="field"><label for="dn">Nombre del plato</label><input id="dn" class="inp" data-field="name" maxlength="70" placeholder="p. ej. Canelones de la abuela" value="${esc(draft.name)}"></div>
+    <div class="field"><label for="dd">Descripción <span style="text-transform:none;letter-spacing:0;font-weight:400">(opcional)</span></label><textarea id="dd" class="inp" data-field="desc" maxlength="200" placeholder="Un poco de misterio nunca viene mal…">${esc(draft.desc)}</textarea></div>
+    <div class="row"><button class="btn line" data-act="step" data-v="1">Atrás</button><button class="btn wine" data-act="step" data-v="3">Siguiente</button></div>`;
+  if (st===3) return wz + `<span class="eyebrow">Paso 3 de 4</span><h2 style="margin-top:4px">Alérgenos</h2><p>Marca los que lleva tu plato, para que nadie acabe en urgencias en Nochebuena.</p>
+    <div class="field"><div class="pick">${ALLERGENS.map(([k,t,e])=>`<button class="alg ${draft.allergens.includes(k)?'on':''}" data-act="togalg" data-v="${k}">${e} ${t}</button>`).join('')}
+      <button class="alg ${draft.none?'on':''}" data-act="noalg" style="${draft.none?'border-color:var(--pine);background:#E4EEE7;color:var(--pine)':''}">✓ Sin alérgenos</button></div></div>
+    <div class="row"><button class="btn line" data-act="step" data-v="2">Atrás</button><button class="btn wine" data-act="step" data-v="4">Siguiente</button></div>`;
+  return wz + `<span class="eyebrow">Paso 4 de 4</span><h2 style="margin-top:4px">¿Todo en orden, chef?</h2><p>Revisa y da de alta tu plato. Aparecerá en la galería al momento.</p>
+    <dl class="summary"><dt>Plato</dt><dd class="big">${esc(draft.name)}</dd>${draft.desc?`<dd style="color:var(--muted);font-size:14px">${esc(draft.desc)}</dd>`:''}
+      <dt>Cocinan</dt><dd>${esc(chefsLabel(draft.chefs))}</dd>
+      <dt>Alérgenos</dt><dd>${draft.allergens.length?draft.allergens.map(k=>ALG[k][2]+' '+ALG[k][1]).join(' · '):'Sin alérgenos'}</dd></dl>
+    <div class="row"><button class="btn line" data-act="step" data-v="3">Atrás</button><button class="btn wine" data-act="register">${ic('knife')}Dar de alta mi plato</button></div>`;
+}
+
+/* ----- vote ----- */
+// Orden aleatorio de platos por categoría: cada categoría tiene un orden distinto a las anteriores
+function shuffled(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function voteOrder(step, ids){
+  vdraft.orders = vdraft.orders||{};
+  const key = ids.slice().sort().join('|'); const cur = vdraft.orders[step];
+  if (cur && cur.key===key) return cur.ids;
+  const used = Object.entries(vdraft.orders).filter(([k,o])=>+k!==step && o.key===key).map(([k,o])=>o.ids);
+  const prev = used.length ? used[used.length-1] : null;
+  let best = null;
+  for (let t=0;t<200;t++){
+    const c = shuffled(ids); const sig=c.join('|');
+    if (used.some(u=>u.join('|')===sig)) continue;           // nunca el mismo orden
+    if (prev && ids.length>2 && c[0]===prev[0] && t<150) continue; // y mejor si empieza distinto
+    best = c; break;
+  }
+  if (!best) best = shuffled(ids);
+  vdraft.orders[step] = {key, ids:best}; return best;
+}
+function vVote(ph){
+  const head = (t,p) => `<div class="page-head"><div class="wrap"><span class="eyebrow light">Votación</span><h1>${t}</h1><p>${p}</p></div></div>`;
+  if (!ph.votingOpen){
+    return head('Aún no se puede votar','Las urnas se abren cuando todos los platos estén emplatados.') + `<div class="wrap page-body"><div class="panel narrow"><div class="locked"><div class="ico">${ic('lock')}</div><h2>Paciencia, jurado</h2><p class="sub">${ph.plated.length} de ${ph.ds.length} platos emplatados</p></div>
+      ${ph.ds.length?`<div class="plist">${ph.ds.map(d=>`<div>${coverOf(d)?`<span style="width:36px;height:36px;border-radius:8px;overflow:hidden;flex:none">${img(coverOf(d))}</span>`:''}<span><b>${esc(d.name)}</b><br><small style="color:var(--muted)">${esc(chefsLabel(d.chefs))}</small></span><span class="status ${d.status==='plated'?'pl':''}">${d.status==='plated'?'Listo':'Cocinando'}</span></div>`).join('')}</div>`:''}</div></div>`;
+  }
+  if (!me || !S.people[me]) return head('Hora de votar','Primero, regístrate.') + `<div class="wrap page-body">${needMe('Regístrate para votar','Escribe tu nombre como cocinero o jurado y podrás dar tus votos.')}</div>`;
+  const cands = ph.ds.filter(d=>d.status==='plated');
+  const mine = myDish();
+  const v = S.votes[me];
+  const pickRows = (picks, list, editable, offset) => list.map((c,i)=>{ const d=S.dishes[picks[c.k]]; const cv=d&&coverOf(d); const x2 = picks.double===c.k; return `<div class="pickrow ${x2?'x2':''}">${cv?img(cv):'<span class="im"></span>'}<div><small>${c.ico} ${c.short||c.t}${x2?' <span class="x2b">×2</span>':''}</small><b>${esc(d?.name||'—')}</b></div>${editable?`<button class="ed" data-act="vedit" data-v="${i+offset}">Cambiar</button>`:''}</div>`; }).join('');
+  const dblRow = (picks, editable) => { const c = CATS.find(x=>x.k===picks.double); return `<div class="pickrow dblrow"><span class="im dbl-ico">✖️2</span><div><small>Tu voto doble</small><b>${c?c.ico+' '+c.t:'—'}</b></div>${editable?'<button class="ed" data-act="vedit" data-v="3">Cambiar</button>':''}</div>`; };
+  if (v){
+    return head('¡Voto emitido!', ph.resultsOpen?'Ya están los resultados.':'Ahora a esperar a que vote el resto.') + `<div class="wrap page-body"><div class="narrow">
+      <div class="panel"><div class="vgrp vg-best"><span>🏆 Tus votos a los mejores</span></div><div class="picks">${pickRows(v, CATS, false, 0)}${dblRow(v,false)}</div>
+        <div class="vgrp vg-rz mt"><span>🫠 Tu Razzie</span></div><div class="picks rzpicks">${pickRows(v, RZ, false, 4)}</div></div>
+      <div class="panel"><h2>¿Quién falta por votar?</h2><p>${ph.voted.length} de ${ph.voters.length} han votado</p><div class="meter"><i style="width:${ph.voters.length?ph.voted.length/ph.voters.length*100:0}%"></i></div>
+        <div class="who">${ph.voters.map(p=>`<span class="${S.votes[p.id]?'ok':''}">${av(p.id)}${esc(p.name)} ${S.votes[p.id]?'✓':'…'}</span>`).join('')}</div>
+        ${ph.resultsOpen?'<a class="btn wine block mt" href="#resultados">Ver resultados</a>':''}</div>
+    </div></div>`;
+  }
+  if (!vdraft || vdraft.owner!==me) vdraft = {owner:me, step:0, picks:{}, orders:{}};
+  const st = vdraft.step, N = VSTEPS.length;
+  if (st<N){
+    const c = VSTEPS[st]; const rz = c.group==='rz', dbl = c.group==='dbl'; const sel = vdraft.picks[c.k];
+    const anim = vAnimStep===st ? '' : 'anim'; vAnimStep = st;
+    const tab = (k,j) => `<span class="${vdraft.picks[k.k]&&j!==st?'done':''} ${j===st?'now':''}">${vdraft.picks[k.k]&&j!==st?'✓':k.ico} ${k.short||k.t}</span>`;
+    const SLBL = ['Presentación','Elaboración','Sabor','Voto doble','El peor'];
+    const tabs = `<div class="vstepper">
+      <div class="vs-head"><span class="vs-n"><b>${st+1}</b>/${N}</span><span class="vs-t">${c.ico} ${rz?'El peor plato':c.t}</span>${st<N-1?`<span class="vs-next">Luego: ${SLBL[st+1]}</span>`:'<span class="vs-next">Último paso</span>'}</div>
+      <ol class="vs-track">${VSTEPS.map((k,j)=>{ const done = j<st || (vdraft.editOne && vdraft.picks[k.k] && j!==st); const cls = j===st?'now':done?'done':''; return `<li class="${cls} ${k.group==='rz'?'vs-rz':''}"><span class="vs-dot">${j===st?(j+1):done?'✓':(j+1)}</span><small>${SLBL[j]}</small></li>`; }).join('')}</ol>
+    </div>`;
+    const nextLbl = st<2 ? 'Siguiente categoría' : st===2 ? 'Elegir mi voto doble ✖️2' : st===3 ? 'Pasar al Razzie 🫠' : 'Revisar mis votos';
+    const eyebrow = vdraft.editOne ? 'Cambiando tu voto' : rz ? 'Vota al peor' : dbl ? 'Elige tu categoría favorita' : 'Vota al mejor';
+    let body;
+    if (dbl){
+      body = `<div class="dbls ${anim}">${CATS.map((k,i)=>{ const d = S.dishes[vdraft.picks[k.k]]; const cv = d&&coverOf(d); return `<button class="dblo ${sel===k.k?'on':''}" data-act="pickdbl" data-v="${k.k}" style="animation-delay:${i*60}ms">
+          <span class="dblc">${k.ico}</span><span class="dblt"><b>${k.t}</b><small>Tu voto: ${esc(d?.name||'—')}</small></span>
+          <span class="dblx">${sel===k.k?'×2':'×1'}</span></button>`; }).join('')}</div>
+        <p class="sub" style="margin-top:12px">Ese voto le dará <b>2 puntos</b> al plato en lugar de 1. Cuenta para la categoría y para el ganador TOP.</p>`;
+    } else {
+      const order = voteOrder(st, cands.map(d=>d.id)).map(id=>S.dishes[id]);
+      body = `<div class="cands ${anim}">${order.map((d,oi)=>{ const own = mine && mine.id===d.id; const cv=coverOf(d);
+        return `<button class="cand ${sel===d.id?'on':''}" data-act="${own?'':'pick'}" data-v="${esc(d.id)}" ${own?'disabled':''} style="animation-delay:${Math.min(oi,8)*40}ms">
+            <div class="ci">${cv?img(cv):placeholder('')}</div>
+            <div class="cb"><h3>${esc(d.name)}${own?'<span class="badge reg own">Tu plato</span>':''}</h3><p>${esc(chefsLabel(d.chefs))}</p></div>
+            <span class="tick">${sel===d.id?(rz?'🫠':ic('check')):''}</span>
+          </button>`; }).join('')}</div>`;
+    }
+    return head(rz?'El Razzie 🫠':dbl?'Tu voto doble':'Hora de votar', rz?'Ahora vota al peor plato. Con cariño, pero sin piedad.':dbl?'Elige qué categoría te importa más.':'Primero, los mejores. Puede ser el mismo plato, pero nunca el tuyo.') + `<div class="wrap page-body"><div class="panel vcat c${st} ${rz?'is-rz':''} ${dbl?'is-dbl':''}" style="max-width:860px;margin:0 auto">
+      ${tabs}
+      <div class="vbanner" ${anim?'':'style="animation:none"'}><span class="cat-ico" ${anim?'':'style="animation:none"'}>${c.ico}</span><div><span class="eyebrow">${eyebrow}</span><h2>${rz?'Razzie: el peor plato':c.t}</h2><p class="sub">${c.sub}</p></div></div>
+      ${body}
+      <div class="sticky-act"><div class="row" style="margin-top:0">${vdraft.editOne
+        ? `<button class="btn line" data-act="vcancel">Cancelar</button><button class="btn wine" data-act="vsave" ${sel?'':'disabled'}>${ic('check')}Guardar cambios</button>`
+        : `${st>0?'<button class="btn line" data-act="vstep" data-v="'+(st-1)+'">Atrás</button>':''}<button class="btn wine" data-act="vstep" data-v="${st+1}" ${sel?'':'disabled'}>${nextLbl}</button>`}</div></div>
+    </div></div>`;
+  }
+  return head('Último vistazo', 'Una vez enviado, no hay vuelta atrás.') + `<div class="wrap page-body"><div class="panel narrow">
+    <h2>Tus votos</h2><p>Revisa antes de enviar.</p>
+    <div class="vgrp vg-best mt"><span>🏆 Los mejores</span></div><div class="picks">${pickRows(vdraft.picks, CATS, true, 0)}${dblRow(vdraft.picks, true)}</div>
+    <div class="vgrp vg-rz mt"><span>🫠 El Razzie</span></div><div class="picks rzpicks">${pickRows(vdraft.picks, RZ, true, 4)}</div>
+    <div class="row"><button class="btn line" data-act="vstep" data-v="${N-1}">Atrás</button><button class="btn wine" data-act="sendvote">${ic('vote')}Enviar mis votos</button></div>
+  </div></div>`;
+}
+
+/* ----- results ----- */
+function ranking(key){
+  // Top categories count points (1, or 2 if the voter chose that category as their double).
+  // 'general' = sum of the 3 categories in points. 'razzie' = plain vote count.
+  const cands = dishes().filter(d=>d.status==='plated');
+  const votes = Object.values(S.votes);
+  const rows = cands.map(d => {
+    const by = {}; CATS.forEach(c => by[c.k] = votes.reduce((a,v)=> a + (v[c.k]===d.id ? PTS(v,c.k) : 0), 0));
+    by.razzie = votes.filter(v=>v.razzie===d.id).length;
+    const n = key==='general' ? CATS.reduce((a,c)=>a+by[c.k],0) : by[key];
+    return {d, by, n};
+  });
+  const tb = key==='general' ? ['sabor','presentacion','elaboracion'] : [];
+  rows.sort((a,b)=> b.n-a.n || tb.reduce((r,k)=> r || (b.by[k]-a.by[k]), 0) || a.d.name.localeCompare(b.d.name,'es'));
+  let pos = 0, prev = null; rows.forEach((r,i)=>{ const k = [r.n, ...tb.map(t=>r.by[t])].join(); if (k!==prev){ pos=i+1; prev=k; } r.pos = pos; });
+  return rows;
+}
+const unit = (key, n) => key==='razzie' ? (n===1?'voto':'votos') : (n===1?'punto':'puntos');
+// The 5 awards: TOP winner, 3 category winners, 1 Razzie
+function awards(){
+  const pick = (key) => ranking(key).filter(r=>r.pos===1 && r.n>0);
+  return {
+    top: [{k:'general', t:'Plato ganador TOP', sub:'El que más puntos sumó en total', ico:'👑', rows:pick('general')},
+          ...CATS.map(c=>({k:c.k, t:'Mejor '+c.t.toLowerCase(), sub:c.sub, ico:c.ico, rows:pick(c.k)}))],
+    rz:  [{k:'razzie', t:'Razzie · el peor plato', sub:'El que más votos de Razzie recibió', ico:'🫠', rows:pick('razzie')}]
+  };
+}
+function vFinalTable(gen){
+  if (!gen.length) return '';
+  const N = gen.length, lastPos = gen[N-1].pos;
+  return `<div class="panel mt ftab-wrap"><span class="eyebrow">Clasificación final</span><h2 style="margin-top:4px">Del mejor al peor</h2>
+    <p class="sub">Puntos por categoría (el voto doble de cada uno cuenta 2). Desempata el sabor.</p>
+    <table class="ftab"><thead><tr><th>#</th><th class="l">Plato</th><th title="Presentación">✨</th><th title="Elaboración">🔪</th><th title="Sabor">😋</th><th>Total</th></tr></thead><tbody>
+    ${gen.map(r=>{ const first = r.pos===1, last = N>1 && r.pos===lastPos && !first; const cv = coverOf(r.d);
+      return `<tr class="${first?'first':''} ${last?'last':''}" data-act="nav" data-v="plato-${esc(r.d.id)}">
+        <td class="pos">${first?'👑':r.pos}</td>
+        <td class="l"><div class="fd">${cv?img(cv):'<span class="im"></span>'}<span><b>${esc(r.d.name)}</b><small>${esc(chefsLabel(r.d.chefs))}</small>${last?'<em>El último</em>':''}</span></div></td>
+        <td>${r.by.presentacion}</td><td>${r.by.elaboracion}</td><td>${r.by.sabor}</td><td class="tot">${r.n}</td></tr>`; }).join('')}
+    </tbody></table></div>`;
+}
+function vResults(ph){
+  const head = (t,p) => `<div class="page-head"><div class="wrap"><span class="eyebrow light">Resultados</span><h1>${t}</h1><p>${p}</p></div></div>`;
+  if (!ph.resultsOpen){
+    return head('El jurado está deliberando','Los resultados aparecen cuando hayan votado todos.') + `<div class="wrap page-body"><div class="panel narrow"><div class="locked"><div class="ico">${ic('lock')}</div><h2>${ph.votingOpen?'Contando votos…':'Aún no hay votación'}</h2><p class="sub">${ph.votingOpen?`Han votado ${ph.voted.length} de ${ph.voters.length}`:'Primero, todos a emplatar.'}</p></div>
+      ${ph.votingOpen?`<div class="meter"><i style="width:${ph.voters.length?ph.voted.length/ph.voters.length*100:0}%"></i></div><div class="who">${ph.voters.map(p=>`<span class="${S.votes[p.id]?'ok':''}">${av(p.id)}${esc(p.name)} ${S.votes[p.id]?'✓':'…'}</span>`).join('')}</div>`:''}</div></div>`;
+  }
+  if (!revealed(ph)) return head('¡Tenemos veredicto!','Han votado todos. Cuando quieras…') + `<div class="wrap page-body"><div class="panel narrow">${vRevealCta(false)}</div></div>`;
+  const hostBar = isHost() ? (!resPublic()
+    ? `<div class="hostbar"><div><b>🤫 Solo tú ves esto</b><small>El resto está esperando. Cuando termines de anunciarlo en voz alta, hazlo público.</small></div><button class="btn wine" data-act="publish">${ic('trophy')}Hacer públicos los resultados</button></div>`
+    : `<div class="hostbar done"><div><b>✓ Resultados públicos</b><small>Todos pueden verlos ya en sus perfiles.</small></div></div>`) : '';
+  const gen = ranking('general');
+  const top = gen.filter(r=>r.pos===1);
+  const w = top[0];
+  const cur = resTab==='general' ? ranking('general').filter(r=>r.pos===1) : ranking(resTab);
+  const max = Math.max(1, ...cur.map(r=>r.n));
+  if (!['general','presentacion','elaboracion','sabor','razzie'].includes(resTab)) resTab = 'general';
+  const isRz = resTab==='razzie';
+  const TABS = [['general','TOP'],...CATS.map(c=>[c.k,c.t])];
+  const catName = resTab==='general' ? 'Plato ganador TOP' : isRz ? 'Razzie · el peor plato' : CATS.find(c=>c.k===resTab).t;
+  const catSub = resTab==='general' ? 'Solo hay un ganador TOP: el que más puntos sumó en las tres categorías (el voto doble cuenta 2). Desempata el sabor.' : isRz ? 'Votos al peor plato. Cuantos más, peor.' : CATS.find(c=>c.k===resTab).sub+'. En puntos: el voto doble cuenta 2.';
+  return head('¡Tenemos veredicto!', 'Un año más, el grupo cambia de nombre.') + `<div class="wrap page-body"><div class="narrow">
+    ${hostBar}
+    ${w?`<div class="winner"><div class="wi ${top.length>1?'multi':''}">${top.slice(0,4).map(t=>coverOf(t.d)?`<span>${img(coverOf(t.d))}</span>`:'<span></span>').join('')}</div><div class="wt">
+      <span class="crownb">${ic('crown')} ${top.length>1?'Empate en lo más alto':'Plato ganador'}</span>
+      <h2>${top.map(t=>esc(t.d.name)).join(' & ')}</h2>
+      <p>de ${top.map(t=>esc(chefsLabel(t.d.chefs))).join(' y ')} · ${w.n} ${unit('general',w.n)}</p>
+      <p style="margin-top:10px;color:var(--gold-2);font-family:var(--serif);font-style:italic;font-size:16px">«Verobao de Gypsy» ha muerto. Larga vida al nuevo nombre del grupo.</p>
+    </div></div>`:''}
+    ${vFinalTable(gen)}
+    ${vAwards(false)}
+    <div class="panel mt ${isRz?'rz-table':''}">
+      <h2>Por categoría</h2><p class="sub">Elige una categoría para ver su clasificación.</p>
+      <div class="rtabs mt"><em>🏆 Los mejores</em><div class="tabs">${TABS.slice(0,4).map(([k,t])=>`<button class="${resTab===k?'on':''}" data-act="restab" data-v="${k}">${t}</button>`).join('')}</div>
+        <em>🫠 El Razzie</em><div class="tabs rzt-row one"><button class="${isRz?'on':''} rzt" data-act="restab" data-v="razzie">El peor plato</button></div></div>
+      <h2 class="mt">${catName}</h2><p class="sub">${catSub}</p>
+      <div class="rk">${cur.map(r=>{ const cv=coverOf(r.d); const first = r.pos===1 && r.n>0; return `<a class="rkr ${first?(isRz?'rz1':'p1'):''}" href="#plato-${esc(r.d.id)}" style="text-decoration:none">
+        <span class="pos">${first?(isRz?'🫠':resTab==='general'?'👑':'🥇'):(!isRz&&resTab!=='general'&&r.pos===2?'🥈':!isRz&&resTab!=='general'&&r.pos===3?'🥉':r.pos)}</span>${cv?img(cv):'<span class="im"></span>'}
+        <span><b>${esc(r.d.name)}</b><small>${esc(chefsLabel(r.d.chefs))}</small>${first&&isRz?'<br><span class="razti">🫠 Razzie</span>':''}</span>
+        <span class="vv">${r.n}<small>${unit(resTab,r.n)}</small></span>
+        <span class="vb"><i style="width:${r.n/max*100}%"></i></span></a>`; }).join('')}</div>
+    </div>
+  </div></div>`;
+}
+
+/* ----- admin ----- */
+function vAdmin(ph){
+  if (LIVE && !IS_OWNER && MODE==='live' && SUPA_MODE) return `<div class="page-head"><div class="wrap"><span class="eyebrow light">Organización</span><h1>Panel de control</h1><p>Solo para la organización.</p></div></div>
+    <div class="wrap page-body"><div class="panel narrow"><h2>Código de organización</h2><p class="sub">Escribe el código para entrar.</p>
+      <div class="addrow"><input class="inp" id="apin" type="password" inputmode="numeric" placeholder="Código" maxlength="20"><button class="btn pine" data-act="adminlogin" style="padding:10px 16px">Entrar</button></div></div></div>`;
+  if (LIVE && !IS_OWNER && MODE==='live') return `<div class="page-head"><div class="wrap"><h1>Solo para la organización</h1></div></div>`;
+  return `<div class="page-head"><div class="wrap"><span class="eyebrow light">Organización</span><h1>Panel de control</h1><p>Lista de participantes, platos y botones de emergencia.</p></div></div>
+  <div class="wrap page-body"><div class="narrow">
+    <div class="panel"><h2>Participantes</h2><p>Cada uno se registra desde su móvil y queda vinculado a su cuenta. Todos tienen que votar (${people().length}). «Actuar como» sirve para hacer pruebas tú sola.</p>
+      <div class="addrow"><input class="inp" id="newp" placeholder="Nombre" maxlength="30"><button class="btn pine" data-act="addp" style="padding:10px 16px">${ic('plus')}Añadir</button></div>
+      <div class="adm-list">${people().map(p=>`<div class="adm-row">${av(p.id)}<span class="sp">${esc(p.name)}<small>${S.votes[p.id]?'Ha votado':'Sin votar'}${myDishFor(p.id)?' · cocina «'+esc(myDishFor(p.id).name)+'»':''}</small></span>${p.id!==me?`<button class="mini-btn" data-act="actas" data-v="${esc(p.id)}">Actuar como</button>`:''}${SUPA_MODE&&p.accountId?`<button class="mini-btn" data-act="unlink" data-v="${esc(p.id)}" title="Para que pueda entrar desde otro móvil">Liberar</button>`:''}<button class="mini-btn dng" data-act="rmp" data-v="${esc(p.id)}">Quitar</button></div>`).join('')||'<p class="sub">Aún no hay nadie.</p>'}</div></div>
+    <div class="panel"><h2>Platos</h2>
+      <div class="adm-list">${dishes().map(d=>`<div class="adm-row"><span class="sp">${esc(d.name)}<small>${esc(chefsLabel(d.chefs))} · ${d.status==='plated'?'emplatado':d.status==='plating'?'emplatando':'cocinando'} · ${dishPhotos(d.id).length} fotos</small></span>${d.status==='plated'?`<button class="mini-btn" data-act="unplate" data-v="${esc(d.id)}">Reabrir</button>`:''}<button class="mini-btn dng" data-act="rmd" data-v="${esc(d.id)}">Borrar</button></div>`).join('')||'<p class="sub">Aún no hay platos.</p>'}</div></div>
+    ${SUPA_MODE?`<div class="panel"><h2>Tu sesión</h2><p>Estás dentro como organización en este móvil.</p><button class="btn line mt" data-act="adminlogout">Salir del panel</button></div>`:''}
+    <div class="panel"><h2>Fases</h2>
+      <div class="toggle"><span><b>Modo pruebas</b><small>Permite cambiar de perfil tocando tu nombre arriba. Desactívalo antes de compartir.</small></span><button class="sw ${S.config.allowSwitch?'on':''}" data-act="cfg" data-v="allowSwitch" aria-label="Modo pruebas"></button></div>
+      <div class="toggle"><span><b>Abrir votación ya</b><small>Aunque falte alguien por emplatar</small></span><button class="sw ${S.config.forceVoting?'on':''}" data-act="cfg" data-v="forceVoting" aria-label="Abrir votación"></button></div>
+      <div class="toggle"><span><b>Quién anuncia los resultados</b><small>Solo esa persona los ve primero y decide cuándo hacerlos públicos. Por defecto, quien se llame «Cata».</small></span>
+        <select class="inp" id="hostsel" style="width:auto;max-width:150px;padding:8px 10px;font-size:14px"><option value="">${hostId()&&!S.config.hostId?esc(S.people[hostId()].name)+' (auto)':'Cata (auto)'}</option>${people().map(p=>`<option value="${esc(p.id)}" ${S.config.hostId===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+      <div class="toggle"><span><b>Resultados públicos</b><small>Lo activa ${esc(hostName())} con su botón. Aquí puedes forzarlo.</small></span><button class="sw ${S.config.resultsPublic?'on':''}" data-act="cfg" data-v="resultsPublic" aria-label="Resultados públicos"></button></div>
+      <div class="toggle"><span><b>Publicar resultados ya</b><small>Aunque falte alguien por votar</small></span><button class="sw ${S.config.forceResults?'on':''}" data-act="cfg" data-v="forceResults" aria-label="Publicar resultados"></button></div>
+    </div>
+    ${MODE==='demo'?`<div class="panel"><h2>Simulador</h2><p>Solo en la vista previa, para ver cada fase.</p>
+      <div class="row" style="flex-wrap:wrap"><button class="btn line" data-act="demo-plate">Emplatar todos</button><button class="btn line" data-act="demo-vote">Simular votos</button><button class="btn line" data-act="demo-reset">Reiniciar ejemplo</button></div></div>`:''}
+    <div class="panel"><h2>Zona peligrosa</h2>
+      <div class="row" style="flex-wrap:wrap">${MODE==='live'?'<button class="btn line" data-act="go-demo">Ver con datos de ejemplo</button>':''}<button class="btn line" data-act="resetvotes">Borrar votos</button><button class="btn wine" data-act="resetall">Reiniciar concurso</button></div></div>
+  </div></div>`;
+}
+const myDishFor = pid => dishes().find(d=>d.chefs.includes(pid));
+
+/* ----- who are you ----- */
+const switchOn = () => MODE==='demo' || !!S.config.allowSwitch;
+function switchModal(){
+  modal(`<h2>Cambiar de perfil</h2><p>Modo pruebas activado: puedes hacerte pasar por cualquier cocinero o crear uno nuevo.</p>
+    <div class="pick mt">${people().map(p=>`<button class="pp ${p.id===me?'on':''}" data-pick="${esc(p.id)}">${av(p.id)}${esc(p.name)}</button>`).join('') || '<p class="sub">Aún no hay cocineros.</p>'}</div>
+    <div class="field"><label for="sn">Nuevo cocinero de prueba</label><div class="addrow" style="margin-top:0"><input class="inp" id="sn" placeholder="Nombre" maxlength="30"><button class="btn pine" id="sa" style="padding:10px 16px">Crear</button></div></div>`, (sh, close) => {
+    sh.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { setActAs(b.dataset.pick); close(); toast('Ahora eres ' + nameOf(me)); });
+    const add = async () => { const v = sh.querySelector('#sn').value.trim(); if (!v) return;
+      try { const id = await B.addPerson(v, false); setActAs(id); close(); toast('Ahora eres ' + nameOf(id)); } catch(e){ toast('No se ha podido crear'); } };
+    sh.querySelector('#sa').onclick = add; sh.querySelector('#sn').addEventListener('keydown', e => { if (e.key==='Enter') add(); });
+  });
+}
+function setActAs(id){ actAs = id; LS.set('cpn-act', id); draft = null; vdraft = null; render(); }
+function whoModal(){
+  if (me && S.people[me]){
+    if (switchOn()) return switchModal();
+    if (actAs){ setActAs(null); toast('Vuelves a ser tú'); return; }
+    toast('Estás registrado como ' + nameOf(me)); return;
+  }
+  modal(`<h2>Registro de cocinero</h2><p>Escribe tu nombre tal y como te conoce el grupo. Así todos sabrán quién cocina cada plato.</p>
+    <div class="field"><label for="wn">Tu nombre</label><input class="inp" id="wn" placeholder="p. ej. Pao" maxlength="30" autocomplete="given-name"></div>
+    <div class="note" style="background:#FBEDEA;color:var(--wine-2)">${ic('info')}<span><b>Ojo, chef:</b> una vez registrado no podrás cambiar tu nombre ni pasarte a otro cocinero. Tu cuenta queda vinculada a este nombre.</span></div>
+    <div class="row"><button class="btn line" id="wc">Cancelar</button><button class="btn wine" id="wa">${ic('knife')}Registrarme</button></div>`, (sh, close) => {
+    const inp = sh.querySelector('#wn'); setTimeout(()=>inp.focus(), 250);
+    sh.querySelector('#wc').onclick = close;
+    const add = async () => { const v = inp.value.trim(); if (!v){ toast('Escribe tu nombre'); return; }
+      const b = sh.querySelector('#wa'); b.disabled = true;
+      try { const id = await B.addPerson(v, true); setMe(id); close(); toast('¡Bienvenido a la brigada, ' + nameOf(id) + '! Ahora registra tu plato.'); }
+      catch(e){ b.disabled = false; toast(e.code==='dup' ? 'Ya hay un cocinero registrado con ese nombre. Prueba con tu apellido o un mote.' : (SUPA_MODE ? 'No se ha podido registrar. Revisa tu conexión y prueba otra vez.' : 'No se ha podido registrar. ¿Tienes permiso de edición?')); } };
+    sh.querySelector('#wa').onclick = add; inp.addEventListener('keydown', e => { if (e.key==='Enter') add(); });
+  });
+}
+function setMe(id){ me = id; if (MODE!=='live' || !ACC) LS.set(MODE==='demo'?'cpn-me-demo':'cpn-me', id); draft = null; vdraft = null; render(); }
+function resolveMe(){
+  if (actAs && S.people[actAs] && (switchOn() || IS_OWNER)) return actAs;
+  if (MODE==='live' && ACC){ const p = people().find(p => p.accountId===ACC); return p ? p.id : null; }
+  const id = LS.get(MODE==='demo'?'cpn-me-demo':'cpn-me'); return S.people[id] ? id : null;
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener('input', e => { const f = e.target.dataset.field; if (f && draft) draft[f] = e.target.value; const g = e.target.dataset.efield; if (g && edraft) edraft[g] = e.target.value;
+  if (e.target.id==='pn' && draft && draft.partnerId){ draft.partnerId = null; document.querySelectorAll('[data-act="partner"].on').forEach(b=>b.classList.remove('on')); }
+  if (e.target.id==='epn' && edraft && edraft.partnerId){ edraft.partnerId = null; document.querySelectorAll('[data-act="epartner"].on').forEach(b=>b.classList.remove('on')); } });
+document.addEventListener('change', async e => {
+  if (e.target.id==='hostsel'){ await B.setConfig({hostId: e.target.value || null}); toast('Guardado'); render(); return; }
+  const inp = e.target; if (!inp.dataset.upload) return;
+  const files = Array.from(inp.files||[]); try{ inp.value=''; }catch(_){}
+  if (!files.length) return;
+  const did = inp.dataset.dish, kind = inp.dataset.upload; const d = S.dishes[did];
+  if (!d || (kind==='process' && d.status!=='cooking') || (kind==='plated' && d.status!=='plating')){ inp.value=''; return; }
+  uploading[did] = (uploading[did]||0) + (kind==='plated'?1:files.length); render();
+  let ok = 0;
+  for (const f of (kind==='plated'?files.slice(0,1):files)){
+    try {
+      const pid = await B.addPhoto(did, kind, f); ok++;
+      if (kind==='plated'){ const old = d.platedPhoto; await B.updateDish(did, {platedPhoto: pid}); if (old && old!==pid && S.photos[old]) await B.deletePhoto(old); }
+    } catch(err){ console.error(err); toast(err?.code==='quota_exceeded' ? 'No queda espacio para más fotos.' : err?.code==='invalid_argument' ? (SUPA_MODE ? 'No se pudo guardar la foto en el servidor. Prueba otra vez.' : 'No tienes permiso para subir fotos. Pide a la organización que te invite como Editor.') : 'No se pudo subir la foto: ' + (err?.message || err?.code || 'error desconocido') + '. Prueba otra vez.'); }
+    uploading[did]--; render();
+  }
+  uploading[did] = 0;
+  if (ok) toast(kind==='plated' ? 'Foto lista. Confirma cuando lo tengas.' : (ok>1? ok+' fotos subidas':'Foto subida') + ' · ' + PHRASES[Math.floor(Math.random()*PHRASES.length)]);
+  render();
+});
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  const a = el.dataset.act, v = el.dataset.v;
+  if (!a) return;
+  try {
+  switch(a){
+    case 'who': whoModal(); break;
+    case 'nav': location.hash = v; break;
+    case 'filter': filter = v; render(); break;
+    case 'restab': resTab = v; render(); break;
+    case 'publish': if (await confirmBox('¿Hacer públicos los resultados?','Todos podrán verlos en sus perfiles. Esto no se puede deshacer.','Hacerlos públicos')){ await B.setConfig({resultsPublic:true}); toast('¡Resultados públicos! 🎉'); render(); } break;
+    case 'adminlogin': { const pin = document.getElementById('apin')?.value||''; if (window.SUPA && SUPA.adminLogin(pin)){ IS_OWNER = true; toast('Hola, organización 👋'); render(); } else toast('Código incorrecto'); break; }
+    case 'unlink': if (await confirmBox('¿Liberar este perfil?','La próxima persona que se registre con ese nombre (por ejemplo, desde un móvil nuevo) se quedará con él.','Liberar')){ await LIVE.db.doc('people/'+v).update({accountId:null}); if (S.people[v]) S.people[v].accountId=null; toast('Perfil liberado'); render(); } break;
+    case 'adminlogout': if (window.SUPA) SUPA.adminLogout(); IS_OWNER = false; location.hash='inicio'; render(); break;
+    case 'reveal': doReveal(); if (location.hash!=='#resultados') location.hash='resultados'; else render(); window.scrollTo({top:0}); break;
+    case 'year': archYear = +v; render(); break;
+    case 'winlb': { const a = ARCHIVE.find(x=>x.year===archYear); lightbox([{src:a.wimg, cap:a.winner+' de '+a.chef+' · Ganador '+a.year}], 0); break; }
+    case 'notifs': toggleNotifs(); break;
+    case 'opennf': {
+      const n = notifications().find(x=>x.id===v); toggleNotifs(false); if (!n) break;
+      location.hash = 'plato-'+n.dishId; await new Promise(r=>setTimeout(r,120)); render();
+      if (n.type==='like'){ const d = S.dishes[n.dishId]; const ps = visiblePhotos(d); const i = ps.findIndex(p=>p.id===n.pid); if (i>=0) lightbox(ps, i); }
+      else { const c = document.getElementById('cm-'+n.cid); if (c){ c.scrollIntoView({behavior:'smooth', block:'center'}); c.classList.add('flash'); } }
+      break;
+    }
+    case 'emo': { const t = $('#ctext'); if (!t) break; const p = t.selectionStart ?? t.value.length; t.value = t.value.slice(0,p) + v + t.value.slice(t.selectionEnd ?? p); t.focus(); const q = p + v.length; t.setSelectionRange(q,q); break; }
+    case 'csend': {
+      if (!me || !S.people[me]){ whoModal(); break; }
+      const t = $('#ctext'); const txt = (t?.value||'').trim(); if (!txt){ toast('Escribe algo, chef'); break; }
+      el.disabled = true; await B.addComment(v, txt); t.value=''; t.blur(); el.disabled = false; toast('Comentario enviado'); render(); break;
+    }
+    case 'clike': {
+      if (!me || !S.people[me]){ toast('Regístrate para dar «me gusta»'); whoModal(); break; }
+      const c = S.comments[v]; if (!c || c.by===me) break;
+      await B.toggleCLike(v); render(); break;
+    }
+    case 'cdel': if (await confirmBox('¿Borrar comentario?','Desaparecerá para todos.','Borrar',true)){ await B.deleteComment(v); render(); } break;
+    case 'like': {
+      if (!me || !S.people[me]){ toast('Regístrate como cocinero para dar «me gusta»'); whoModal(); break; }
+      const p = S.photos[v]; if (!p || isOwnPhoto(p)) break;
+      await B.toggleLike(v); render(); lbRedraw && lbRedraw(); break;
+    }
+    case 'champlb': lightbox([{src:'img/verobao.jpg', cap:'Verobao de carrillada de Vero · Campeón 2025'}], 0); break;
+    case 'archlb': { const a = ARCHIVE.find(x=>x.year===archYear); lightbox(a.photos.map(p=>({src:p.src, cap:p.cap||'Navidad '+a.year})), +el.dataset.i); break; }
+    case 'lb': { const d = S.dishes[el.dataset.dish]; lightbox(visiblePhotos(d), +el.dataset.i||0); break; }
+    case 'editdish': { const d = myDish(); if (!d || d.status!=='cooking') break; edraft = null; editing = true; vEditDish(d); render(); window.scrollTo({top:0}); break; }
+    case 'partner': draft.partnerId = draft.partnerId===v ? null : v; draft.partnerName = ''; render(); break;
+    case 'epartner': edraft.partnerId = edraft.partnerId===v ? null : v; edraft.partnerName = ''; render(); break;
+    case 'mode': draft.mode = v; render(); if (v==='duo') setTimeout(()=>$('#pn')?.focus(), 50); break;
+    case 'emode': edraft.mode = v; render(); if (v==='duo') setTimeout(()=>$('#epn')?.focus(), 50); break;
+    case 'editcancel': editing = false; edraft = null; render(); break;
+    case 'etogalg': { const i = edraft.allergens.indexOf(v); i>=0 ? edraft.allergens.splice(i,1) : edraft.allergens.push(v); edraft.none=false; render(); break; }
+    case 'enoalg': edraft.none = !edraft.none; if (edraft.none) edraft.allergens = []; render(); break;
+    case 'etogchef': { if (v===me) break; const i = edraft.chefs.indexOf(v); i>=0 ? edraft.chefs.splice(i,1) : edraft.chefs.push(v); render(); break; }
+    case 'editsave': {
+      const d = S.dishes[edraft?.id]; if (!d) break;
+      if (d.status!=='cooking'){ toast('Este plato ya está en emplatado: no se puede editar'); editing=false; render(); break; }
+      if (!edraft.name.trim()){ toast('Ponle nombre al plato, chef'); break; }
+      if (!edraft.allergens.length && !edraft.none){ toast('Marca los alérgenos o «Sin alérgenos»'); break; }
+      const others = d.chefs.filter(c=>c!==me);
+      const keepSame = edraft.mode==='duo' && others.length && edraft.partnerId===others[0] && others.length===1;
+      if (!keepSame){ const pid = await resolvePartner(edraft, d.id); if (pid===false) break; edraft.chefs = pid ? [me, pid] : [me]; }
+      el.disabled = true;
+      await B.updateDish(d.id, {name: edraft.name.trim(), desc: edraft.desc.trim(), allergens: edraft.allergens.slice(), chefs: edraft.chefs.slice()});
+      editing = false; edraft = null; toast('Plato actualizado'); render(); break;
+    }
+    case 'addcochef': {
+      const inp = $('#cochef'); const name = (inp?.value||'').trim(); if (!name) { toast('Escribe el nombre de tu compañero'); break; }
+      const id = await B.addPerson(name, false);
+      const list = v==='etogchef' ? edraft.chefs : draft.chefs;
+      if (dishes().some(o => o.chefs.includes(id) && !(v==='etogchef' && o.id===edraft.id))){ toast(nameOf(id)+' ya cocina otro plato'); break; }
+      if (!list.includes(id)) list.push(id);
+      inp.value=''; toast(nameOf(id)+' añadido como cocinero'); render(); break;
+    }
+    case 'togchef': { if (v===me) break; const i = draft.chefs.indexOf(v); i>=0 ? draft.chefs.splice(i,1) : draft.chefs.push(v); render(); break; }
+    case 'togalg': { const i = draft.allergens.indexOf(v); i>=0 ? draft.allergens.splice(i,1) : draft.allergens.push(v); draft.none=false; render(); break; }
+    case 'noalg': draft.none = !draft.none; if (draft.none) draft.allergens = []; render(); break;
+    case 'step': {
+      const n = +v;
+      if (draft.step===1 && n>1){ const pid = await resolvePartner(draft, null); if (pid===false) break; draft.chefs = pid ? [me, pid] : [me]; }
+      if (draft.step===2 && n>2 && !draft.name.trim()){ toast('Ponle nombre al plato, chef'); break; }
+      if (draft.step===3 && n>3 && !draft.allergens.length && !draft.none){ toast('Marca los alérgenos o «Sin alérgenos»'); break; }
+      draft.step = n; render(); window.scrollTo({top:0, behavior:'smooth'}); break;
+    }
+    case 'register': {
+      if (myDish()){ toast('Ya tienes un plato registrado'); break; }
+      const clash = draft.chefs.filter(c=>myDishFor(c)); if (clash.length){ toast(chefsLabel(clash)+' ya cocina otro plato'); draft.step=1; render(); break; }
+      el.disabled = true;
+      await B.createDish({name: draft.name.trim(), desc: draft.desc.trim(), chefs: draft.chefs.slice(), allergens: draft.allergens.slice()});
+      draft = null; toast('¡Plato dado de alta! Preparen sus cuchillos 🔪'); render(); break;
+    }
+    case 'delphoto': if (await confirmBox('¿Borrar esta foto?','Desaparecerá de la galería para todos.','Borrar',true)){ await B.deletePhoto(v); render(); } break;
+    case 'toplating': {
+      const d = myDish(); if (!d || d.status!=='cooking') break;
+      if (await confirmBox('¿Pasamos al emplatado?','Es el último paso: solo podrás subir la foto final del plato, ya emplatado y listo para servir. Tus fotos del proceso se quedan en la galería.','Continuar a emplatado')){
+        await B.updateDish(d.id, {status:'plating'}); toast('¡A emplatar! Que se vea bonito.'); render(); window.scrollTo({top:0, behavior:'smooth'});
+      } break;
+    }
+    case 'tocooking': { const d = myDish(); if (!d || d.status!=='plating') break; await B.updateDish(d.id, {status:'cooking'}); toast('De vuelta a los fogones'); render(); break; }
+    case 'confirmplate': {
+      const d = myDish(); if (!d || !d.platedPhoto || d.status!=='plating') break;
+      if (await confirmBox('¿Servimos?','Una vez emplatado no hay marcha atrás: ni fotos nuevas ni retoques. El plato pasa directo a la votación.','Dar por emplatado')){
+        await B.updateDish(d.id, {status:'plated', platedAt: Date.now()}); toast('¡Emplatado! Que pase el jurado.'); render();
+      } break;
+    }
+    case 'pick': vdraft.picks[VSTEPS[vdraft.step].k] = v; render(); break;
+    case 'pickdbl': vdraft.picks.double = v; render(); break;
+    case 'vedit': vdraft.editOne = {step:+v, prev: vdraft.picks[VSTEPS[+v].k]}; vdraft.step = +v; render(); window.scrollTo({top:0}); break;
+    case 'vcancel': { const e = vdraft.editOne; if (e) vdraft.picks[VSTEPS[e.step].k] = e.prev; vdraft.editOne = null; vdraft.step = VSTEPS.length; render(); window.scrollTo({top:0}); break; }
+    case 'vsave': vdraft.editOne = null; vdraft.step = VSTEPS.length; toast('Voto cambiado'); render(); window.scrollTo({top:0}); break;
+    case 'vstep': { const n = +v, fwd = n > vdraft.step; vdraft.step = n; if (fwd && n<VSTEPS.length) catSplash(n); render(); window.scrollTo({top:0}); break; }
+    case 'peek': { const d = S.dishes[v]; const ps = visiblePhotos(d); if (ps.length) lightbox(ps, ps.length-1); break; }
+    case 'sendvote': {
+      const mine = myDish(); const p = vdraft.picks;
+      if (!VKEYS.every(k=>p[k])){ toast('Te falta algún voto'); break; }
+      if (mine && DISHKEYS.some(k=>p[k]===mine.id)){ toast('Nada de votarte a ti mismo'); break; }
+      if (await confirmBox('¿Enviar tus votos?','3 votos a los mejores (uno vale doble) y 1 Razzie. Después no podrás cambiarlos.','Enviar votos')){
+        await B.vote(me, Object.fromEntries(VKEYS.map(k=>[k,p[k]]))); vdraft=null; toast('Voto emitido. Gracias, jurado.'); render();
+      } break;
+    }
+    // admin
+    case 'addp': { const i = $('#newp'); if (i.value.trim()){ await B.addPerson(i.value); i.value=''; render(); } break; }
+    case 'rmp': if (await confirmBox('¿Quitar a '+esc(nameOf(v))+'?','Dejará de contar como votante.','Quitar',true)){ await B.removePerson(v); render(); } break;
+    case 'rmd': if (await confirmBox('¿Borrar «'+esc(S.dishes[v].name)+'»?','Se borran también todas sus fotos.','Borrar',true)){ await B.deleteDish(v); render(); } break;
+    case 'unplate': await B.updateDish(v, {status:'plating'}); toast('Plato reabierto'); render(); break;
+    case 'cfg': await B.setConfig({[v]: !S.config[v]}); render(); break;
+    case 'resetvotes': if (await confirmBox('¿Borrar todos los votos?','La votación vuelve a empezar.','Borrar votos',true)){ await B.resetVotes(); render(); } break;
+    case 'resetall': if (await confirmBox('¿Reiniciar el concurso?','Se borran platos, fotos y votos. Los participantes se mantienen.','Reiniciar',true)){ await B.resetAll(); toast('Concurso reiniciado'); render(); } break;
+    case 'demo-plate': demoPlateAll(); render(); break;
+    case 'demo-vote': demoPlateAll(); demoVoteAll(); render(); break;
+    case 'demo-reset': loadDemo(); render(); break;
+    case 'go-demo': enterDemo(); location.hash='inicio'; break;
+    case 'exit-demo': exitDemo(); break;
+    case 'actas': setActAs(v); toast('Ahora actúas como ' + nameOf(v)); location.hash='inicio'; break;
+    case 'stopact': setActAs(null); break;
+  }
+  } catch(err){ console.error(err); toast(err?.code==='invalid_argument' ? 'No tienes permiso para guardar cambios aquí.' : 'Algo ha fallado. Vuelve a intentarlo.'); el.disabled=false; }
+});
+window.addEventListener('hashchange', () => { try{ sessionStorage.setItem('cpn-route', location.hash.slice(1)); }catch(e){} render(); });
+(function(){ try{ const r = sessionStorage.getItem('cpn-route'); if (!location.hash && r && r!=='inicio') history.replaceState(null,'','#'+r); }catch(e){} })();
+
+/* ---------------- boot ---------------- */
+let liveSnapshot = null;
+function enterDemo(){
+  if (MODE==='live') liveSnapshot = {people:S.people, dishes:S.dishes, photos:S.photos, votes:S.votes, config:S.config};
+  MODE = 'demo'; loadDemo(); if (!S.people[LS.get('cpn-me-demo')]) LS.set('cpn-me-demo','pao'); render();
+}
+function exitDemo(){ MODE='live'; actAs=null; if (liveSnapshot) Object.assign(S, liveSnapshot); draft=null; vdraft=null; location.reload(); }
+
+(async function boot(){
+  let db=null, user=null, assets=null;
+  try {
+    if (window.SUPA){ ({db, user, assets} = window.SUPA); SUPA_MODE = true; }
+    else if (window.claude && typeof window.claude.use==='function'){
+      [db, user, assets] = await Promise.all([claude.use('db'), claude.use('user'), claude.use('assets')]);
+    }
+  } catch(e){}
+  if (db){
+    LIVE = {db, user, assets};
+    try { IS_OWNER = !!(await Promise.resolve(user?.isOwner?.())); } catch(e){}
+    try { ACC = await user?.id?.() || null; } catch(e){}
+    MODE = 'live';
+    subscribeLive();
+  } else {
+    enterDemo();
+  }
+  // re-validate "me" once data is in
+  const check = setInterval(()=>{ if (S.ready || MODE==='demo'){ clearInterval(check); render(); } }, 300);
+})();
+</script>
+</body>
+</html>
