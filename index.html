@@ -814,6 +814,9 @@ let MODE = 'loading';        // 'live' | 'demo' | 'loading'
 let LIVE = null;             // {db,user,assets}
 let IS_OWNER = false;
 let SUPA_MODE = false;
+// Enlace solo para mirar: …/?ver  (sin registrarse, votar, subir fotos, dar likes ni comentar)
+const VIEWER = /[?&](ver|espectador|viewer)(=|&|$)/i.test(location.search);
+const VIEWER_BLOCK = ['who','like','clike','csend','emo','cdel','pick','pickdbl','vstep','sendvote','vedit','vsave','vcancel','publish','actas','notifs','editdish'];
 let me = null;
 let ACC = null;            // this viewer's account id (live)
 let actAs = LS.get('cpn-act');  // test mode / owner: act as another cook
@@ -887,8 +890,8 @@ function vComments(d){
   return `<div class="panel" id="coms"><h2>El muro de la queja</h2><p>Deja un comentario al chef · ${cs.length ? cs.length+' comentario'+(cs.length>1?'s':'') : 'aún no hay ninguno. ¡Rompe el hielo!'}</p>
     ${cs.length?`<div class="cms">${cs.map(c=>{ const n = clikesOf(c.id).length, own = c.by===me, liked = !!(me && S.clikes[c.id+'__'+me]), chef = d.chefs.includes(c.by);
       return `<div class="cm" id="cm-${esc(c.id)}">${av(c.by)}<div class="cmb"><div class="cmh"><b>${esc(nameOf(c.by))}</b>${chef?'<span class="chef">Chef</span>':''}<time>${timeAgo(c.at)}</time></div><p>${esc(c.text)}</p>
-        <div class="cma">${own ? (n?`<span class="clk own">${HEART}${n}</span>`:'') : `<button class="clk ${liked?'on':''}" data-act="clike" data-v="${esc(c.id)}" aria-label="Me gusta">${HEART}${n||''}</button>`}${own||IS_OWNER?`<button class="cdel" data-act="cdel" data-v="${esc(c.id)}">Borrar</button>`:''}</div></div></div>`; }).join('')}</div>`:''}
-    ${reg ? `<div class="cform"><textarea id="ctext" class="inp" maxlength="300" placeholder="${mine?'Contesta a tus fans… o a tus haters':'¿Qué te parece este plato? Desahógate, chef…'}"></textarea>
+        <div class="cma">${own || VIEWER ? (n?`<span class="clk own">${HEART}${n}</span>`:'') : `<button class="clk ${liked?'on':''}" data-act="clike" data-v="${esc(c.id)}" aria-label="Me gusta">${HEART}${n||''}</button>`}${own||IS_OWNER?`<button class="cdel" data-act="cdel" data-v="${esc(c.id)}">Borrar</button>`:''}</div></div></div>`; }).join('')}</div>`:''}
+    ${VIEWER ? '' : reg ? `<div class="cform"><textarea id="ctext" class="inp" maxlength="300" placeholder="${mine?'Contesta a tus fans… o a tus haters':'¿Qué te parece este plato? Desahógate, chef…'}"></textarea>
       <div class="emo">${EMOJIS.map(e=>`<button data-act="emo" data-v="${e}" aria-label="${e}">${e}</button>`).join('')}</div>
       <button class="btn wine block" data-act="csend" data-v="${esc(d.id)}">Enviar comentario</button></div>`
     : `<button class="btn line block mt" data-act="who">${ic('user')}Regístrate para comentar</button>`}
@@ -900,7 +903,7 @@ const dishLikes = d => visiblePhotos(d).reduce((n,p)=>n+likesOf(p.id).length, 0)
 const isOwnPhoto = p => { const d = S.dishes[p.dishId]; return !!(me && d && d.chefs.includes(me)); };
 function likeBtn(p, cls=''){
   const n = likesOf(p.id).length, own = isOwnPhoto(p);
-  if (own) return n ? `<span class="like own ${cls}" title="Me gusta en tu foto">${HEART}${n}</span>` : '';
+  if (own || VIEWER) return n ? `<span class="like own ${cls}" title="Me gusta en tu foto">${HEART}${n}</span>` : '';
   return `<button class="like ${iLiked(p.id)?'on':''} ${cls}" data-act="like" data-v="${esc(p.id)}" aria-label="Me gusta">${HEART}${n||''}</button>`;
 }
 const visiblePhotos = d => { const ps = dishPhotos(d.id,'process'); if (d.status==='plated' && S.photos[d.platedPhoto]) ps.push(S.photos[d.platedPhoto]); return ps; };
@@ -1233,19 +1236,24 @@ function render(){
   const r = (location.hash.slice(1) || 'inicio');
   const ph = phase();
   // chrome
-  const navItems = [['inicio','Inicio','home'],['galeria','Galería','grid'],['cocina','Mi plato','pan'],['votar','Votar','vote',!ph.votingOpen],['resultados','Resultados','trophy',!ph.resultsOpen]];
+  const navItems = VIEWER ? [['inicio','Inicio','home'],['galeria','Galería','grid'],['resultados','Resultados','trophy',!ph.resultsOpen]]
+    : [['inicio','Inicio','home'],['galeria','Galería','grid'],['cocina','Mi plato','pan'],['votar','Votar','vote',!ph.votingOpen],['resultados','Resultados','trophy',!ph.resultsOpen]];
+  $('#bnav').classList.toggle('three', VIEWER);
   const active = r.startsWith('plato-') ? 'galeria' : r;
   $('#bnav').innerHTML = navItems.map(([h,t,i,l]) => `<a href="#${h}" class="${active===h?'on':''}">${ic(i)}${t}${l?`<span class="lk">${ic('lock',13)}</span>`:''}</a>`).join('');
   $('#topnav').innerHTML = navItems.map(([h,t,i,l]) => `<a href="#${h}" class="${active===h?'on':''}">${t}${l?' 🔒':''}</a>`).join('');
   renderBell();
-  $('#mebtn').innerHTML = me && S.people[me] ? `${av(me)}${esc(nameOf(me))}${switchOn()?' ⇄':''}` : `<span class="av" style="background:rgba(246,238,226,.2)">${ic('user',14)}</span>Registrarme`;
+  if (VIEWER){ $('#mebtn').removeAttribute('data-act'); $('#mebtn').classList.add('viewer'); }
+  $('#mebtn').innerHTML = VIEWER ? `<span class="av" style="background:rgba(246,238,226,.2)">👀</span>Espectador` : me && S.people[me] ? `${av(me)}${esc(nameOf(me))}${switchOn()?' ⇄':''}` : `<span class="av" style="background:rgba(246,238,226,.2)">${ic('user',14)}</span>Registrarme`;
   $('#banner').innerHTML = MODE==='demo'
     ? `<div class="banner">Vista previa con datos de ejemplo · nada se guarda${LIVE?' · <button data-act="exit-demo">Volver a los datos reales</button>':''}</div>`
+    : VIEWER ? `<div class="banner">👀 Estás en modo espectador: puedes verlo todo, pero no votar ni subir fotos</div>`
     : actAs && me===actAs ? `<div class="banner">Modo prueba: estás actuando como ${esc(nameOf(actAs))} · <button data-act="stopact">Volver a ser tú</button></div>`
     : (staleNote ? `<div class="banner" style="background:#F3D7D3;color:var(--wine-2)">${esc(staleNote)}</div>` : '');
 
   let html;
   if (r==='inicio' || r==='galeria') html = vHome(ph);
+  else if (VIEWER && (r==='cocina' || r==='votar' || r==='admin')) html = vHome(ph);
   else if (r==='cocina') html = vKitchen(ph);
   else if (r==='votar') html = vVote(ph);
   else if (r==='resultados') html = vResults(ph);
@@ -1278,11 +1286,12 @@ function vHome(ph){
   let msg;
   if (ph.idx===0) msg = `<div class="bar"><b>Se abren las inscripciones.</b> Aún no hay platos: ¿quién rompe el hielo?</div>`;
   else if (ph.idx===1 || ph.idx===2) msg = `<div class="bar"><b>${ph.plated.length} de ${ds.length}</b> platos emplatados · la votación se abre cuando estén todos${ds.length<2?' (y haya al menos 2)':''}<div class="meter"><i style="width:${ds.length?ph.plated.length/ds.length*100:0}%"></i></div></div>`;
-  else if (ph.idx===3) msg = `<div class="bar"><b>¡Votación abierta!</b> Han votado ${ph.voted.length} de ${ph.voters.length}<div class="meter"><i style="width:${ph.voters.length?ph.voted.length/ph.voters.length*100:0}%"></i></div></div><a class="btn wine" href="#votar" style="padding:10px 16px">Votar</a>`;
+  else if (ph.idx===3) msg = `<div class="bar"><b>¡Votación abierta!</b> Han votado ${ph.voted.length} de ${ph.voters.length}<div class="meter"><i style="width:${ph.voters.length?ph.voted.length/ph.voters.length*100:0}%"></i></div></div>${VIEWER?'':'<a class="btn wine" href="#votar" style="padding:10px 16px">Votar</a>'}`;
   else msg = `<div class="bar"><b>¡Ya hay veredicto!</b> El jurado ha hablado.</div><a class="btn wine" href="#resultados" style="padding:10px 16px">Ver</a>`;
   const isMe = me && S.people[me];
   let ctaMain;
-  if (isMe && S.votes[me]) ctaMain = `<a class="btn wine" href="#resultados">${ic('trophy')}Ver resultados</a>`;
+  if (VIEWER) ctaMain = revealed(ph) ? `<a class="btn wine" href="#resultados">${ic('trophy')}Ver resultados</a>` : `<a class="btn wine" href="#galeria">${ic('grid')}Ver los platos</a>`;
+  else   if (isMe && S.votes[me]) ctaMain = `<a class="btn wine" href="#resultados">${ic('trophy')}Ver resultados</a>`;
   else if (ph.votingOpen) ctaMain = `<a class="btn wine" href="#votar">${ic('vote')}Ir a la votación</a>`;
   else if (!isMe) ctaMain = `<button class="btn wine" data-act="who">${ic('user')}Registrarme como cocinero</button>`;
   else if (!my) ctaMain = `<a class="btn wine" href="#cocina">${ic('knife')}Registrar mi plato</a>`;
@@ -1298,7 +1307,7 @@ function vHome(ph){
         <span class="eyebrow light">Navidad 2026 · Preparen sus cuchillos</span>
         <h1>Concurso de cocina <em class="g">navideño</em></h1>
         <p class="lead"><b>«Verobao de Gypsy»</b> tiene los días contados. El plato que gane bautizará el grupo de WhatsApp durante todo el año que viene. ¿Serás tú quien le ponga nombre?</p>
-        <div class="cta-row">${ctaMain}<a class="btn ghost" href="#galeria">Ver la galería</a></div>
+        <div class="cta-row">${VIEWER && !revealed(ph) ? `<a class="btn wine" href="#galeria">${ic('grid')}Ver la galería</a>` : ctaMain+'<a class="btn ghost" href="#galeria">Ver la galería</a>'}</div>
       </div>
     </div>
     <svg class="snow" viewBox="0 0 1200 44" preserveAspectRatio="none"><path fill="currentColor" d="M0 30 C120 10 220 40 340 24 S560 6 700 26 S940 40 1060 18 S1180 20 1200 26 V44 H0Z"/></svg>
@@ -1318,7 +1327,7 @@ function vHome(ph){
       <button class="chip ${filter==='plated'?'on':''}" data-act="filter" data-v="plated">Emplatados y finalizados<span class="n">${cnt('plated')}</span></button>
     </div>
     ${fl.length ? `<div class="grid">${fl.map(dishCard).join('')}</div>` : `<div class="empty mt"><h3>Por aquí nada todavía</h3><p>Paciencia, que lo bueno se hace esperar.</p></div>`}`
-    : `<div class="empty"><div style="width:70px;margin:0 auto;color:var(--gold)">${CLOCHE}</div><h3>La mesa está vacía</h3><p>Aún no se ha apuntado nadie. El primero elige sitio en la mesa.</p>${me && S.people[me] ? `<a class="btn wine" href="#cocina">${ic('knife')}Registrar mi plato</a>` : `<button class="btn wine" data-act="who">${ic('user')}Registrarme como cocinero</button>`}</div>`}
+    : `<div class="empty"><div style="width:70px;margin:0 auto;color:var(--gold)">${CLOCHE}</div><h3>La mesa está vacía</h3><p>Aún no se ha apuntado nadie. El primero elige sitio en la mesa.</p>${VIEWER ? '' : me && S.people[me] ? `<a class="btn wine" href="#cocina">${ic('knife')}Registrar mi plato</a>` : `<button class="btn wine" data-act="who">${ic('user')}Registrarme como cocinero</button>`}</div>`}
   </div></section>
 
   <div class="ticker" aria-hidden="true"><div>${ticker}${ticker}</div></div>
@@ -1825,6 +1834,7 @@ function whoModal(){
 }
 function setMe(id){ me = id; if (MODE!=='live' || !ACC) LS.set(MODE==='demo'?'cpn-me-demo':'cpn-me', id); draft = null; vdraft = null; render(); }
 function resolveMe(){
+  if (VIEWER) return null;
   if (actAs && S.people[actAs] && (switchOn() || IS_OWNER)) return actAs;
   if (MODE==='live' && ACC){ const p = people().find(p => p.accountId===ACC); return p ? p.id : null; }
   const id = LS.get(MODE==='demo'?'cpn-me-demo':'cpn-me'); return S.people[id] ? id : null;
@@ -1858,6 +1868,7 @@ document.addEventListener('click', async e => {
   const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
   const a = el.dataset.act, v = el.dataset.v;
   if (!a) return;
+  if (VIEWER && VIEWER_BLOCK.includes(a)) return;
   try {
   switch(a){
     case 'who': whoModal(); break;
