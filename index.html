@@ -790,6 +790,7 @@ const DBL = {k:'double', t:'Tu voto doble', short:'Voto doble', sub:'¿Qué cate
 const VSTEPS = [...CATS.map(c=>({...c, group:'top'})), DBL, ...RZ.map(c=>({...c, group:'rz'}))];
 const VKEYS = VSTEPS.map(c=>c.k);              // presentacion, elaboracion, sabor, double, razzie
 const DISHKEYS = ['presentacion','elaboracion','sabor','razzie'];
+const MAX_FOTOS = 30;   // fotos por persona
 const PTS = (v, k) => v.double===k ? 2 : 1;      // points a vote gives in category k
 // Álbum de navidades anteriores: añade años/fotos aquí (las fotos van en img/)
 const ARCHIVE = [
@@ -912,7 +913,7 @@ function phase(){
   const ds = dishes(), plated = ds.filter(d=>d.status==='plated');
   const allPlated = ds.length>=2 && plated.length===ds.length;
   const votingOpen = allPlated || !!S.config.forceVoting;
-  const voters = people().filter(p=>!p.exterior), voted = voters.filter(p=>S.votes[p.id]);
+  const voters = people(), voted = voters.filter(p=>S.votes[p.id]);
   const resultsOpen = votingOpen && ((voters.length>0 && voted.length===voters.length) || !!S.config.forceResults);
   let idx = ds.length===0 ? 0 : (ds.some(d=>d.status==='cooking') ? 1 : 2); if (votingOpen) idx = 3; if (resultsOpen) idx = 4;
   return {ds, plated, allPlated, votingOpen, voters, voted, resultsOpen, idx};
@@ -1536,9 +1537,9 @@ function vKitchen(ph){
   if (editing && edraft?.id===d.id) return head('Editar plato', 'Nombre, descripción, alérgenos y cocineros.') + `<div class="wrap page-body"><div class="narrow">${vEditDish(d)}</div></div>`;
   return head(esc(d.name), 'Que empiece el chup-chup. Todo lo que subas lo ven los demás al momento.') + `<div class="wrap page-body"><div class="narrow">
     ${dishHd('En los fogones','').replace('</p></div></div></div>', `</p><button class="see" style="padding:6px 0 0" data-act="editdish">✎ Editar plato</button></div></div></div>`)}
-    <div class="panel">${stepper(2)}<span class="eyebrow">Paso 2 · En los fogones</span><h2 style="margin-top:4px">Fotos del proceso</h2><p>Sube todas las que quieras: el sofrito, la masa, el horno… y si algo sale mal, también cuenta.</p>
+    <div class="panel">${stepper(2)}<span class="eyebrow">Paso 2 · En los fogones</span><h2 style="margin-top:4px">Fotos del proceso</h2><p>Sube hasta ${MAX_FOTOS} fotos: el sofrito, la masa, el horno… y si algo sale mal, también cuenta.</p>
       ${upBtns('process', d.id, true)}
-      ${(proc.length||up)?`<div class="thumbs">${proc.map((p,i)=>`<div class="th">${img(p).replace('<img','<img data-act="lb" data-dish="'+esc(d.id)+'" data-i="'+i+'"')}<button class="x" data-act="delphoto" data-v="${esc(p.id)}" aria-label="Borrar foto">${ic('x')}</button><time>${fmtTime(p.createdAt)}</time>${likeBtn(p)}</div>`).join('')}${Array.from({length:up}).map(()=>'<div class="th busy"><div class="spin"></div></div>').join('')}</div>`:''}
+      ${(proc.length||up)?`<div class="thumbs">${proc.map((p,i)=>`<div class="th">${img(p).replace('<img','<img data-act="lb" data-dish="'+esc(d.id)+'" data-i="'+i+'"')}${me && p.by===me ? `<button class="x" data-act="delphoto" data-v="${esc(p.id)}" aria-label="Borrar foto">${ic('x')}</button>` : ''}<time>${fmtTime(p.createdAt)}</time>${likeBtn(p)}</div>`).join('')}${Array.from({length:up}).map(()=>'<div class="th busy"><div class="spin"></div></div>').join('')}</div>`:''}
     </div>
     <div class="panel"><span class="eyebrow">¿Ya has terminado de cocinar?</span><h2 style="margin-top:4px">Pasa al emplatado</h2>
       <p>Cuando acabes con los fogones, continúa al último paso. Allí solo podrás subir la foto final del plato, ya emplatado y listo para servir.</p>
@@ -1702,11 +1703,11 @@ function vVote(ph){
 }
 
 /* ----- results ----- */
-function ranking(key, ext){
+function ranking(key){
   // Top categories count points (1, or 2 if the voter chose that category as their double).
   // 'general' = sum of the 3 categories in points. 'razzie' = plain vote count.
   const cands = dishes().filter(d=>d.status==='plated');
-  const votes = Object.values(S.votes).filter(v => !!(S.people[v.id]||{}).exterior === !!ext);
+  const votes = Object.values(S.votes);
   const rows = cands.map(d => {
     const by = {}; CATS.forEach(c => by[c.k] = votes.reduce((a,v)=> a + (v[c.k]===d.id ? PTS(v,c.k) : 0), 0));
     by.razzie = votes.filter(v=>v.razzie===d.id).length;
@@ -1741,14 +1742,6 @@ function vFinalTable(gen){
         <td>${r.by.presentacion}</td><td>${r.by.elaboracion}</td><td>${r.by.sabor}</td><td class="tot">${r.n}</td></tr>`; }).join('')}
     </tbody></table></div>`;
 }
-function vExterior(){
-  const n = Object.keys(S.votes).filter(id => (S.people[id]||{}).exterior).length; if (!n) return '';
-  const row = (t, key) => { const r = ranking(key, true).filter(x=>x.pos===1 && x.n>0);
-    return `<div class="adm-row"><span class="sp"><b>${t}</b><small>${r.length ? r.map(x=>esc(x.d.name)+' · '+x.n+' '+unit(key,x.n)).join(' & ') : '—'}</small></span></div>`; };
-  return `<div class="panel mt"><span class="eyebrow">Voto exterior</span><h2 style="margin-top:4px">Los que miran desde la grada</h2>
-    <p class="sub">${n} ${n===1?'persona':'personas'} sin plato ${n===1?'ha votado':'han votado'} por deferencia. No cuenta para el resultado oficial.</p>
-    ${row('👑 Plato ganador exterior','general')}${row('🫠 Razzie exterior','razzie')}</div>`;
-}
 function vResults(ph){
   const head = (t,p) => `<div class="page-head"><div class="wrap"><span class="eyebrow light">Resultados</span><h1>${t}</h1><p>${p}</p></div></div>`;
   if (!ph.resultsOpen){
@@ -1779,7 +1772,6 @@ function vResults(ph){
     </div></div>`:''}
     ${vFinalTable(gen)}
     ${vAwards(false)}
-    ${vExterior()}
     <div class="panel mt ${isRz?'rz-table':''}">
       <h2>Por categoría</h2><p class="sub">Elige una categoría para ver su clasificación.</p>
       <div class="rtabs mt"><em>🏆 Los mejores</em><div class="tabs">${TABS.slice(0,4).map(([k,t])=>`<button class="${resTab===k?'on':''}" data-act="restab" data-v="${k}">${t}</button>`).join('')}</div>
@@ -1802,9 +1794,9 @@ function vAdmin(ph){
   if (LIVE && !IS_OWNER && MODE==='live') return `<div class="page-head"><div class="wrap"><h1>Solo para la organización</h1></div></div>`;
   return `<div class="page-head"><div class="wrap"><span class="eyebrow light">Organización</span><h1>Panel de control</h1><p>Lista de participantes, platos y botones de emergencia.</p></div></div>
   <div class="wrap page-body"><div class="narrow">
-    <div class="panel"><h2>Participantes</h2><p>Cada uno se registra desde su móvil y queda vinculado a su cuenta. Todos tienen que votar (${people().filter(p=>!p.exterior).length}; los «exterior» pueden votar pero no cuentan). «Actuar como» sirve para hacer pruebas tú sola.</p>
+    <div class="panel"><h2>Participantes</h2><p>Cada uno se registra desde su móvil y queda vinculado a su cuenta. Todos tienen que votar (${people().length}). «Actuar como» sirve para hacer pruebas tú sola.</p>
       <div class="addrow"><input class="inp" id="newp" placeholder="Nombre" maxlength="30"><button class="btn pine" data-act="addp" style="padding:10px 16px">${ic('plus')}Añadir</button></div>
-      <div class="adm-list">${people().map(p=>`<div class="adm-row">${av(p.id)}<span class="sp">${esc(p.name)}<small>${S.votes[p.id]?'Ha votado':'Sin votar'}${myDishFor(p.id)?' · cocina «'+esc(myDishFor(p.id).name)+'»':''}</small></span>${p.id!==me?`<button class="mini-btn" data-act="actas" data-v="${esc(p.id)}">Actuar como</button>`:''}<button class="mini-btn ${p.exterior?'on':''}" data-act="ext" data-v="${esc(p.id)}" title="Puede votar, pero sus votos van aparte">${p.exterior?'✓ ':''}Exterior</button>${SUPA_MODE&&p.accountId?`<button class="mini-btn" data-act="unlink" data-v="${esc(p.id)}" title="Para que pueda entrar desde otro móvil">Liberar</button>`:''}<button class="mini-btn dng" data-act="rmp" data-v="${esc(p.id)}">Quitar</button></div>`).join('')||'<p class="sub">Aún no hay nadie.</p>'}</div></div>
+      <div class="adm-list">${people().map(p=>`<div class="adm-row">${av(p.id)}<span class="sp">${esc(p.name)}<small>${S.votes[p.id]?'Ha votado':'Sin votar'}${myDishFor(p.id)?' · cocina «'+esc(myDishFor(p.id).name)+'»':''}</small></span>${p.id!==me?`<button class="mini-btn" data-act="actas" data-v="${esc(p.id)}">Actuar como</button>`:''}${SUPA_MODE&&p.accountId?`<button class="mini-btn" data-act="unlink" data-v="${esc(p.id)}" title="Para que pueda entrar desde otro móvil">Liberar</button>`:''}<button class="mini-btn dng" data-act="rmp" data-v="${esc(p.id)}">Quitar</button></div>`).join('')||'<p class="sub">Aún no hay nadie.</p>'}</div></div>
     <div class="panel"><h2>Platos</h2>
       <div class="adm-list">${dishes().map(d=>`<div class="adm-row"><span class="sp">${esc(d.name)}<small>${esc(chefsLabel(d.chefs))} · ${d.status==='plated'?'emplatado':d.status==='plating'?'emplatando':'cocinando'} · ${dishPhotos(d.id).length} fotos</small></span>${d.status==='plated'?`<button class="mini-btn" data-act="unplate" data-v="${esc(d.id)}">Reabrir</button>`:''}<button class="mini-btn dng" data-act="rmd" data-v="${esc(d.id)}">Borrar</button></div>`).join('')||'<p class="sub">Aún no hay platos.</p>'}</div></div>
     ${SUPA_MODE?`<div class="panel"><h2>Tu sesión</h2><p>Estás dentro como organización en este móvil.</p><button class="btn line mt" data-act="adminlogout">Salir del panel</button></div>`:''}
@@ -1847,6 +1839,14 @@ function pinModal(){
       try { await B.setPin(me, v); close(); toast('PIN guardado. Apúntalo 😉'); } catch(e){ toast('No se ha podido guardar. Prueba otra vez.'); } };
   });
 }
+// Aviso de una sola vez (por dispositivo): se quitó el voto exterior
+function avisoVoto(){
+  if (VIEWER || LS.get('cpn-aviso-voto')) return;
+  LS.set('cpn-aviso-voto', '1');
+  modal(`<h2>Aviso: no hay voto exterior</h2>
+    <p>Votad con el corazón bien grande ❤️ Elegid siempre al <b>mejor plato</b> y, ojo, también al <b>peor</b>: ese se vota en el Razzie 🫠</p>
+    <div class="row"><button class="btn wine" id="av-ok">¡Entendido!</button></div>`, (sh, close) => { sh.querySelector('#av-ok').onclick = close; });
+}
 function whoModal(){
   if (me && S.people[me]){
     if (switchOn()) return switchModal();
@@ -1887,6 +1887,11 @@ document.addEventListener('change', async e => {
   const files = Array.from(inp.files||[]); try{ inp.value=''; }catch(_){}
   if (!files.length) return;
   const did = inp.dataset.dish, kind = inp.dataset.upload; const d = S.dishes[did];
+  if (kind==='process'){
+    const left = MAX_FOTOS - Object.values(S.photos).filter(p => p.by===me).length - (uploading[did]||0);
+    if (left <= 0){ toast('Has llegado al máximo de '+MAX_FOTOS+' fotos. Borra alguna para subir más.'); return; }
+    if (files.length > left){ files.length = left; toast('Solo caben '+left+' fotos más (máximo '+MAX_FOTOS+').'); }
+  }
   if (!d || (kind==='process' && d.status!=='cooking') || (kind==='plated' && d.status!=='plating')){ inp.value=''; return; }
   uploading[did] = (uploading[did]||0) + (kind==='plated'?1:files.length); render();
   let ok = 0;
@@ -1914,7 +1919,6 @@ document.addEventListener('click', async e => {
     case 'restab': resTab = v; render(); break;
     case 'publish': if (await confirmBox('¿Hacer públicos los resultados?','Todos podrán verlos en sus perfiles. Esto no se puede deshacer.','Hacerlos públicos')){ await B.setConfig({resultsPublic:true}); toast('¡Resultados públicos! 🎉'); render(); } break;
     case 'adminlogin': { const pin = document.getElementById('apin')?.value||''; if (window.SUPA && SUPA.adminLogin(pin)){ IS_OWNER = true; toast('Hola, organización 👋'); render(); } else toast('Código incorrecto'); break; }
-    case 'ext': { const q = S.people[v]; if (!q) break; const val = !q.exterior; if (MODE==='live') await LIVE.db.doc('people/'+v).update({exterior: val}); q.exterior = val; render(); break; }
     case 'unlink': if (await confirmBox('¿Liberar este perfil?','La próxima persona que se registre con ese nombre (por ejemplo, desde un móvil nuevo) se quedará con él.','Liberar')){ await LIVE.db.doc('people/'+v).update({accountId:null, accounts:[], pin:null}); if (S.people[v]) Object.assign(S.people[v], {accountId:null, accounts:[], pin:null}); toast('Perfil liberado'); render(); } break;
     case 'adminlogout': if (window.SUPA) SUPA.adminLogout(); IS_OWNER = false; location.hash='inicio'; render(); break;
     case 'reveal': doReveal(); if (location.hash!=='#resultados') location.hash='resultados'; else render(); window.scrollTo({top:0}); break;
@@ -1995,7 +1999,8 @@ document.addEventListener('click', async e => {
       await B.createDish({name: draft.name.trim(), desc: draft.desc.trim(), chefs: draft.chefs.slice(), allergens: draft.allergens.slice()});
       draft = null; toast('¡Plato dado de alta! Preparen sus cuchillos 🔪'); render(); break;
     }
-    case 'delphoto': if (await confirmBox('¿Borrar esta foto?','Desaparecerá de la galería para todos.','Borrar',true)){ await B.deletePhoto(v); render(); } break;
+    case 'delphoto': { const ph = S.photos[v]; if (!ph || !me || !S.people[me] || ph.by!==me) break; }
+      if (await confirmBox('¿Borrar esta foto?','Desaparecerá de la galería para todos.','Borrar',true)){ await B.deletePhoto(v); render(); } break;
     case 'toplating': {
       const d = myDish(); if (!d || d.status!=='cooking') break;
       if (await confirmBox('¿Pasamos al emplatado?','Es el último paso: solo podrás subir la foto final del plato, ya emplatado y listo para servir. Tus fotos del proceso se quedan en la galería.','Continuar a emplatado')){
@@ -2071,7 +2076,7 @@ function exitDemo(){ MODE='live'; actAs=null; if (liveSnapshot) Object.assign(S,
     enterDemo();
   }
   // re-validate "me" once data is in
-  const check = setInterval(()=>{ if (S.ready || MODE==='demo'){ clearInterval(check); render(); } }, 300);
+  const check = setInterval(()=>{ if (S.ready || MODE==='demo'){ clearInterval(check); render(); avisoVoto(); } }, 300);
 })();
 </script>
 </body>
