@@ -1706,7 +1706,8 @@ function ranking(key, ext){
   // Top categories count points (1, or 2 if the voter chose that category as their double).
   // 'general' = sum of the 3 categories in points. 'razzie' = plain vote count.
   const cands = dishes().filter(d=>d.status==='plated');
-  const votes = Object.values(S.votes).filter(v => !!(S.people[v.id]||{}).exterior === !!ext);
+  // ext: falso = oficial (sin exteriores) · true = solo exteriores · 'all' = global (todos)
+  const votes = Object.values(S.votes).filter(v => ext==='all' || !!(S.people[v.id]||{}).exterior === !!ext);
   const rows = cands.map(d => {
     const by = {}; CATS.forEach(c => by[c.k] = votes.reduce((a,v)=> a + (v[c.k]===d.id ? PTS(v,c.k) : 0), 0));
     by.razzie = votes.filter(v=>v.razzie===d.id).length;
@@ -1743,11 +1744,12 @@ function vFinalTable(gen){
 }
 function vExterior(){
   const n = Object.keys(S.votes).filter(id => (S.people[id]||{}).exterior).length; if (!n) return '';
-  const row = (t, key) => { const r = ranking(key, true).filter(x=>x.pos===1 && x.n>0);
+  const row = (t, key, mode) => { const r = ranking(key, mode).filter(x=>x.pos===1 && x.n>0);
     return `<div class="adm-row"><span class="sp"><b>${t}</b><small>${r.length ? r.map(x=>esc(x.d.name)+' · '+x.n+' '+unit(key,x.n)).join(' & ') : '—'}</small></span></div>`; };
-  return `<div class="panel mt"><span class="eyebrow">Voto exterior</span><h2 style="margin-top:4px">Los que miran desde la grada</h2>
-    <p class="sub">${n} ${n===1?'persona':'personas'} sin plato ${n===1?'ha votado':'han votado'} por deferencia. No cuenta para el resultado oficial.</p>
-    ${row('👑 Plato ganador exterior','general')}${row('🫠 Razzie exterior','razzie')}</div>`;
+  const blk = (h, mode) => `<h3 style="margin:16px 0 2px">${h}</h3>${row('👑 Plato ganador','general',mode)}${row('🫠 Razzie','razzie',mode)}`;
+  return `<div class="panel mt"><span class="eyebrow">Otras clasificaciones</span><h2 style="margin-top:4px">Los que miran desde la grada</h2>
+    <p class="sub">${n} ${n===1?'persona':'personas'} sin plato ${n===1?'ha votado':'han votado'} por deferencia. La clasificación oficial es la de arriba; estas dos son alternativas y no cuentan para el nombre del grupo.</p>
+    ${blk('Solo voto exterior', true)}${blk('Global (oficial + exterior)', 'all')}</div>`;
 }
 function vResults(ph){
   const head = (t,p) => `<div class="page-head"><div class="wrap"><span class="eyebrow light">Resultados</span><h1>${t}</h1><p>${p}</p></div></div>`;
