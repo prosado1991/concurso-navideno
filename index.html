@@ -829,6 +829,8 @@ let vdraft = null; let vAnimStep = -1;           // vote draft
 let uploading = {};          // dishId -> count
 let staleNote = '';
 
+const NO_VOTAN = ['papo','sergi','carlos','amalia'];   // por defecto; la organización lo cambia en #admin
+const canVote = p => !p ? false : p.canVote!=null ? !!p.canVote : !NO_VOTAN.includes(normName(p.name));
 const people = () => Object.values(S.people).sort((a,b)=>a.name.localeCompare(b.name,'es'));
 const dishes = () => Object.values(S.dishes).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
 const nameOf = id => S.people[id]?.name || '¿?';
@@ -913,7 +915,7 @@ function phase(){
   const ds = dishes(), plated = ds.filter(d=>d.status==='plated');
   const allPlated = ds.length>=2 && plated.length===ds.length;
   const votingOpen = allPlated || !!S.config.forceVoting;
-  const voters = people(), voted = voters.filter(p=>S.votes[p.id]);
+  const voters = people().filter(canVote), voted = voters.filter(p=>S.votes[p.id]);
   const resultsOpen = votingOpen && ((voters.length>0 && voted.length===voters.length) || !!S.config.forceResults);
   let idx = ds.length===0 ? 0 : (ds.some(d=>d.status==='cooking') ? 1 : 2); if (votingOpen) idx = 3; if (resultsOpen) idx = 4;
   return {ds, plated, allPlated, votingOpen, voters, voted, resultsOpen, idx};
@@ -1098,6 +1100,7 @@ const B = {
     else { const doc = {photoId: pid, by: me, at: Date.now()}; S.likes[id] = {id, ...doc}; if (MODE==='live') await LIVE.db.doc('likes/'+id).set(doc); }
   },
   async vote(voter, picks){
+    if (S.people[voter] && !canVote(S.people[voter])){ const e = new Error('novote'); e.code='novote'; throw e; }
     const doc = {...picks, at: Date.now()};
     if (MODE==='live') await LIVE.db.doc('votes/'+voter).set(doc);
     S.votes[voter] = {id:voter, ...doc};
@@ -1638,6 +1641,7 @@ function voteOrder(step, ids){
 }
 function vVote(ph){
   const head = (t,p) => `<div class="page-head"><div class="wrap"><span class="eyebrow light">Votación</span><h1>${t}</h1><p>${p}</p></div></div>`;
+  if (me && S.people[me] && !canVote(S.people[me])) return head('Voto cerrado','La embajada ha hablado.') + `<div class="wrap page-body"><div class="panel narrow center"><div class="locked"><div class="ico">${ic('lock')}</div><h2>AHHHHH SE SIENTE</h2><p class="sub">${VOTO_CERRADO}</p></div></div></div>`;
   if (!ph.votingOpen){
     return head('Aún no se puede votar','Las urnas se abren cuando todos los platos estén emplatados.') + `<div class="wrap page-body"><div class="panel narrow"><div class="locked"><div class="ico">${ic('lock')}</div><h2>Paciencia, jurado</h2><p class="sub">${ph.plated.length} de ${ph.ds.length} platos emplatados</p></div>
       ${ph.ds.length?`<div class="plist">${ph.ds.map(d=>`<div>${coverOf(d)?`<span style="width:36px;height:36px;border-radius:8px;overflow:hidden;flex:none">${img(coverOf(d))}</span>`:''}<span><b>${esc(d.name)}</b><br><small style="color:var(--muted)">${esc(chefsLabel(d.chefs))}</small></span><span class="status ${d.status==='plated'?'pl':''}">${d.status==='plated'?'Listo':'Cocinando'}</span></div>`).join('')}</div>`:''}</div></div>`;
@@ -1707,7 +1711,7 @@ function ranking(key){
   // Top categories count points (1, or 2 if the voter chose that category as their double).
   // 'general' = sum of the 3 categories in points. 'razzie' = plain vote count.
   const cands = dishes().filter(d=>d.status==='plated');
-  const votes = Object.values(S.votes);
+  const votes = Object.values(S.votes).filter(v => !S.people[v.id] || canVote(S.people[v.id]));
   const rows = cands.map(d => {
     const by = {}; CATS.forEach(c => by[c.k] = votes.reduce((a,v)=> a + (v[c.k]===d.id ? PTS(v,c.k) : 0), 0));
     by.razzie = votes.filter(v=>v.razzie===d.id).length;
@@ -1794,9 +1798,9 @@ function vAdmin(ph){
   if (LIVE && !IS_OWNER && MODE==='live') return `<div class="page-head"><div class="wrap"><h1>Solo para la organización</h1></div></div>`;
   return `<div class="page-head"><div class="wrap"><span class="eyebrow light">Organización</span><h1>Panel de control</h1><p>Lista de participantes, platos y botones de emergencia.</p></div></div>
   <div class="wrap page-body"><div class="narrow">
-    <div class="panel"><h2>Participantes</h2><p>Cada uno se registra desde su móvil y queda vinculado a su cuenta. Todos tienen que votar (${people().length}). «Actuar como» sirve para hacer pruebas tú sola.</p>
+    <div class="panel"><h2>Participantes</h2><p>Cada uno se registra desde su móvil y queda vinculado a su cuenta. Tienen que votar ${people().filter(canVote).length}; con «Vota: no» no pueden. «Actuar como» sirve para hacer pruebas tú sola.</p>
       <div class="addrow"><input class="inp" id="newp" placeholder="Nombre" maxlength="30"><button class="btn pine" data-act="addp" style="padding:10px 16px">${ic('plus')}Añadir</button></div>
-      <div class="adm-list">${people().map(p=>`<div class="adm-row">${av(p.id)}<span class="sp">${esc(p.name)}<small>${S.votes[p.id]?'Ha votado':'Sin votar'}${myDishFor(p.id)?' · cocina «'+esc(myDishFor(p.id).name)+'»':''}</small></span>${p.id!==me?`<button class="mini-btn" data-act="actas" data-v="${esc(p.id)}">Actuar como</button>`:''}${SUPA_MODE&&p.accountId?`<button class="mini-btn" data-act="unlink" data-v="${esc(p.id)}" title="Para que pueda entrar desde otro móvil">Liberar</button>`:''}<button class="mini-btn dng" data-act="rmp" data-v="${esc(p.id)}">Quitar</button></div>`).join('')||'<p class="sub">Aún no hay nadie.</p>'}</div></div>
+      <div class="adm-list">${people().map(p=>`<div class="adm-row">${av(p.id)}<span class="sp">${esc(p.name)}<small>${S.votes[p.id]?'Ha votado':'Sin votar'}${myDishFor(p.id)?' · cocina «'+esc(myDishFor(p.id).name)+'»':''}</small></span><button class="mini-btn ${canVote(p)?'':'dng'}" data-act="canvote" data-v="${esc(p.id)}" title="Si puede votar o no">${canVote(p)?'Vota: sí':'Vota: no'}</button>${p.id!==me?`<button class="mini-btn" data-act="actas" data-v="${esc(p.id)}">Actuar como</button>`:''}${SUPA_MODE&&p.accountId?`<button class="mini-btn" data-act="unlink" data-v="${esc(p.id)}" title="Para que pueda entrar desde otro móvil">Liberar</button>`:''}<button class="mini-btn dng" data-act="rmp" data-v="${esc(p.id)}">Quitar</button></div>`).join('')||'<p class="sub">Aún no hay nadie.</p>'}</div></div>
     <div class="panel"><h2>Platos</h2>
       <div class="adm-list">${dishes().map(d=>`<div class="adm-row"><span class="sp">${esc(d.name)}<small>${esc(chefsLabel(d.chefs))} · ${d.status==='plated'?'emplatado':d.status==='plating'?'emplatando':'cocinando'} · ${dishPhotos(d.id).length} fotos</small></span>${d.status==='plated'?`<button class="mini-btn" data-act="unplate" data-v="${esc(d.id)}">Reabrir</button>`:''}<button class="mini-btn dng" data-act="rmd" data-v="${esc(d.id)}">Borrar</button></div>`).join('')||'<p class="sub">Aún no hay platos.</p>'}</div></div>
     ${SUPA_MODE?`<div class="panel"><h2>Tu sesión</h2><p>Estás dentro como organización en este móvil.</p><button class="btn line mt" data-act="adminlogout">Salir del panel</button></div>`:''}
@@ -1847,6 +1851,8 @@ function avisoVoto(){
     <p>Votad con el corazón bien grande ❤️ Elegid siempre al <b>mejor plato</b> y, ojo, también al <b>peor</b>: ese se vota en el Razzie 🫠</p>
     <div class="row"><button class="btn wine" id="av-ok">¡Entendido!</button></div>`, (sh, close) => { sh.querySelector('#av-ok').onclick = close; });
 }
+const VOTO_CERRADO = 'La embajada de exteriores ha cerrado el voto. Tú aquí a mirar, comentar y dar corazones 😎';
+function votoCerrado(){ modal(`<h2>🛂 AHHHHH SE SIENTE</h2><p>${VOTO_CERRADO}</p><div class="row"><button class="btn wine" id="vc-ok">Vale, vale…</button></div>`, (sh, close) => { sh.querySelector('#vc-ok').onclick = close; }); }
 function whoModal(){
   if (me && S.people[me]){
     if (switchOn()) return switchModal();
@@ -1864,7 +1870,7 @@ function whoModal(){
     const add = async () => { const v = inp.value.trim(); if (!v){ toast('Escribe tu nombre'); return; }
       const pin = sh.querySelector('#wp').value.trim(); if (!/^\d{4,8}$/.test(pin)){ toast('El PIN debe tener de 4 a 8 cifras'); return; }
       const b = sh.querySelector('#wa'); b.disabled = true;
-      try { const id = await B.addPerson(v, true, pin); setMe(id); close(); toast('¡Bienvenido a la brigada, ' + nameOf(id) + '! Ahora registra tu plato.'); }
+      try { const id = await B.addPerson(v, true, pin); setMe(id); close(); if (!canVote(S.people[id])) votoCerrado(); else toast('¡Bienvenido a la brigada, ' + nameOf(id) + '! Ahora registra tu plato.'); }
       catch(e){ b.disabled = false; toast(e.code==='pin' ? 'PIN incorrecto para ese nombre.' : e.code==='dup' ? 'Ya hay un cocinero registrado con ese nombre y aún sin PIN. Si eres tú, entra desde tu otro dispositivo y toca tu nombre para crear el PIN, o pide a la organización que te libere.' : (SUPA_MODE ? 'No se ha podido registrar. Revisa tu conexión y prueba otra vez.' : 'No se ha podido registrar. ¿Tienes permiso de edición?')); } };
     sh.querySelector('#wa').onclick = add; inp.addEventListener('keydown', e => { if (e.key==='Enter') add(); });
   });
@@ -1919,6 +1925,7 @@ document.addEventListener('click', async e => {
     case 'restab': resTab = v; render(); break;
     case 'publish': if (await confirmBox('¿Hacer públicos los resultados?','Todos podrán verlos en sus perfiles. Esto no se puede deshacer.','Hacerlos públicos')){ await B.setConfig({resultsPublic:true}); toast('¡Resultados públicos! 🎉'); render(); } break;
     case 'adminlogin': { const pin = document.getElementById('apin')?.value||''; if (window.SUPA && SUPA.adminLogin(pin)){ IS_OWNER = true; toast('Hola, organización 👋'); render(); } else toast('Código incorrecto'); break; }
+    case 'canvote': { const q = S.people[v]; if (!q) break; const val = !canVote(q); if (MODE==='live') await LIVE.db.doc('people/'+v).update({canVote: val}); q.canVote = val; render(); break; }
     case 'unlink': if (await confirmBox('¿Liberar este perfil?','La próxima persona que se registre con ese nombre (por ejemplo, desde un móvil nuevo) se quedará con él.','Liberar')){ await LIVE.db.doc('people/'+v).update({accountId:null, accounts:[], pin:null}); if (S.people[v]) Object.assign(S.people[v], {accountId:null, accounts:[], pin:null}); toast('Perfil liberado'); render(); } break;
     case 'adminlogout': if (window.SUPA) SUPA.adminLogout(); IS_OWNER = false; location.hash='inicio'; render(); break;
     case 'reveal': doReveal(); if (location.hash!=='#resultados') location.hash='resultados'; else render(); window.scrollTo({top:0}); break;
@@ -2022,6 +2029,7 @@ document.addEventListener('click', async e => {
     case 'vstep': { const n = +v, fwd = n > vdraft.step; vdraft.step = n; if (fwd && n<VSTEPS.length) catSplash(n); render(); window.scrollTo({top:0}); break; }
     case 'peek': { const d = S.dishes[v]; const ps = visiblePhotos(d); if (ps.length) lightbox(ps, ps.length-1); break; }
     case 'sendvote': {
+      if (!canVote(S.people[me])){ votoCerrado(); break; }
       const mine = myDish(); const p = vdraft.picks;
       if (!VKEYS.every(k=>p[k])){ toast('Te falta algún voto'); break; }
       if (mine && DISHKEYS.some(k=>p[k]===mine.id)){ toast('Nada de votarte a ti mismo'); break; }
