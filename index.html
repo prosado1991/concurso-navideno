@@ -993,9 +993,12 @@ function canvasToFitDataURL(canvas){
 }
 
 /* ---------------- backend ---------------- */
+// El PIN no se guarda en claro: SHA-256 con el nombre como sal. Evita leerlo en la tabla, pero 4-8 cifras se pueden adivinar por fuerza bruta.
+const hashPin = async (name, pin) => { if (!pin || !(crypto && crypto.subtle)) return pin||''; const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(name.trim().toLowerCase()+':'+pin)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); };
 const B = {
   async addPerson(name, self=false, pin=''){
     name = name.trim().replace(/\s+/g,' '); if (!name) return null;
+    pin = await hashPin(name, pin);
     const existing = people().find(p => p.name.toLowerCase()===name.toLowerCase());
     const acc = self ? (MODE==='live' ? ACC : 'demo-'+uid()) : null;
     if (existing){
@@ -1018,6 +1021,7 @@ const B = {
     S.people[id] = {id, ...doc}; return id;
   },
   async setPin(id, pin){
+    pin = await hashPin(S.people[id].name, pin);
     if (MODE==='live') await LIVE.db.doc('people/'+id).update({pin});
     S.people[id].pin = pin;
   },
