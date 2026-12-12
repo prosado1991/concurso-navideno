@@ -888,7 +888,7 @@ function timeAgo(t){ const m = Math.round((Date.now()-t)/60000); if (m<1) return
 function vComments(d){
   const cs = commentsOf(d.id); const reg = me && S.people[me]; const mine = reg && d.chefs.includes(me);
   return `<div class="panel" id="coms"><h2>El muro de la queja</h2><p>Deja un comentario al chef · ${cs.length ? cs.length+' comentario'+(cs.length>1?'s':'') : 'aún no hay ninguno. ¡Rompe el hielo!'}</p>
-    ${cs.length?`<div class="cms">${cs.map(c=>{ const n = clikesOf(c.id).length, own = c.by===me, liked = !!(me && S.clikes[c.id+'__'+me]), chef = d.chefs.includes(c.by);
+    ${cs.length?`<div class="cms">${cs.map(c=>{ const n = clikesOf(c.id).length, own = !!reg && c.by===me, liked = !!(me && S.clikes[c.id+'__'+me]), chef = d.chefs.includes(c.by);
       return `<div class="cm" id="cm-${esc(c.id)}">${av(c.by)}<div class="cmb"><div class="cmh"><b>${esc(nameOf(c.by))}</b>${chef?'<span class="chef">Chef</span>':''}<time>${timeAgo(c.at)}</time></div><p>${esc(c.text)}</p>
         <div class="cma">${own || VIEWER ? (n?`<span class="clk own">${HEART}${n}</span>`:'') : `<button class="clk ${liked?'on':''}" data-act="clike" data-v="${esc(c.id)}" aria-label="Me gusta">${HEART}${n||''}</button>`}${own||IS_OWNER?`<button class="cdel" data-act="cdel" data-v="${esc(c.id)}">Borrar</button>`:''}</div></div></div>`; }).join('')}</div>`:''}
     ${VIEWER ? '' : reg ? `<div class="cform"><textarea id="ctext" class="inp" maxlength="300" placeholder="${mine?'Contesta a tus fans… o a tus haters':'¿Qué te parece este plato? Desahógate, chef…'}"></textarea>
@@ -1935,7 +1935,8 @@ document.addEventListener('click', async e => {
       const c = S.comments[v]; if (!c || c.by===me) break;
       await B.toggleCLike(v); render(); break;
     }
-    case 'cdel': if (await confirmBox('¿Borrar comentario?','Desaparecerá para todos.','Borrar',true)){ await B.deleteComment(v); render(); } break;
+    case 'cdel': { const c = S.comments[v]; if (!c || !(IS_OWNER || (me && S.people[me] && c.by===me))) break; }
+      if (await confirmBox('¿Borrar comentario?','Desaparecerá para todos.','Borrar',true)){ await B.deleteComment(v); render(); } break;
     case 'like': {
       if (!me || !S.people[me]){ toast('Regístrate como cocinero para dar «me gusta»'); whoModal(); break; }
       const p = S.photos[v]; if (!p || isOwnPhoto(p)) break;
